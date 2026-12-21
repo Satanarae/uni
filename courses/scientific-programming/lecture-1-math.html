@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L1 · Maths &amp; files · Scientific &amp; Engineering Programming · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/lecture.css">
+</head>
+<body data-root="../../" data-course="scientific-programming" data-page="lecture-1-math">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>SciEng</span><span>Lecture 1</span><span>1.5</span></div>
+        <h1>Maths, linear algebra <em>&amp; files</em></h1>
+        <p class="lede">Elementary functions (all work element by element on arrays), the linear-algebra functions from the lecture, and saving, loading and listing files.</p>
+        <p class="muted">Every card: the syntax to type, what it does, an example with results in the <span class="cm-demo">% comments</span>, and links to the MathWorks documentation or a MATLAB Answers / Stack Overflow thread. All of it on one line per item in the <a href="lecture-1.html">cheat sheet</a>.</p>
+      </header>
+
+      <nav class="syn-toc" aria-label="Sections"><a href="#s1">Elementary functions</a><a href="#s2">Linear algebra</a><a href="#s3">Files and the workspace</a></nav>
+
+      <section class="syn-section" id="s1">
+      <h2 class="section-title">Elementary functions <span class="count">04</span></h2>
+      <div class="syn-cards">
+      <article class="syn-card" id="trig">
+        <h3><span class="num">1.5.1.1</span>Trigonometric functions</h3>
+        <div class="syn-list"><span class="syn"><code>sin(x), cos(x), tan(x)</code></span><span class="syn"><code>asin(y), acos(y), atan(y)</code></span></div>
+        <p class="what">Angles in radians. The inverses return the principal value: asin and atan in [−π/2, π/2], acos in [0, π].</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>t = -2*pi:0.1:2*pi;
+y = sin(t);
+sin(pi/2)                      <span class="cm">% 1</span>
+asin(1)                        <span class="cm">% 1.5708  (= pi/2)</span>
+tan(t(t &gt; -pi/2 &amp; t &lt; pi/2))   <span class="cm">% keep away from the poles of tan</span></code></pre></div>
+        <p class="watch"><b>Watch out</b>Degrees need <code>sind</code>, <code>cosd</code>, or a conversion <code>deg*pi/180</code>.</p>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/sin.html" target="_blank" rel="noopener">Docs: sin</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/asin.html" target="_blank" rel="noopener">Docs: asin</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/atan.html" target="_blank" rel="noopener">Docs: atan</a></div>
+      </article>
+      <article class="syn-card" id="exp-log">
+        <h3><span class="num">1.5.1.2</span>Exponential and logarithms</h3>
+        <div class="syn-list"><span class="syn"><code>exp(x)</code></span><span class="syn"><code>log(x)</code><i>natural, ln</i></span><span class="syn"><code>log10(x)</code></span></div>
+        <p class="what"><code>log</code> is the natural logarithm; there is no <code>ln</code>.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>exp(1)           <span class="cm">% 2.7183</span>
+log(exp(2))      <span class="cm">% 2</span>
+log10(1000)      <span class="cm">% 3</span>
+log(-1)          <span class="cm">% 0 + 3.1416i  (complex, no error)</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/exp.html" target="_blank" rel="noopener">Docs: exp</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/log.html" target="_blank" rel="noopener">Docs: log</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/log10.html" target="_blank" rel="noopener">Docs: log10</a></div>
+      </article>
+      <article class="syn-card" id="misc-fun">
+        <h3><span class="num">1.5.1.3</span>abs, sign, sqrt</h3>
+        <div class="syn-list"><span class="syn"><code>abs(x)</code></span><span class="syn"><code>sign(x)</code></span><span class="syn"><code>sqrt(x)</code></span></div>
+        <p class="what">Absolute value (modulus for complex), sign (−1, 0 or 1), square root.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>abs(-3)          <span class="cm">% 3</span>
+sign([-2 0 5])   <span class="cm">% [-1 0 1]</span>
+sqrt(16)         <span class="cm">% 4</span>
+sqrt(-4)         <span class="cm">% 0 + 2i</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/abs.html" target="_blank" rel="noopener">Docs: abs</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/sign.html" target="_blank" rel="noopener">Docs: sign</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/sqrt.html" target="_blank" rel="noopener">Docs: sqrt</a></div>
+      </article>
+      <article class="syn-card" id="help">
+        <h3><span class="num">1.5.1.4</span>Finding more functions</h3>
+        <div class="syn-list"><span class="syn"><code>help elfun</code></span><span class="syn"><code>help elmat</code></span><span class="syn"><code>doc name</code></span></div>
+        <p class="what"><code>elfun</code> lists elementary maths functions, <code>elmat</code> elementary matrices and matrix manipulation. <code>doc</code> opens the full page.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>help elfun
+doc plot</code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/help.html" target="_blank" rel="noopener">Docs: help</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/doc.html" target="_blank" rel="noopener">Docs: doc</a></div>
+      </article>
+      </div>
+      </section>
+
+      <section class="syn-section" id="s2">
+      <h2 class="section-title">Linear algebra <span class="count">07</span></h2>
+      <div class="syn-cards">
+      <article class="syn-card" id="rank-det-inv">
+        <h3><span class="num">1.5.2.1</span>rank, det, inv</h3>
+        <div class="syn-list"><span class="syn"><code>rank(A)</code></span><span class="syn"><code>det(A)</code></span><span class="syn"><code>inv(A)</code></span></div>
+        <p class="what">Number of independent rows or columns, determinant, inverse.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>A = [2 1; 1 3];
+rank(A)          <span class="cm">% 2</span>
+det(A)           <span class="cm">% 5</span>
+inv(A)           <span class="cm">% [0.6000 -0.2000; -0.2000 0.4000]</span></code></pre></div>
+        <p class="watch"><b>Watch out</b>To solve A·x = b use <code>A\b</code>, not <code>inv(A)*b</code>.</p>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/rank.html" target="_blank" rel="noopener">Docs: rank</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/det.html" target="_blank" rel="noopener">Docs: det</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/inv.html" target="_blank" rel="noopener">Docs: inv</a><a class="ext ans" href="https://www.mathworks.com/matlabcentral/answers/139778-what-is-the-difference-between-inv-and-the-backslash" target="_blank" rel="noopener">MATLAB Answers: inv() vs backslash</a></div>
+      </article>
+      <article class="syn-card" id="eig">
+        <h3><span class="num">1.5.2.2</span>Eigenvalues and eigenvectors</h3>
+        <div class="syn-list"><span class="syn"><code>e = eig(A)</code></span><span class="syn"><code>[V, D] = eig(A)</code></span></div>
+        <p class="what"><code>D</code> is diagonal with the eigenvalues; the columns of <code>V</code> are the matching eigenvectors, so A·V = V·D.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>A = [2 1; 1 3];
+eig(A)           <span class="cm">% [1.3820; 3.6180]  = (5 ∓ √5)/2</span>
+[V, D] = eig(A);
+norm(A*V - V*D)  <span class="cm">% ≈ 0</span></code></pre></div>
+        <p class="lec-note"><b>About the lecture code</b>The lecture comment has it the other way round (“eigenvalues (the diagonal of V) and eigenvectors (D)”). The eigenvalues are on the diagonal of <b>D</b>; the eigenvectors are the columns of <b>V</b>.</p>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/eig.html" target="_blank" rel="noopener">Docs: eig</a></div>
+      </article>
+      <article class="syn-card" id="charpoly">
+        <h3><span class="num">1.5.2.3</span>Characteristic polynomial</h3>
+        <div class="syn-list"><span class="syn"><code>charpoly(A)</code></span><span class="syn"><code>poly(A)</code></span></div>
+        <p class="what">Coefficients of det(sI − A), highest power first. <code>charpoly</code> comes with the Symbolic Math Toolbox; <code>poly</code> is the plain MATLAB equivalent.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>A = [2 1; 1 3];
+poly(A)          <span class="cm">% [1 -5 5]   →  s² − 5s + 5</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/symbolic/sym.charpoly.html" target="_blank" rel="noopener">Docs: charpoly</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/poly.html" target="_blank" rel="noopener">Docs: poly</a></div>
+      </article>
+      <article class="syn-card" id="null">
+        <h3><span class="num">1.5.2.4</span>Null space</h3>
+        <div class="syn-list"><span class="syn"><code>null(A)</code></span></div>
+        <p class="what">Orthonormal basis of all x with A·x = 0, as columns. Empty when A has full column rank.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>null([1 2; 2 4])   <span class="cm">% [-0.8944; 0.4472]  (∝ [-2; 1])</span>
+null([2 1; 1 3])   <span class="cm">% empty 2×0</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/null.html" target="_blank" rel="noopener">Docs: null</a></div>
+      </article>
+      <article class="syn-card" id="polyvalm">
+        <h3><span class="num">1.5.2.5</span>Polynomial of a matrix</h3>
+        <div class="syn-list"><span class="syn"><code>polyvalm(p, A)</code></span><span class="syn"><code>polyval(p, x)</code></span></div>
+        <p class="what"><code>polyvalm</code> evaluates p(A) with matrix powers; <code>polyval</code> evaluates element by element.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>p = [1 3 2];       <span class="cm">% s² + 3s + 2</span>
+A = [2 1; 1 3];
+polyvalm(p, A)     <span class="cm">% A^2 + 3*A + 2*eye(2) = [13 8; 8 21]</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/polyvalm.html" target="_blank" rel="noopener">Docs: polyvalm</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/polyval.html" target="_blank" rel="noopener">Docs: polyval</a></div>
+      </article>
+      <article class="syn-card" id="linsolve">
+        <h3><span class="num">1.5.2.6</span>Solve linear systems</h3>
+        <div class="syn-list"><span class="syn"><code>X = linsolve(A, B)</code></span><span class="syn"><code>X = A \ B</code></span></div>
+        <p class="what">Solves A·X = B. <code>linsolve</code> can be told about A’s structure; <code>\</code> picks a method itself.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>A = [2 1; 1 3];  b = [3; 5];
+linsolve(A, b)     <span class="cm">% [0.8; 1.4]</span>
+A \ b              <span class="cm">% same</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/linsolve.html" target="_blank" rel="noopener">Docs: linsolve</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/mldivide.html" target="_blank" rel="noopener">Docs: mldivide</a></div>
+      </article>
+      <article class="syn-card" id="sylvester">
+        <h3><span class="num">1.5.2.7</span>Sylvester equation</h3>
+        <div class="syn-list"><span class="syn"><code>X = sylvester(A, B, C)</code></span></div>
+        <p class="what">Solves A·X + X·B = C for X (A is m×m, B is n×n, C is m×n).</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>sylvester(1, 2, 6)   <span class="cm">% 2   because 1·2 + 2·2 = 6</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/sylvester.html" target="_blank" rel="noopener">Docs: sylvester</a></div>
+      </article>
+      </div>
+      </section>
+
+      <section class="syn-section" id="s3">
+      <h2 class="section-title">Files and the workspace <span class="count">03</span></h2>
+      <div class="syn-cards">
+      <article class="syn-card" id="save-load">
+        <h3><span class="num">1.5.3.1</span>Save and load variables</h3>
+        <div class="syn-list"><span class="syn"><code>save(&#x27;file.mat&#x27;)</code></span><span class="syn"><code>save(&#x27;file.mat&#x27;, &#x27;A&#x27;, &#x27;b&#x27;)</code></span><span class="syn"><code>load(&#x27;file.mat&#x27;)</code></span></div>
+        <p class="what"><code>save</code> writes workspace variables to a .mat file (all of them, or the ones named); <code>load</code> reads them back.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>A = magic(4);
+save(&quot;workspace.mat&quot;)
+clear all
+load(&quot;workspace.mat&quot;)   <span class="cm">% A is back</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/save.html" target="_blank" rel="noopener">Docs: save</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/load.html" target="_blank" rel="noopener">Docs: load</a></div>
+      </article>
+      <article class="syn-card" id="who-clear">
+        <h3><span class="num">1.5.3.2</span>Workspace commands</h3>
+        <div class="syn-list"><span class="syn"><code>who</code></span><span class="syn"><code>whos</code></span><span class="syn"><code>clear</code></span><span class="syn"><code>clear x y</code></span></div>
+        <p class="what">List variables (whos also shows size and type), remove all or some of them.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>who              <span class="cm">% Your variables are: A  dA</span>
+clear A
+who              <span class="cm">% dA</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/who.html" target="_blank" rel="noopener">Docs: who</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/clear.html" target="_blank" rel="noopener">Docs: clear</a></div>
+      </article>
+      <article class="syn-card" id="folders">
+        <h3><span class="num">1.5.3.3</span>Folders and files</h3>
+        <div class="syn-list"><span class="syn"><code>pwd</code></span><span class="syn"><code>ls</code></span><span class="syn"><code>delete(&#x27;file&#x27;)</code></span></div>
+        <p class="what">Current folder, its contents, delete a file.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>pwd                       <span class="cm">% current folder</span>
+ls                        <span class="cm">% files in it</span>
+delete(&quot;workspace.mat&quot;)</code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/pwd.html" target="_blank" rel="noopener">Docs: pwd</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/ls.html" target="_blank" rel="noopener">Docs: ls</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/delete.html" target="_blank" rel="noopener">Docs: delete</a></div>
+      </article>
+      </div>
+      </section>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="js/lecture.js"></script>
+</body>
+</html>
