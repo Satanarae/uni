@@ -45,3 +45,12 @@ courses/
 3. Add `{ "id": "new-topic", "title": "New topic" }` to that course in `assets/js/courses.js`.
 
 Sidebar, top bar and previous/next links update themselves. Progress in the quiz, flashcards and lab guide is stored in the browser only.
+
+## Flags
+Every page loads assets/js/flags.js and assets/css/flags.css. Hover over an exercise, formula,
+table, graph, command, cheat-sheet line, exam question or flashcard and click the flag in its
+corner; a flagged item gets a note line. The dock at the bottom jumps between flags on the page
+and can hide everything else ("Only flagged"). flagged.html (assets/js/flagged.js) lists all flags.
+Flags live in this browser's localStorage under "unihub-flags-v1"; Export/Import moves them.
+To make more kinds of elements flaggable, add a rule to RULES in flags.js.
+

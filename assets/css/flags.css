@@ -1,0 +1,150 @@
+/* =========================================================
+   Uni Hub · flags.css
+   Flag buttons on items, the note line under a flagged item,
+   the dock at the bottom of the screen, the top-bar counter
+   and the review page (flagged.html).
+   ========================================================= */
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- the button on each item ---------- */
+.flaggable { position: relative; }
+.flag-ui { position: absolute; top: 8px; right: 8px; z-index: 3; }
+.flag-btn {
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border-radius: 8px; border: 1px solid transparent; background: transparent;
+  color: var(--dim); cursor: pointer; opacity: 0; transition: opacity .15s, color .15s, border-color .15s, background .15s;
+}
+.flag-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.flaggable:hover .flag-btn, .flag-btn:focus-visible { opacity: 1; }
+.flag-btn:hover { color: var(--ink); border-color: var(--line-2, var(--line)); background: rgba(255, 255, 255, .04); }
+@media (hover: none) { .flag-btn { opacity: .55; } }
+
+.flaggable.flagged .flag-btn { opacity: 1; color: var(--mid); border-color: rgba(217, 194, 106, .35); background: rgba(217, 194, 106, .10); }
+.flaggable.flagged .flag-btn svg path:last-child { fill: currentColor; }
+
+/* the flagged item itself */
+.flaggable.flagged { border-color: rgba(217, 194, 106, .55) !important; box-shadow: inset 3px 0 0 var(--mid); }
+.flag-pulse { animation: flag-pulse 1.4s ease-out; }
+@keyframes flag-pulse { 0% { box-shadow: 0 0 0 0 rgba(217, 194, 106, .7), inset 3px 0 0 var(--mid); } 100% { box-shadow: 0 0 0 14px rgba(217, 194, 106, 0), inset 3px 0 0 var(--mid); } }
+
+/* table rows (cheat sheet) */
+tr.flag-row > td:last-child { position: relative; }
+tr.flag-row .flag-ui { top: 4px; right: 0; }
+tr.flaggable.flagged { box-shadow: none; }
+tr.flaggable.flagged > td { background: rgba(217, 194, 106, .06); }
+tr.flaggable.flagged > td:first-child { box-shadow: inset 3px 0 0 var(--mid); }
+
+/* bare figures without a border of their own */
+figure.graph.flaggable.flagged { outline: 1px solid rgba(217, 194, 106, .55); outline-offset: 6px; border-radius: 6px; }
+
+/* ---------- note line under a flagged item ---------- */
+.flag-note {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(217, 194, 106, .35);
+  clear: both;
+}
+.flag-note-label { font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mid); flex: none; }
+.flag-note input[type="text"] {
+  min-height: 0; border-radius: 0;
+  flex: 1; min-width: 0; font: 14px var(--sans); color: var(--ink);
+  background: transparent; border: 0; border-bottom: 1px solid transparent; padding: 3px 0; outline: none;
+}
+.flag-note input[type="text"]:focus { outline: none; }
+.flag-note input::placeholder { color: var(--dim); }
+.flag-note input:focus { border-bottom-color: rgba(217, 194, 106, .5); }
+
+/* ---------- top bar counter ---------- */
+.flags-link {
+  margin-left: auto; flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 500 12px var(--mono); color: var(--muted); text-decoration: none;
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px;
+}
+.flags-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.flags-link.has { color: var(--mid); border-color: rgba(217, 194, 106, .4); }
+.flags-link.has svg path:last-child { fill: currentColor; }
+.flags-link:hover, .flags-link.on { color: var(--ink); border-color: var(--ink); }
+.flags-link + .menu-btn { margin-left: 0; }
+
+/* ---------- dock ---------- */
+.flag-dock {
+  position: fixed; right: 18px; bottom: 18px; z-index: 40;
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(12, 12, 14, .92); backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 6px 5px 14px;
+  font: 500 12px var(--mono); color: var(--muted);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+.flag-dock[hidden] { display: none; }
+.flag-dock.has { border-color: rgba(217, 194, 106, .45); }
+.fd-count { display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; white-space: nowrap; }
+.fd-count svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.flag-dock.has .fd-count { color: var(--mid); }
+.flag-dock.has .fd-count svg path:last-child { fill: currentColor; }
+.fd-count b { color: var(--ink); font-weight: 600; }
+.flag-dock button, .flag-dock a {
+  font: inherit; color: var(--muted); background: transparent; text-decoration: none;
+  border: 1px solid transparent; border-radius: 999px; padding: 6px 10px; cursor: pointer; white-space: nowrap;
+}
+.flag-dock button:hover:not(:disabled), .flag-dock a:hover { color: var(--ink); border-color: var(--line); }
+.flag-dock button:disabled { opacity: .35; cursor: default; }
+.flag-dock .fd-only[aria-pressed="true"] { color: #000; background: var(--mid); }
+@media (max-width: 560px) {
+  .flag-dock { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; }
+  .fd-all { display: none; }
+}
+
+/* "Only flagged": hide items that are not flagged (not the one-at-a-time panels) */
+body.only-flagged .flaggable:not(.flagged):not(#qdetail):not(#card) { display: none !important; }
+
+/* ---------- review page ---------- */
+.flag-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0 18px; }
+.flag-tools input[type="search"] { flex: 1 1 260px; }
+.flag-tools .btn-s {
+  font: 500 12px var(--mono); color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; cursor: pointer;
+}
+.flag-tools .btn-s:hover { color: var(--ink); border-color: var(--ink); }
+.flag-tools .btn-s.danger.armed { color: #000; background: var(--bad); border-color: var(--bad); }
+.flag-course { margin-top: 30px; }
+.flag-course > h2 { font: 400 30px var(--serif); color: var(--ink); margin: 0 0 4px; display: flex; align-items: baseline; gap: 12px; }
+.flag-course > h2 .count { font: 500 12px var(--mono); color: var(--muted); }
+.flag-pagegrp > h3 { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+.flag-pagegrp > h3 a { color: inherit; text-decoration: none; }
+.flag-pagegrp > h3 a:hover { color: var(--accent); }
+.flag-list { display: grid; gap: 10px; }
+.flag-item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px;
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--mid);
+  border-radius: var(--radius); padding: 14px 16px;
+}
+.flag-item .fi-kind { font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mid); }
+.flag-item .fi-title { display: block; font: 400 20px/1.25 var(--serif); color: var(--ink); text-decoration: none; margin-top: 2px; }
+.flag-item .fi-title:hover { color: var(--accent); }
+.flag-item .fi-preview { margin: 6px 0 0; color: var(--muted); font-size: 14px; overflow-x: auto; }
+.flag-item .fi-preview .katex-display { margin: 4px 0; }
+.flag-item .fi-note { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.flag-item .fi-note input[type="text"] {
+  min-height: 0; border-radius: 0; font-size: 14px;
+  flex: 1; min-width: 0; font: 14px var(--sans); color: var(--ink); background: transparent;
+  border: 0; border-bottom: 1px dashed var(--line); padding: 4px 0; outline: none;
+}
+.flag-item .fi-note input[type="text"]:focus { border-bottom-color: var(--mid); outline: none; }
+.flag-item .fi-side { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.flag-item .fi-side a, .flag-item .fi-side button {
+  font: 500 12px var(--mono); color: var(--muted); background: transparent; text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; cursor: pointer;
+}
+.flag-item .fi-side a:hover { color: var(--ink); border-color: var(--ink); }
+.flag-item .fi-side button:hover { color: var(--bad); border-color: var(--bad); }
+.flag-item .fi-date { font: 11px var(--mono); color: var(--dim); }
+@media (max-width: 640px) {
+  .flag-item { grid-template-columns: minmax(0, 1fr); }
+  .flag-item .fi-side { flex-direction: row; align-items: center; }
+}
+.flag-empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px; color: var(--muted); text-align: center; }
+.flag-empty svg { width: 16px; height: 16px; vertical-align: -3px; fill: none; stroke: var(--mid); stroke-width: 1.5; }
+
+/* nothing flagged on this page: keep the dock small */
+.flag-dock:not(.has) .fd-prev, .flag-dock:not(.has) .fd-next, .flag-dock:not(.has) .fd-only { display: none; }
