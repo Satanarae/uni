@@ -232,9 +232,9 @@ window.UNI_HUB = {
       "id": "scientific-programming",
       "path": "courses/scientific-programming/",
       "title": "Scientific & Engineering Programming",
-      "short": "MATLAB",
-      "kicker": "MATLAB · Lab 2",
-      "desc": "MATLAB Lab 2 step by step: files and the workspace, matrices, logical indexing, loops, plots and the rank–nullity theorem, each with a self-test, plus a searchable command reference.",
+      "short": "SciEng",
+      "kicker": "SciEng · Lab 2 · Lecture 1",
+      "desc": "MATLAB lab and lectures. Lab 2 step by step with self-tests and a command reference; Lecture 1 as syntax cards (start:step:end and friends) with examples and documentation links.",
       "footer": "Expected values were computed independently with an equivalent NumPy calculation. Display layout follows the Live Editor and can differ slightly between MATLAB versions.",
       "groups": [
         {
@@ -256,6 +256,35 @@ window.UNI_HUB = {
             {
               "id": "reference",
               "title": "Command reference"
+            }
+          ]
+        },
+        {
+          "label": "Lectures",
+          "pages": [
+            {
+              "id": "lecture-1",
+              "title": "L1 · Cheat sheet"
+            },
+            {
+              "id": "lecture-1-basics",
+              "title": "L1 · First examples"
+            },
+            {
+              "id": "lecture-1-data-types",
+              "title": "L1 · Data types"
+            },
+            {
+              "id": "lecture-1-arrays",
+              "title": "L1 · Arrays & operators"
+            },
+            {
+              "id": "lecture-1-flow-control",
+              "title": "L1 · Flow control"
+            },
+            {
+              "id": "lecture-1-math",
+              "title": "L1 · Maths & files"
             }
           ]
         }

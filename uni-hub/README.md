@@ -18,7 +18,7 @@ assets/                     shared by every page
 courses/
   analysis-2/               Mathematical Analysis II: one page per topic, css/
   math-for-electronics/     Math for Electronics (Lists 0–5): topic pages, formula sheet, css/, js/plots.js
-  scientific-programming/   MATLAB Lab 2: guide, command reference, css/, js/
+  scientific-programming/   SciEng: Lab 2 guide, command reference, Lecture 1 cheat sheet + syntax pages, css/, js/
   electronic-components/    interactive workbook: topic pages, css/, js/ (lib, schematics,
                             exercises/<topic>.js, topic-page.js, typical.js)
   electronic-technology/    midterm tools: one page per tool, css/, data/ (questions, quiz,
