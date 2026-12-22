@@ -1,0 +1,90 @@
+/* =========================================================
+   Analysis II · recipes.css
+   Solving recipes: a numbered flow of steps joined by a line,
+   with "if … → …" branches, a "Why" note per step, and links
+   to exercises to practise on.
+   ========================================================= */
+
+/* jump links when a page has several recipes */
+.recipe-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.recipe-chips a {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; color: var(--text); text-decoration: none;
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px 6px 7px;
+}
+.recipe-chips a span {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  font: 600 11px var(--mono); color: var(--accent); border: 1px solid var(--accent-line);
+}
+.recipe-chips a:hover { color: var(--ink); border-color: var(--accent-line); }
+
+/* ---------- one recipe ---------- */
+.recipe {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px 24px 20px; margin: 0 0 16px; scroll-margin-top: 24px;
+}
+.recipe-head { padding-right: 36px; }          /* room for the flag button */
+.recipe-topic { display: inline-block; font: 500 12px var(--mono); color: var(--accent); text-decoration: none; margin-bottom: 6px; }
+.recipe-topic:hover { text-decoration: underline; }
+.recipe-kicker { display: block; font: 600 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.recipe h3 { font: 400 28px/1.15 var(--serif); color: var(--ink); margin: 6px 0 0; }
+.recipe-when { margin: 10px 0 0; color: var(--text); }
+.recipe-when b, .recipe-check b, .recipe-ex b, .rs-why b {
+  font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-right: 10px;
+}
+.recipe-when b { color: var(--muted); }
+
+/* the flow: numbered circles joined by a vertical line */
+.recipe-steps { list-style: none; margin: 20px 0 0; padding: 0; counter-reset: none; }
+.rs { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; padding-bottom: 20px; }
+.rs:last-child { padding-bottom: 4px; }
+.rs::before {                                   /* the connecting line */
+  content: ""; position: absolute; left: 16px; top: 34px; bottom: 0; width: 2px;
+  background: linear-gradient(var(--accent-line), rgba(232, 135, 91, .12));
+}
+.rs:last-child::before { display: none; }
+.rs-num {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font: 600 14px var(--mono); color: #000; background: var(--accent);
+  box-shadow: 0 0 0 4px var(--panel);
+}
+.rs-body { min-width: 0; padding-top: 5px; }
+.rs-body h4 { margin: 0; font: 600 16.5px/1.3 var(--sans); color: var(--ink); }
+.rs-body > p { margin: 6px 0 0; color: var(--text); }
+.rs-body .eqs { margin: 10px 0 2px; overflow-x: auto; }
+
+/* if … → … */
+.rs-branch { display: grid; gap: 6px; margin-top: 10px; }
+.rs-case {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 14.5px;
+}
+.rs-if { padding: 8px 12px; color: var(--text); background: rgba(255, 255, 255, .02); }
+.rs-if::before { content: "if  "; font: 600 10.5px var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.rs-then { padding: 8px 12px; color: var(--ink); border-left: 1px solid var(--line); position: relative; }
+.rs-then::before { content: "→ "; color: var(--accent); font-weight: 600; }
+@media (max-width: 640px) {
+  .rs-case { grid-template-columns: minmax(0, 1fr); }
+  .rs-then { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.rs-why { margin: 10px 0 0; font-size: 14px; color: var(--muted); border-left: 2px solid var(--violet); padding: 2px 0 2px 12px; }
+.rs-why b { color: var(--violet); }
+
+.recipe-check, .recipe-ex { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 14.5px; color: var(--text); }
+.recipe-check b { color: var(--ok); }
+.recipe-ex b { color: var(--muted); }
+.recipe-ex a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+.recipe-ex a:hover { text-decoration: underline; }
+.recipe-check + .recipe-ex { border-top: 0; padding-top: 0; margin-top: 8px; }
+
+/* ---------- all-recipes page ---------- */
+.recipe-toc {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px 24px;
+  margin: 8px 0 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius);
+}
+.rtoc-group { display: flex; flex-direction: column; gap: 4px; }
+.rtoc-group a { color: var(--text); text-decoration: none; font-size: 14px; }
+.rtoc-group a:hover { color: var(--accent); }
+.rtoc-group a.rtoc-topic { font: 400 19px var(--serif); color: var(--ink); margin-bottom: 2px; }
+.recipe-topic-group { scroll-margin-top: 24px; }

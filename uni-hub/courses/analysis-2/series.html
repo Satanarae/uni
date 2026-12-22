@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Series · Mathematical Analysis II · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/analysis.css">
+  <link rel="stylesheet" href="css/recipes.css">
+  <link rel="stylesheet" href="../../assets/css/flags.css">
+</head>
+<body data-root="../../" data-course="analysis-2" data-page="series">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>09</span><span>Topic</span><span>List 7</span></div>
+        <h1>Series</h1>
+        <p class="lede">A series is the limit of its partial sums. Most tasks only ask whether that limit is finite: rule out the obvious cases, read the shape of the term, and pick the test that fits it.</p>
+      </header>
+      <h2 class="section-title">How to solve <span class="count">03</span></h2>
+      <nav class="recipe-chips" aria-label="Recipes on this page"><a href="#recipe-series-test"><span>1</span>Does the series converge? Choosing the test</a><a href="#recipe-partial-sums"><span>2</span>Sum a series through its partial sums</a><a href="#recipe-integral-test"><span>3</span>Integral test</a></nav>
+      <section class="recipe" id="recipe-series-test">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 5 steps</span><h3>Does the series converge? Choosing the test</h3><p class="recipe-when"><b>Use when</b>\(\sum a_n\) with no method given, or to choose between the tests a list asks for.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Check that the terms go to 0</h4><div class="eqs"><span class="eq">\(\displaystyle \lim_{n\to\infty}a_n\ne0\ \Rightarrow\ \sum a_n\ \text{diverges}\)</span></div><p class="rs-why"><b>Why</b>This only rules series out. \(a_n\to0\) does not prove convergence: \(\sum\frac1n\) diverges.</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Recognise a known series</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">geometric \(\sum ar^n\)</span><span class="rs-then">converges iff \(|r|<1\); sum \(\frac{a}{1-r}\) (first term over \(1-r\))</span></div><div class="rs-case"><span class="rs-if">p-series \(\sum\frac{1}{n^p}\)</span><span class="rs-then">converges iff \(p>1\)</span></div><div class="rs-case"><span class="rs-if">telescoping \(\sum(b_n-b_{n+1})\)</span><span class="rs-then">partial sums, next recipe</span></div></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Read the shape of the term</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">factorials \(n!\), or \(c^n\) times a power</span><span class="rs-then">ratio test</span></div><div class="rs-case"><span class="rs-if">everything raised to the power \(n\)</span><span class="rs-then">root (Cauchy) test</span></div><div class="rs-case"><span class="rs-if">a fraction of powers / roots of \(n\)</span><span class="rs-then">limit comparison with \(\frac{1}{n^p}\)</span></div><div class="rs-case"><span class="rs-if">\(\sin\), \(\ln(1+\cdot)\), \(\sqrt[n]{a}-1\) of something small</span><span class="rs-then">limit comparison via \(\sin x\sim x\), \(e^x-1\sim x\)</span></div><div class="rs-case"><span class="rs-if">bounded wobble: \(\sin n,\ \cos n^2\)</span><span class="rs-then">comparison: bound it by its extremes</span></div><div class="rs-case"><span class="rs-if">\(f(n)\) with an easy antiderivative (\(\ln n\), \(n\ln n\))</span><span class="rs-then">integral test</span></div></div></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Use the formula of the test</h4><div class="eqs"><span class="eq">\(\displaystyle \text{ratio: }q=\lim\left|\frac{a_{n+1}}{a_n}\right|,\qquad\text{root: }q=\lim\sqrt[n]{|a_n|}\)</span><span class="eq">\(\displaystyle \text{limit comparison: }L=\lim\frac{a_n}{b_n}\)</span></div><div class="rs-branch"><div class="rs-case"><span class="rs-if">ratio / root: \(q<1\)</span><span class="rs-then">converges</span></div><div class="rs-case"><span class="rs-if">ratio / root: \(q>1\)</span><span class="rs-then">diverges</span></div><div class="rs-case"><span class="rs-if">ratio / root: \(q=1\)</span><span class="rs-then">no information; use another test</span></div><div class="rs-case"><span class="rs-if">limit comparison: \(0<L<\infty\)</span><span class="rs-then">same behaviour as \(\sum b_n\)</span></div></div></div></li><li class="rs"><span class="rs-num">5</span><div class="rs-body"><h4>State the conclusion with its reason</h4><p>Name the test and check its conditions: positive terms (comparison, limit comparison, integral), and \(f\) positive and decreasing (integral test).</p></div></li></ol>
+        <p class="recipe-check"><b>Check</b>A finite number of terms (even negative ones) never changes convergence, so "for \(n\ge N\)" is enough for every condition.</p><p class="recipe-ex"><b>Practise on</b><a href="#f-13d78dg">List 7 · 5a</a> · <a href="#f-182ot2a">List 7 · 6b</a> · <a href="#f-181r2gs">List 7 · 8b</a> · <a href="#f-11o3d0e">List 7 · 9c</a></p>
+      </section>
+      <section class="recipe" id="recipe-partial-sums">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Sum a series through its partial sums</h3><p class="recipe-when"><b>Use when</b>"Compute the partial sums", or a term that splits as a difference.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Write the term as a difference</h4><p>Partial fractions, rationalising, or splitting \(\frac{n}{n!}=\frac{1}{(n-1)!}\).</p><div class="eqs"><span class="eq">\(\displaystyle \frac{1}{4n^2-1}=\frac12\left(\frac{1}{2n-1}-\frac{1}{2n+1}\right),\qquad\frac{1}{\sqrt{n+1}+\sqrt n}=\sqrt{n+1}-\sqrt n\)</span></div></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Write out the partial sum</h4><p>List the first few and the last terms of \(s_n=a_1+\dots+a_n\). Everything in the middle cancels.</p><div class="eqs"><span class="eq">\(\displaystyle s_n=\sum_{k=1}^{n}(b_k-b_{k+1})=b_1-b_{n+1}\)</span></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Take the limit</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">\(\lim s_n=s\) finite</span><span class="rs-then">converges, \(\sum a_n=s\)</span></div><div class="rs-case"><span class="rs-if">\(s_n\to\pm\infty\) or no limit</span><span class="rs-then">diverges</span></div></div></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Given s_n instead? Go backwards</h4><div class="eqs"><span class="eq">\(\displaystyle a_1=s_1,\qquad a_n=s_n-s_{n-1}\ (n\ge2),\qquad\sum a_n=\lim s_n\)</span></div></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#f-wp1y4g">List 7 · 1a</a> · <a href="#f-x915ie">List 7 · 1c</a> · <a href="#f-solmzs">List 7 · 2</a></p>
+      </section>
+      <section class="recipe" id="recipe-integral-test">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 3 steps</span><h3>Integral test</h3><p class="recipe-when"><b>Use when</b>\(a_n=f(n)\), where \(f(x)\) has an antiderivative you can find: \(\frac{\ln n}{n}\), \(\frac{1}{n(\ln n)^p}\), \(\frac{n}{n^2+4}\).</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Check the conditions</h4><p>\(f\) continuous, positive and decreasing for \(x\ge N\). Show decreasing with \(f'(x)<0\).</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Compute the improper integral</h4><div class="eqs"><span class="eq">\(\displaystyle \int_N^{\infty}f(x)\,dx=\lim_{t\to\infty}\int_N^{t}f(x)\,dx\)</span></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Same fate</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">integral finite</span><span class="rs-then">series converges</span></div><div class="rs-case"><span class="rs-if">integral infinite</span><span class="rs-then">series diverges</span></div></div><p class="rs-why"><b>Why</b>The value of the integral is <b>not</b> the sum of the series, only a bound for it.</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#f-syl8or">List 7 · 3</a> · <a href="#f-1b4syap">List 7 · 4a</a> · <a href="#f-1aau57s">List 7 · 4b</a> · <a href="#f-1aktqwr">List 7 · 4c</a></p>
+      </section>
+      <h2 class="section-title">Key formulas</h2>
+      <div class="formula-grid">
+        <article class="formula">
+          <h3>Partial sums</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle s_n=\sum_{k=1}^{n}a_k,\qquad\sum_{n=1}^{\infty}a_n=\lim_{n\to\infty}s_n\)</span></div>
+          <p>The series converges when this limit is finite. Going back: \(a_1=s_1\), \(a_n=s_n-s_{n-1}\).</p>
+        </article>
+        <article class="formula">
+          <h3>Divergence test</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle \lim_{n\to\infty}a_n\ne0\ \Rightarrow\ \sum a_n\ \text{diverges}\)</span></div>
+          <p>Only one way round: \(a_n\to0\) is necessary, not enough (\(\sum\frac1n\) diverges).</p>
+        </article>
+        <article class="formula">
+          <h3>Geometric series</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle \sum_{n=0}^{\infty}ar^n=\frac{a}{1-r}\quad(|r|&lt;1)\)</span></div>
+          <p>Diverges for \(|r|\ge1\). In general: first term over \(1-r\).</p>
+        </article>
+        <article class="formula">
+          <h3>p-series (the benchmark)</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle \sum_{n=1}^{\infty}\frac{1}{n^p}\ \text{converges}\iff p&gt;1\)</span></div>
+          <p>\(p=1\) is the harmonic series: diverges. Also \(\sum\frac{1}{n(\ln n)^p}\) converges iff \(p&gt;1\).</p>
+        </article>
+        <article class="formula">
+          <h3>Telescoping</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle \sum_{k=1}^{n}(b_k-b_{k+1})=b_1-b_{n+1}\)</span></div>
+          <p>So the series converges iff \(b_n\) has a limit, and then the sum is \(b_1-\lim b_n\).</p>
+        </article>
+        <article class="formula">
+          <h3>Integral test</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle \sum_{n=N}^{\infty}f(n)\ \text{and}\ \int_N^{\infty}f(x)\,dx\ \text{converge or diverge together}\)</span></div>
+          <p>For \(f\) continuous, positive and decreasing on \([N,\infty)\).</p>
+        </article>
+        <article class="formula">
+          <h3>Comparison test</h3>
+          <div class="eqs"><span class="eq">\(0\le a_n\le b_n:\)</span><span class="eq">\(\displaystyle \sum b_n\ \text{conv.}\Rightarrow\sum a_n\ \text{conv.},\qquad\sum a_n\ \text{div.}\Rightarrow\sum b_n\ \text{div.}\)</span></div>
+          <p>Below a convergent series, or above a divergent one. The other two directions prove nothing.</p>
+        </article>
+        <article class="formula">
+          <h3>Limit comparison test</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle a_n,b_n&gt;0,\quad\lim_{n\to\infty}\frac{a_n}{b_n}=L\in(0,\infty)\)</span></div>
+          <p>Then both converge or both diverge. Choose \(b_n\) by keeping only the dominant terms of \(a_n\).</p>
+        </article>
+        <article class="formula">
+          <h3>Ratio (d’Alembert) test</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle q=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|\)</span></div>
+          <p>\(q&lt;1\): converges. \(q&gt;1\): diverges. \(q=1\): no information. Best with factorials and \(c^n\).</p>
+        </article>
+        <article class="formula">
+          <h3>Root (Cauchy) test</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle q=\lim_{n\to\infty}\sqrt[n]{|a_n|}\)</span></div>
+          <p>Same verdicts as the ratio test. Best when the whole term is raised to the power \(n\).</p>
+        </article>
+        <article class="formula">
+          <h3>Limits that come up</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle \sqrt[n]{n}\to1,\quad\sqrt[n]{a}\to1,\quad\Big(1+\frac1n\Big)^n\to e\)</span><span class="eq">\(\displaystyle \sqrt[n]{a^n+b^n}\to\max(a,b)\quad(a,b&gt;0)\)</span></div>
+          <p>The last one handles \(\sqrt[n]{2^n+3^n}\to3\).</p>
+        </article>
+        <article class="formula">
+          <h3>Small-argument equivalents</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle x\to0:\quad\sin x\sim x,\quad e^x-1\sim x,\quad\ln(1+x)\sim x\)</span><span class="eq">\(\displaystyle \sqrt[n]{a}-1=e^{\frac{\ln a}{n}}-1\sim\frac{\ln a}{n}\)</span></div>
+          <p>“\(\sim\)” means the ratio tends to \(1\): ready-made \(b_n\) for limit comparison.</p>
+        </article>
+        <article class="formula">
+          <h3>Absolute convergence</h3>
+          <div class="eqs"><span class="eq">\(\displaystyle \sum|a_n|\ \text{converges}\Rightarrow\sum a_n\ \text{converges}\)</span></div>
+          <p>How the positive-term tests handle series whose signs change.</p>
+        </article>
+      </div>
+
+      <h2 class="section-title">Tables</h2>
+      <div class="table-grid">
+        <div class="table-card wide"><h3>Which test? Read the term</h3><div class="table-wrap"><table class="ref-table"><thead><tr><th>The term looks like</th><th>Use</th><th>Compare with / compute</th></tr></thead>
+        <tbody>
+          <tr><td>\(a_n\not\to0\) (e.g. \(\arccos^n\frac{1}{n^2}\))</td><td>divergence test</td><td>\(\lim a_n\)</td></tr>
+          <tr><td>a difference \(b_n-b_{n+1}\), or splits into one</td><td>partial sums</td><td>\(s_n=b_1-b_{n+1}\)</td></tr>
+          <tr><td>\(n!\), \(c^n\), \(n^n\)</td><td>ratio test</td><td>\(\big|\frac{a_{n+1}}{a_n}\big|\)</td></tr>
+          <tr><td>\((\dots)^n\), \(\frac{(\dots)^{2n}}{(\dots)^n}\)</td><td>root test</td><td>\(\sqrt[n]{a_n}\)</td></tr>
+          <tr><td>\(\frac{\text{polynomial}}{\text{polynomial}}\), roots of \(n\)</td><td>limit comparison</td><td>\(\frac{1}{n^{p}}\), \(p=\deg(\text{bottom})-\deg(\text{top})\)</td></tr>
+          <tr><td>\(\frac{3^n+15}{4^n-13}\)</td><td>limit comparison</td><td>\(\big(\frac34\big)^n\)</td></tr>
+          <tr><td>\(\sin\frac{\pi}{2^n}\), \(\sqrt[n]{4}-1\)</td><td>(limit) comparison</td><td>\(\sin x\le x\); \(\sim\frac{\ln4}{n}\)</td></tr>
+          <tr><td>\(\frac{3-2\cos n^2}{\sqrt n}\), \(\frac{2^n+\sin n!}{3^n}\)</td><td>comparison</td><td>bound the wobbling part by its extremes</td></tr>
+          <tr><td>\(\frac{\ln n}{n}\), \(\frac{1}{n(\ln n)^p}\)</td><td>integral test</td><td>\(\int f(x)\,dx\)</td></tr>
+        </tbody></table></div></div>
+      </div>
+
+      <h2 class="section-title">Graphs</h2>
+      <div class="graph-grid">
+        <figure class="graph"><h3>Partial sums sₙ: two level off, one keeps climbing</h3><svg class="plot" viewBox="0 0 440 300" role="img" aria-label="partial sums of three series for n from 1 to 20"><line class="ax" x1="34" y1="274" x2="426" y2="274"/><line class="ax" x1="34" y1="14" x2="34" y2="274"/><line class="ax" x1="132.0" y1="271" x2="132.0" y2="277"/><text class="tk" x="132.0" y="289" text-anchor="middle">5</text><line class="ax" x1="230.0" y1="271" x2="230.0" y2="277"/><text class="tk" x="230.0" y="289" text-anchor="middle">10</text><line class="ax" x1="328.0" y1="271" x2="328.0" y2="277"/><text class="tk" x="328.0" y="289" text-anchor="middle">15</text><line class="ax" x1="426.0" y1="271" x2="426.0" y2="277"/><text class="tk" x="426.0" y="289" text-anchor="middle">20</text><line class="ax" x1="31" y1="209.0" x2="37" y2="209.0"/><text class="tk" x="28" y="213.0" text-anchor="end">1</text><line class="ax" x1="31" y1="144.0" x2="37" y2="144.0"/><text class="tk" x="28" y="148.0" text-anchor="end">2</text><line class="ax" x1="31" y1="79.0" x2="37" y2="79.0"/><text class="tk" x="28" y="83.0" text-anchor="end">3</text><line class="ax" x1="31" y1="14.0" x2="37" y2="14.0"/><text class="tk" x="28" y="18.0" text-anchor="end">4</text><line class="dash" x1="34.0" y1="167.1" x2="426.0" y2="167.1"/><line class="dash" x1="34.0" y1="209.0" x2="426.0" y2="209.0"/><polyline class="cv" points="53.6,209.0 73.2,176.5 92.8,154.8 112.4,138.6 132.0,125.6 151.6,114.8 171.2,105.5 190.8,97.3 210.4,90.1 230.0,83.6 249.6,77.7 269.2,72.3 288.8,67.3 308.4,62.6 328.0,58.3 347.6,54.3 367.2,50.4 386.8,46.8 406.4,43.4 426.0,40.1"/><circle class="pt" cx="53.6" cy="209.0" r="2.6"/><circle class="pt" cx="73.2" cy="176.5" r="2.6"/><circle class="pt" cx="92.8" cy="154.8" r="2.6"/><circle class="pt" cx="112.4" cy="138.6" r="2.6"/><circle class="pt" cx="132.0" cy="125.6" r="2.6"/><circle class="pt" cx="151.6" cy="114.8" r="2.6"/><circle class="pt" cx="171.2" cy="105.5" r="2.6"/><circle class="pt" cx="190.8" cy="97.3" r="2.6"/><circle class="pt" cx="210.4" cy="90.1" r="2.6"/><circle class="pt" cx="230.0" cy="83.6" r="2.6"/><circle class="pt" cx="249.6" cy="77.7" r="2.6"/><circle class="pt" cx="269.2" cy="72.3" r="2.6"/><circle class="pt" cx="288.8" cy="67.3" r="2.6"/><circle class="pt" cx="308.4" cy="62.6" r="2.6"/><circle class="pt" cx="328.0" cy="58.3" r="2.6"/><circle class="pt" cx="347.6" cy="54.3" r="2.6"/><circle class="pt" cx="367.2" cy="50.4" r="2.6"/><circle class="pt" cx="386.8" cy="46.8" r="2.6"/><circle class="pt" cx="406.4" cy="43.4" r="2.6"/><circle class="pt" cx="426.0" cy="40.1" r="2.6"/><text class="lb" x="422.0" y="30.1" text-anchor="end">Σ 1/n  →  ∞</text><polyline class="cv2" points="53.6,209.0 73.2,192.8 92.8,185.5 112.4,181.5 132.0,178.9 151.6,177.1 171.2,175.7 190.8,174.7 210.4,173.9 230.0,173.3 249.6,172.7 269.2,172.3 288.8,171.9 308.4,171.6 328.0,171.3 347.6,171.0 367.2,170.8 386.8,170.6 406.4,170.4 426.0,170.2"/><circle class="po" cx="53.6" cy="209.0" r="2.6"/><circle class="po" cx="73.2" cy="192.8" r="2.6"/><circle class="po" cx="92.8" cy="185.5" r="2.6"/><circle class="po" cx="112.4" cy="181.5" r="2.6"/><circle class="po" cx="132.0" cy="178.9" r="2.6"/><circle class="po" cx="151.6" cy="177.1" r="2.6"/><circle class="po" cx="171.2" cy="175.7" r="2.6"/><circle class="po" cx="190.8" cy="174.7" r="2.6"/><circle class="po" cx="210.4" cy="173.9" r="2.6"/><circle class="po" cx="230.0" cy="173.3" r="2.6"/><circle class="po" cx="249.6" cy="172.7" r="2.6"/><circle class="po" cx="269.2" cy="172.3" r="2.6"/><circle class="po" cx="288.8" cy="171.9" r="2.6"/><circle class="po" cx="308.4" cy="171.6" r="2.6"/><circle class="po" cx="328.0" cy="171.3" r="2.6"/><circle class="po" cx="347.6" cy="171.0" r="2.6"/><circle class="po" cx="367.2" cy="170.8" r="2.6"/><circle class="po" cx="386.8" cy="170.6" r="2.6"/><circle class="po" cx="406.4" cy="170.4" r="2.6"/><circle class="po" cx="426.0" cy="170.2" r="2.6"/><polyline class="cv3" points="53.6,241.5 73.2,225.2 92.8,217.1 112.4,213.1 132.0,211.0 151.6,210.0 171.2,209.5 190.8,209.3 210.4,209.1 230.0,209.1 249.6,209.0 269.2,209.0 288.8,209.0 308.4,209.0 328.0,209.0 347.6,209.0 367.2,209.0 386.8,209.0 406.4,209.0 426.0,209.0"/><circle class="po" cx="53.6" cy="241.5" r="2.6"/><circle class="po" cx="73.2" cy="225.2" r="2.6"/><circle class="po" cx="92.8" cy="217.1" r="2.6"/><circle class="po" cx="112.4" cy="213.1" r="2.6"/><circle class="po" cx="132.0" cy="211.0" r="2.6"/><circle class="po" cx="151.6" cy="210.0" r="2.6"/><circle class="po" cx="171.2" cy="209.5" r="2.6"/><circle class="po" cx="190.8" cy="209.3" r="2.6"/><circle class="po" cx="210.4" cy="209.1" r="2.6"/><circle class="po" cx="230.0" cy="209.1" r="2.6"/><circle class="po" cx="249.6" cy="209.0" r="2.6"/><circle class="po" cx="269.2" cy="209.0" r="2.6"/><circle class="po" cx="288.8" cy="209.0" r="2.6"/><circle class="po" cx="308.4" cy="209.0" r="2.6"/><circle class="po" cx="328.0" cy="209.0" r="2.6"/><circle class="po" cx="347.6" cy="209.0" r="2.6"/><circle class="po" cx="367.2" cy="209.0" r="2.6"/><circle class="po" cx="386.8" cy="209.0" r="2.6"/><circle class="po" cx="406.4" cy="209.0" r="2.6"/><circle class="po" cx="426.0" cy="209.0" r="2.6"/><text class="lb" x="418.2" y="158.1" text-anchor="end">Σ 1/n²  →  π²/6 ≈ 1.645</text><text class="lb" x="418.2" y="229.0" text-anchor="end">Σ (1/2)ⁿ  →  1</text></svg><figcaption>All three terms go to \(0\). The harmonic sums still grow without bound (like \(\ln n\)); the other two settle at their sums.</figcaption></figure>
+        <figure class="graph"><h3>Integral test: bars against the curve</h3><svg class="plot" viewBox="0 0 440 300" role="img" aria-label="rectangles of height f(n) above the curve y = 1/x"><line class="ax" x1="34" y1="274" x2="426" y2="274"/><line class="ax" x1="34" y1="14" x2="34" y2="274"/><line class="ax" x1="81.8" y1="271" x2="81.8" y2="277"/><text class="tk" x="81.8" y="289" text-anchor="middle">1</text><line class="ax" x1="129.6" y1="271" x2="129.6" y2="277"/><text class="tk" x="129.6" y="289" text-anchor="middle">2</text><line class="ax" x1="177.4" y1="271" x2="177.4" y2="277"/><text class="tk" x="177.4" y="289" text-anchor="middle">3</text><line class="ax" x1="225.2" y1="271" x2="225.2" y2="277"/><text class="tk" x="225.2" y="289" text-anchor="middle">4</text><line class="ax" x1="273.0" y1="271" x2="273.0" y2="277"/><text class="tk" x="273.0" y="289" text-anchor="middle">5</text><line class="ax" x1="320.8" y1="271" x2="320.8" y2="277"/><text class="tk" x="320.8" y="289" text-anchor="middle">6</text><line class="ax" x1="368.6" y1="271" x2="368.6" y2="277"/><text class="tk" x="368.6" y="289" text-anchor="middle">7</text><line class="ax" x1="416.4" y1="271" x2="416.4" y2="277"/><text class="tk" x="416.4" y="289" text-anchor="middle">8</text><line class="ax" x1="31" y1="161.0" x2="37" y2="161.0"/><text class="tk" x="28" y="165.0" text-anchor="end">0.5</text><line class="ax" x1="31" y1="47.9" x2="37" y2="47.9"/><text class="tk" x="28" y="51.9" text-anchor="end">1</text><rect class="fill" x="81.8" y="47.9" width="47.8" height="226.1"/><rect fill="none" stroke="rgba(232,135,91,.7)" stroke-width="1" x="81.8" y="47.9" width="47.8" height="226.1"/><rect class="fill" x="129.6" y="161.0" width="47.8" height="113.0"/><rect fill="none" stroke="rgba(232,135,91,.7)" stroke-width="1" x="129.6" y="161.0" width="47.8" height="113.0"/><rect class="fill" x="177.4" y="198.6" width="47.8" height="75.4"/><rect fill="none" stroke="rgba(232,135,91,.7)" stroke-width="1" x="177.4" y="198.6" width="47.8" height="75.4"/><rect class="fill" x="225.2" y="217.5" width="47.8" height="56.5"/><rect fill="none" stroke="rgba(232,135,91,.7)" stroke-width="1" x="225.2" y="217.5" width="47.8" height="56.5"/><rect class="fill" x="273.0" y="228.8" width="47.8" height="45.2"/><rect fill="none" stroke="rgba(232,135,91,.7)" stroke-width="1" x="273.0" y="228.8" width="47.8" height="45.2"/><rect class="fill" x="320.8" y="236.3" width="47.8" height="37.7"/><rect fill="none" stroke="rgba(232,135,91,.7)" stroke-width="1" x="320.8" y="236.3" width="47.8" height="37.7"/><rect class="fill" x="368.6" y="241.7" width="47.8" height="32.3"/><rect fill="none" stroke="rgba(232,135,91,.7)" stroke-width="1" x="368.6" y="241.7" width="47.8" height="32.3"/><polyline class="cvb" points="81.8,47.9 84.2,58.7 86.6,68.5 89.0,77.4 91.4,85.6 93.8,93.1 96.1,100.1 98.5,106.5 100.9,112.5 103.3,118.1 105.7,123.3 108.1,128.1 110.5,132.7 112.9,137.0 115.3,141.0 117.7,144.8 120.0,148.4 122.4,151.8 124.8,155.0 127.2,158.1 129.6,161.0 132.0,163.7 134.4,166.3 136.8,168.8 139.2,171.2 141.6,173.5 144.0,175.7 146.3,177.8 148.7,179.8 151.1,181.7 153.5,183.6 155.9,185.3 158.3,187.0 160.7,188.7 163.1,190.3 165.5,191.8 167.9,193.3 170.2,194.7 172.6,196.0 175.0,197.4 177.4,198.6 179.8,199.9 182.2,201.1 184.6,202.2 187.0,203.3 189.4,204.4 191.8,205.5 194.1,206.5 196.5,207.5 198.9,208.5 201.3,209.4 203.7,210.3 206.1,211.2 208.5,212.1 210.9,212.9 213.3,213.7 215.7,214.5 218.0,215.3 220.4,216.0 222.8,216.8 225.2,217.5 227.6,218.2 230.0,218.9 232.4,219.5 234.8,220.2 237.2,220.8 239.6,221.4 242.0,222.0 244.3,222.6 246.7,223.2 249.1,223.8 251.5,224.3 253.9,224.9 256.3,225.4 258.7,225.9 261.1,226.4 263.5,226.9 265.9,227.4 268.2,227.9 270.6,228.3 273.0,228.8 275.4,229.2 277.8,229.7 280.2,230.1 282.6,230.5 285.0,230.9 287.4,231.3 289.8,231.7 292.1,232.1 294.5,232.5 296.9,232.9 299.3,233.3 301.7,233.6 304.1,234.0 306.5,234.3 308.9,234.7 311.3,235.0 313.7,235.4 316.0,235.7 318.4,236.0 320.8,236.3 323.2,236.6 325.6,236.9 328.0,237.2 330.4,237.5 332.8,237.8 335.2,238.1 337.6,238.4 340.0,238.7 342.3,238.9 344.7,239.2 347.1,239.5 349.5,239.7 351.9,240.0 354.3,240.3 356.7,240.5 359.1,240.8 361.5,241.0 363.9,241.2 366.2,241.5 368.6,241.7 371.0,241.9 373.4,242.2 375.8,242.4 378.2,242.6 380.6,242.8 383.0,243.0 385.4,243.2 387.8,243.4 390.1,243.7 392.5,243.9 394.9,244.1 397.3,244.3 399.7,244.4 402.1,244.6 404.5,244.8 406.9,245.0 409.3,245.2 411.7,245.4 414.0,245.6 416.4,245.7"/><text class="lb" x="89.0" y="41.1">f(1)</text><text class="lb" x="191.8" y="149.7">y = f(x) = 1/x</text></svg><figcaption>Bar \(n\) has area \(f(n)\) and lies above the curve, so \(\sum f(n)\ge\int_1^\infty f\,dx\). Slid one step left, the bars lie under it. Sum and integral are finite or infinite together.</figcaption></figure>
+      </div>
+
+      <h2 class="section-title">Worked examples <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+      <div class="exercise-list">
+        <article class="exercise" id="f-wp1y4g">
+          <span class="tag">List 7 · 1a</span>
+          <div class="exercise-body">Partial sums: \(\displaystyle \sum_{n=1}^{\infty}\frac{1}{4n^2-1}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Factor and split: \(4n^2-1=(2n-1)(2n+1)\), so</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{1}{4n^2-1}=\frac12\Big(\frac{1}{2n-1}-\frac{1}{2n+1}\Big).\)</span></div>
+            <div class="eqs"><span class="eq">\(\displaystyle s_n=\frac12\Big[\Big(1-\frac13\Big)+\Big(\frac13-\frac15\Big)+\dots+\Big(\frac{1}{2n-1}-\frac{1}{2n+1}\Big)\Big]=\frac12\Big(1-\frac{1}{2n+1}\Big)=\frac{n}{2n+1}.\)</span></div>
+            <p>\(s_n\to\frac12\). <b>Converges, sum \(\frac12\).</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-xj0r7d">
+          <span class="tag">List 7 · 1b</span>
+          <div class="exercise-body">Partial sums: \(\displaystyle \sum_{n=1}^{\infty}\frac{n-1}{n!}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Split the numerator: \(\dfrac{n-1}{n!}=\dfrac{n}{n!}-\dfrac{1}{n!}=\dfrac{1}{(n-1)!}-\dfrac{1}{n!}\). Telescoping with \(b_n=\frac{1}{(n-1)!}\):</p>
+            <div class="eqs"><span class="eq">\(\displaystyle s_n=\Big(\frac{1}{0!}-\frac{1}{1!}\Big)+\Big(\frac{1}{1!}-\frac{1}{2!}\Big)+\dots+\Big(\frac{1}{(n-1)!}-\frac{1}{n!}\Big)=1-\frac{1}{n!}.\)</span></div>
+            <p>\(s_n\to1\). <b>Converges, sum \(1\).</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-x915ie">
+          <span class="tag">List 7 · 1c</span>
+          <div class="exercise-body">Partial sums: \(\displaystyle \sum_{n=1}^{\infty}\frac{1}{\sqrt{n+1}+\sqrt n}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Rationalise: multiply top and bottom by \(\sqrt{n+1}-\sqrt n\); the bottom becomes \((n+1)-n=1\).</p>
+            <div class="eqs"><span class="eq">\(\displaystyle a_n=\sqrt{n+1}-\sqrt n,\qquad s_n=(\sqrt2-1)+(\sqrt3-\sqrt2)+\dots+(\sqrt{n+1}-\sqrt n)=\sqrt{n+1}-1.\)</span></div>
+            <p>\(s_n\to\infty\). <b>Diverges</b>, even though \(a_n\to0\).</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-y2zylb">
+          <span class="tag">List 7 · 1d</span>
+          <div class="exercise-body">Partial sums: \(\displaystyle \sum_{n=1}^{\infty}\Big[\sin\frac1n-\sin\frac{1}{n+1}\Big]\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Already telescoping, with \(b_n=\sin\frac1n\):</p>
+            <div class="eqs"><span class="eq">\(\displaystyle s_n=\sin1-\sin\frac{1}{n+1}\ \xrightarrow[n\to\infty]{}\ \sin1-\sin0=\sin1.\)</span></div>
+            <p><b>Converges, sum \(\sin1\approx0.841\).</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-solmzs">
+          <span class="tag">List 7 · 2</span>
+          <div class="exercise-body">The \(n\)th partial sum is \(s_n=3-n2^{-n}\). Find \(a_n\) and \(s=\sum_{n=1}^\infty a_n\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>First term: \(a_1=s_1=3-\frac12=\frac52\). For \(n\ge2\):</p>
+            <div class="eqs"><span class="eq">\(\displaystyle a_n=s_n-s_{n-1}=-\frac{n}{2^n}+\frac{n-1}{2^{n-1}}=\frac{-n+2(n-1)}{2^n}=\frac{n-2}{2^n}.\)</span></div>
+            <p>The formula gives \(-\frac12\) at \(n=1\), so \(a_1=\frac52\) has to be stated separately. The sum: \(s=\lim s_n=3-\lim\frac{n}{2^n}=3\).</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-syl8or">
+          <span class="tag">List 7 · 3</span>
+          <div class="exercise-body">For which \(p\) does \(\displaystyle \sum_{n=2}^{\infty}\frac{1}{n(\ln n)^p}\) converge?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Integral test with \(f(x)=\frac{1}{x(\ln x)^p}\), positive and eventually decreasing. Substitute \(u=\ln x\), \(du=\frac{dx}{x}\):</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \int_2^\infty\frac{dx}{x(\ln x)^p}=\int_{\ln2}^{\infty}\frac{du}{u^p}.\)</span></div>
+            <p>A p-integral at infinity: finite iff \(p&gt;1\). <b>Converges exactly for \(p&gt;1\).</b> (For \(p\le0\) the terms are at least \(\frac{c}{n}\), so it diverges anyway.)</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-1b4syap">
+          <span class="tag">List 7 · 4a</span>
+          <div class="exercise-body">Integral test: \(\displaystyle \sum_{n=1}^{\infty}\frac{n}{n^2+4}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(f(x)=\frac{x}{x^2+4}&gt;0\), \(f'(x)=\frac{4-x^2}{(x^2+4)^2}&lt;0\) for \(x&gt;2\): decreasing from \(N=2\).</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \int_2^t\frac{x\,dx}{x^2+4}=\frac12\ln(x^2+4)\Big|_2^t\xrightarrow[t\to\infty]{}\infty.\)</span></div>
+            <p><b>Diverges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-1aau57s">
+          <span class="tag">List 7 · 4b</span>
+          <div class="exercise-body">Integral test: \(\displaystyle \sum_{n=1}^{\infty}\frac{1}{n\sqrt{n+1}}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(f\) is positive and decreasing. Substitute \(u=\sqrt{x+1}\): \(x=u^2-1\), \(dx=2u\,du\).</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \int_1^\infty\frac{dx}{x\sqrt{x+1}}=\int_{\sqrt2}^{\infty}\frac{2\,du}{u^2-1}=\ln\frac{u-1}{u+1}\Big|_{\sqrt2}^{\infty}=0-\ln\frac{\sqrt2-1}{\sqrt2+1}=2\ln(1+\sqrt2).\)</span></div>
+            <p>Finite (\(\approx1.76\)). <b>Converges.</b> Check: \(a_n\sim\frac{1}{n^{3/2}}\), a p-series with \(p=\frac32\).</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-1aktqwr">
+          <span class="tag">List 7 · 4c</span>
+          <div class="exercise-body">Integral test: \(\displaystyle \sum_{n=2}^{\infty}\frac{\ln n}{n}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(f(x)=\frac{\ln x}{x}\), \(f'(x)=\frac{1-\ln x}{x^2}&lt;0\) for \(x&gt;e\): decreasing from \(N=3\).</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \int_3^t\frac{\ln x}{x}\,dx=\frac{(\ln x)^2}{2}\Big|_3^t\xrightarrow[t\to\infty]{}\infty.\)</span></div>
+            <p><b>Diverges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-13d78dg">
+          <span class="tag">List 7 · 5a</span>
+          <div class="exercise-body">Comparison: \(\displaystyle \sum_{n=1}^{\infty}\frac{3}{n^2+2}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>A bigger denominator gives a smaller fraction: \(0&lt;\frac{3}{n^2+2}\le\frac{3}{n^2}\), and \(\sum\frac{3}{n^2}\) converges (\(p=2\)). <b>Converges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-14761gd">
+          <span class="tag">List 7 · 5b</span>
+          <div class="exercise-body">Comparison: \(\displaystyle \sum_{n=1}^{\infty}\frac{n+1}{n^2+1}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Make it smaller: \(n+1&gt;n\) on top and \(n^2+1\le2n^2\) underneath, so</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{n+1}{n^2+1}\ge\frac{n}{2n^2}=\frac{1}{2n}.\)</span></div>
+            <p>Above half the harmonic series. <b>Diverges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-13x6fre">
+          <span class="tag">List 7 · 5c</span>
+          <div class="exercise-body">Comparison: \(\displaystyle \sum_{n=1}^{\infty}\sin\frac{\pi}{2^n}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>For \(0&lt;x\le\frac{\pi}{2}\): \(0&lt;\sin x\le x\). So \(0&lt;\sin\frac{\pi}{2^n}\le\frac{\pi}{2^n}\), and \(\sum\pi\big(\frac12\big)^n\) is geometric with \(r=\frac12\). <b>Converges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-12j8faj">
+          <span class="tag">List 7 · 5d</span>
+          <div class="exercise-body">Comparison: \(\displaystyle \sum_{n=1}^{\infty}\sin\frac{\pi}{n}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>The \(n=1\) term is \(\sin\pi=0\). For \(n\ge2\), \(\frac{\pi}{n}\in(0,\frac{\pi}{2}]\), where the sine curve lies above its chord: \(\sin x\ge\frac{2}{\pi}x\).</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \sin\frac{\pi}{n}\ge\frac{2}{\pi}\cdot\frac{\pi}{n}=\frac{2}{n}.\)</span></div>
+            <p>Above twice the harmonic series. <b>Diverges.</b> (Same answer by limit comparison: \(\sin\frac{\pi}{n}\big/\frac1n\to\pi\).)</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-1298tlk">
+          <span class="tag">List 7 · 5e</span>
+          <div class="exercise-body">Comparison: \(\displaystyle \sum_{n=0}^{\infty}\frac{2^n+\sin n!}{3^n}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(\sin n!\) is unpredictable but lies in \([-1,1]\), so the terms are \(\ge0\) and</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{2^n+\sin n!}{3^n}\le\frac{2^n+1}{3^n}=\Big(\frac23\Big)^n+\Big(\frac13\Big)^n.\)</span></div>
+            <p>Both are convergent geometric series. <b>Converges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-1337moh">
+          <span class="tag">List 7 · 5f</span>
+          <div class="exercise-body">Comparison: \(\displaystyle \sum_{n=1}^{\infty}\frac{3-2\cos n^2}{\sqrt n}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(\cos n^2\le1\), so the numerator is at least \(3-2=1\):</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{3-2\cos n^2}{\sqrt n}\ge\frac{1}{\sqrt n}.\)</span></div>
+            <p>\(\sum\frac{1}{\sqrt n}\) diverges (\(p=\frac12\)). <b>Diverges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-tdjfrt">
+          <span class="tag">List 7 · 5f′</span>
+          <div class="exercise-body">Comparison: \(\displaystyle \sum_{n=1}^{\infty}\frac{3^n+1}{n3^n+2^n}\) (printed as a second “f”)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Make it smaller: drop the \(+1\) on top, and use \(2^n\le3^n\) underneath.</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{3^n+1}{n3^n+2^n}\ge\frac{3^n}{n3^n+3^n}=\frac{1}{n+1}.\)</span></div>
+            <p>\(\sum\frac{1}{n+1}\) is the harmonic series without its first term. <b>Diverges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-17sp7db">
+          <span class="tag">List 7 · 6a</span>
+          <div class="exercise-body">Limit comparison: \(\displaystyle \sum_{n=1}^{\infty}\frac{3^n+15}{4^n-13}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Dominant terms: \(\frac{3^n}{4^n}\), so take \(b_n=\big(\frac34\big)^n\).</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{a_n}{b_n}=\frac{3^n+15}{3^n}\cdot\frac{4^n}{4^n-13}=\frac{1+15\cdot3^{-n}}{1-13\cdot4^{-n}}\to1.\)</span></div>
+            <p>\(\sum\big(\frac34\big)^n\) converges. <b>Converges.</b> (Only the \(n=1\) term is negative; one term does not change convergence.)</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-182ot2a">
+          <span class="tag">List 7 · 6b</span>
+          <div class="exercise-body">Limit comparison: \(\displaystyle \sum_{n=1}^{\infty}\frac{n+1}{\sqrt{n^3+1}}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Dominant terms: \(\frac{n}{n^{3/2}}=\frac{1}{\sqrt n}\), so take \(b_n=\frac{1}{\sqrt n}\).</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{a_n}{b_n}=\frac{(n+1)\sqrt n}{\sqrt{n^3+1}}=\frac{1+\frac1n}{\sqrt{1+\frac{1}{n^3}}}\to1.\)</span></div>
+            <p>\(\sum\frac{1}{\sqrt n}\) diverges. <b>Diverges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-18coer9">
+          <span class="tag">List 7 · 6c</span>
+          <div class="exercise-body">Limit comparison: \(\displaystyle \sum_{n=1}^{\infty}\frac{\sin\frac{\pi}{3^n}}{\sin\frac{\pi}{2^n}}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Both arguments go to \(0\), and \(\sin x\sim x\), so \(a_n\approx\frac{\pi/3^n}{\pi/2^n}=\big(\frac23\big)^n\). Take \(b_n=\big(\frac23\big)^n\):</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{a_n}{b_n}=\frac{\sin\frac{\pi}{3^n}}{\frac{\pi}{3^n}}\cdot\frac{\frac{\pi}{2^n}}{\sin\frac{\pi}{2^n}}\to1\cdot1=1.\)</span></div>
+            <p>Geometric with \(r=\frac23\). <b>Converges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-178pzzd">
+          <span class="tag">List 7 · 6g</span>
+          <div class="exercise-body">Limit comparison: \(\displaystyle \sum_{n=2}^{\infty}\big(\sqrt[n]{4}-1\big)\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(\sqrt[n]{4}-1=e^{\frac{\ln4}{n}}-1\sim\frac{\ln4}{n}\), so take \(b_n=\frac1n\):</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{a_n}{b_n}=\frac{e^{\frac{\ln4}{n}}-1}{\frac{\ln4}{n}}\cdot\ln4\to\ln4\in(0,\infty).\)</span></div>
+            <p>Harmonic series. <b>Diverges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-u2jngn">
+          <span class="tag">List 7 · 7</span>
+          <div class="exercise-body">\(\sum a_n\) converges and \(a_n&gt;0\). Must \(\sum\sin(a_n)\) converge?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p><b>Yes.</b> A convergent series has \(a_n\to0\), so from some \(N\) on, \(0&lt;a_n&lt;\pi\). There \(0&lt;\sin a_n\le a_n\) (because \(\sin x\le x\) for \(x\ge0\)).</p>
+            <p>By comparison with \(\sum a_n\), \(\sum_{n\ge N}\sin a_n\) converges. The finitely many terms before \(N\) do not matter. (Limit comparison works too: \(\frac{\sin a_n}{a_n}\to1\).)</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-18vpvjp">
+          <span class="tag">List 7 · 8a</span>
+          <div class="exercise-body">Root (Cauchy) test: \(\displaystyle \sum_{n=1}^{\infty}\frac{2^n+3^n}{3^n+4^n}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(\sqrt[n]{a^n+b^n}\to\max(a,b)\), so</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \sqrt[n]{a_n}=\frac{\sqrt[n]{2^n+3^n}}{\sqrt[n]{3^n+4^n}}\to\frac34&lt;1.\)</span></div>
+            <p><b>Converges.</b> (Why: \(3\le\sqrt[n]{2^n+3^n}\le3\sqrt[n]{2}\to3\).)</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-181r2gs">
+          <span class="tag">List 7 · 8b</span>
+          <div class="exercise-body">Root (Cauchy) test: \(\displaystyle \sum_{n=1}^{\infty}\frac{(n+1)^{2n}}{(2n^2+1)^n}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Everything is a power of \(n\): the \(n\)th root removes it.</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \sqrt[n]{a_n}=\frac{(n+1)^2}{2n^2+1}\to\frac12&lt;1.\)</span></div>
+            <p><b>Converges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-18bqo5r">
+          <span class="tag">List 7 · 8c</span>
+          <div class="exercise-body">Root (Cauchy) test: \(\displaystyle \sum_{n=1}^{\infty}\arccos^n\frac{1}{n^2}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="eqs"><span class="eq">\(\displaystyle \sqrt[n]{a_n}=\arccos\frac{1}{n^2}\to\arccos0=\frac{\pi}{2}&gt;1.\)</span></div>
+            <p><b>Diverges.</b> In fact the terms themselves grow without bound.</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-11445mg">
+          <span class="tag">List 7 · 9a</span>
+          <div class="exercise-body">Ratio test: \(\displaystyle \sum_{n=1}^{\infty}\frac{100^n}{n!}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{a_{n+1}}{a_n}=\frac{100^{n+1}}{(n+1)!}\cdot\frac{n!}{100^n}=\frac{100}{n+1}\to0&lt;1.\)</span></div>
+            <p><b>Converges.</b> The terms grow until \(n=100\), but the factorial wins in the end.</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-11y2ypd">
+          <span class="tag">List 7 · 9b</span>
+          <div class="exercise-body">Ratio test: \(\displaystyle \sum_{n=1}^{\infty}\frac{(n!)^2}{(2n)!}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\((n+1)!=(n+1)\,n!\) and \((2n+2)!=(2n+2)(2n+1)(2n)!\):</p>
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{a_{n+1}}{a_n}=\frac{(n+1)^2}{(2n+1)(2n+2)}\to\frac14&lt;1.\)</span></div>
+            <p><b>Converges.</b></p>
+          </div></details>
+        </article>
+        <article class="exercise" id="f-11o3d0e">
+          <span class="tag">List 7 · 9c</span>
+          <div class="exercise-body">Ratio test: \(\displaystyle \sum_{n=1}^{\infty}\frac{n^n}{3^nn!}\)</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="eqs"><span class="eq">\(\displaystyle \frac{a_{n+1}}{a_n}=\frac{(n+1)^{n+1}}{3^{n+1}(n+1)!}\cdot\frac{3^nn!}{n^n}=\frac13\Big(\frac{n+1}{n}\Big)^n=\frac13\Big(1+\frac1n\Big)^n\to\frac{e}{3}&lt;1.\)</span></div>
+            <p><b>Converges</b> (\(e\approx2.718&lt;3\)). With \(2^n\) instead of \(3^n\) it would diverge.</p>
+          </div></details>
+        </article>
+      </div>
+
+      <h2 class="section-title">Watch out</h2>
+      <ul class="traps">
+        <li>\(a_n\to0\) never proves convergence: it only lets the series stay in the running.</li>
+        <li>Comparing in the useless direction: “smaller than a divergent series” proves nothing.</li>
+        <li>Ratio or root limit equal to \(1\) (e.g. any \(\frac{1}{n^p}\)): the test is silent. Switch to comparison.</li>
+        <li>The integral test value is not the sum of the series.</li>
+        <li>The comparison tests need positive terms (from some \(n\) on). For mixed signs, test \(\sum|a_n|\).</li>
+      </ul>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="../../assets/js/flags.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L1 · Data types · Scientific &amp; Engineering Programming · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/lecture.css">
+  <link rel="stylesheet" href="../../assets/css/flags.css">
+</head>
+<body data-root="../../" data-course="scientific-programming" data-page="lecture-1-data-types">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>SciEng</span><span>Lecture 1</span><span>1.2</span></div>
+        <h1>Data <em>types</em></h1>
+        <p class="lede">Numbers (double, single, integers, complex), logical values and characters: how to create them, how they mix in expressions, and how to test which one you have.</p>
+        <p class="muted">Every card: the syntax to type, what it does, an example with results in the <span class="cm-demo">% comments</span>, and links to the MathWorks documentation or a MATLAB Answers / Stack Overflow thread. All of it on one line per item in the <a href="lecture-1.html">cheat sheet</a>.</p>
+      </header>
+
+      <nav class="syn-toc" aria-label="Sections"><a href="#s1">Checking and displaying</a><a href="#s2">Floating-point numbers</a><a href="#s3">Integers</a><a href="#s4">Complex numbers</a><a href="#s5">Logical and char</a></nav>
+
+      <section class="syn-section" id="s1">
+      <h2 class="section-title">Checking and displaying <span class="count">02</span></h2>
+      <div class="syn-cards">
+      <article class="syn-card" id="class">
+        <h3><span class="num">1.2.1.1</span>Which type is it?</h3>
+        <div class="syn-list"><span class="syn"><code>class(x)</code></span><span class="syn"><code>isfloat(x)</code></span><span class="syn"><code>isnumeric(x)</code></span><span class="syn"><code>isinteger(x)</code></span><span class="syn"><code>islogical(x)</code></span><span class="syn"><code>ischar(x)</code></span><span class="syn"><code>isreal(x)</code></span></div>
+        <p class="what"><code>class</code> returns the type name. The <code>is…</code> functions return true (1) or false (0).</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>class(10)          <span class="cm">% &#x27;double&#x27;</span>
+class(int16(5))    <span class="cm">% &#x27;int16&#x27;</span>
+isnumeric(true)    <span class="cm">% 0  logical is not numeric</span>
+ischar(&#x27;a&#x27;)        <span class="cm">% 1</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/class.html" target="_blank" rel="noopener">Docs: class</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/isnumeric.html" target="_blank" rel="noopener">Docs: isnumeric</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/isfloat.html" target="_blank" rel="noopener">Docs: isfloat</a></div>
+      </article>
+      <article class="syn-card" id="format">
+        <h3><span class="num">1.2.1.2</span>Display precision</h3>
+        <div class="syn-list"><span class="syn"><code>format short</code></span><span class="syn"><code>format long</code></span></div>
+        <p class="what">Changes how many digits are <b>shown</b>. The stored value never changes.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>format long
+pi           <span class="cm">% 3.141592653589793</span>
+format short
+pi           <span class="cm">% 3.1416</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/format.html" target="_blank" rel="noopener">Docs: format</a></div>
+      </article>
+      </div>
+      </section>
+
+      <section class="syn-section" id="s2">
+      <h2 class="section-title">Floating-point numbers <span class="count">03</span></h2>
+      <div class="syn-cards">
+      <article class="syn-card" id="double">
+        <h3><span class="num">1.2.2.1</span>double (the default)</h3>
+        <div class="syn-list"><span class="syn"><code>x = 10</code></span><span class="syn"><code>double(x)</code></span></div>
+        <p class="what">Every number you type is a 64-bit IEEE 754 double unless you say otherwise. Doubles stay doubles under + − × ÷.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>x1 = 10;  x2 = 0.1;
+class(x1 + x2)     <span class="cm">% &#x27;double&#x27;</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/matlab_prog/floating-point-numbers.html" target="_blank" rel="noopener">Docs: floating-point numbers</a></div>
+      </article>
+      <article class="syn-card" id="single">
+        <h3><span class="num">1.2.2.2</span>single precision</h3>
+        <div class="syn-list"><span class="syn"><code>single(x)</code></span></div>
+        <p class="what">32-bit float: about 7 significant digits instead of 16, half the memory.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>x = single(10);
+y = x + 0.1;       <span class="cm">% single + double</span>
+class(y)           <span class="cm">% &#x27;single&#x27;</span></code></pre></div>
+        <p class="watch"><b>Watch out</b>Mixing single and double gives <b>single</b>: the less precise type wins.</p>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/single.html" target="_blank" rel="noopener">Docs: single</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/double.html" target="_blank" rel="noopener">Docs: double</a></div>
+      </article>
+      <article class="syn-card" id="float-constants">
+        <h3><span class="num">1.2.2.3</span>Limits and special values</h3>
+        <div class="syn-list"><span class="syn"><code>realmax</code></span><span class="syn"><code>realmin</code></span><span class="syn"><code>realmax(&#x27;single&#x27;)</code></span><span class="syn"><code>eps</code></span><span class="syn"><code>pi</code></span><span class="syn"><code>Inf</code></span><span class="syn"><code>NaN</code></span></div>
+        <p class="what">Largest and smallest positive normal double, the gap between 1 and the next double (eps), and the two special values.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>realmax            <span class="cm">% 1.7977e+308</span>
+realmin            <span class="cm">% 2.2251e-308</span>
+realmax(&#x27;single&#x27;)  <span class="cm">% 3.4028e+38</span>
+eps                <span class="cm">% 2.2204e-16</span>
+1/0                <span class="cm">% Inf</span>
+0/0                <span class="cm">% NaN</span>
+0^0                <span class="cm">% 1</span></code></pre></div>
+        <p class="watch"><b>Watch out</b>Because of rounding, compare computed doubles with a tolerance: <code>abs(a - b) &lt; 1e-12</code>, not <code>a == b</code>.</p>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/realmax.html" target="_blank" rel="noopener">Docs: realmax</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/eps.html" target="_blank" rel="noopener">Docs: eps</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/inf.html" target="_blank" rel="noopener">Docs: Inf</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/nan.html" target="_blank" rel="noopener">Docs: NaN</a><a class="ext ans" href="https://www.mathworks.com/matlabcentral/answers/57444" target="_blank" rel="noopener">MATLAB Answers: why is 0.3 − 0.2 − 0.1 not 0?</a></div>
+      </article>
+      </div>
+      </section>
+
+      <section class="syn-section" id="s3">
+      <h2 class="section-title">Integers <span class="count">03</span></h2>
+      <div class="syn-cards">
+      <article class="syn-card" id="int-types">
+        <h3><span class="num">1.2.3.1</span>Integer types</h3>
+        <div class="syn-list"><span class="syn"><code>int8, int16, int32, int64</code></span><span class="syn"><code>uint8, uint16, uint32, uint64</code></span><span class="syn"><code>x = int16(5)</code></span></div>
+        <p class="what">Whole numbers stored in 8–64 bits. Signed intN holds −2ᴺ⁻¹ … 2ᴺ⁻¹−1; unsigned uintN holds 0 … 2ᴺ−1. They must be created explicitly.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>x = int16(5);      <span class="cm">% int16 range −32768 … 32767</span>
+u = uint16(5);     <span class="cm">% uint16 range 0 … 65535</span>
+class(x)           <span class="cm">% &#x27;int16&#x27;</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/matlab_prog/integers.html" target="_blank" rel="noopener">Docs: integers</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/int16.html" target="_blank" rel="noopener">Docs: int16</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/uint16.html" target="_blank" rel="noopener">Docs: uint16</a></div>
+      </article>
+      <article class="syn-card" id="int-arith">
+        <h3><span class="num">1.2.3.2</span>Integer arithmetic rules</h3>
+        <div class="syn-list"><span class="syn"><code>int + int</code><i>same type</i></span><span class="syn"><code>int + double scalar</code></span></div>
+        <p class="what">Results <b>round</b> to the nearest integer (halves away from zero) and <b>saturate</b> at the type limits instead of wrapping around.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>int16(5) / int16(-10)   <span class="cm">% -1   (-0.5 rounds away from zero)</span>
+int16(32767) + 1        <span class="cm">% 32767   saturates</span>
+uint16(-10)             <span class="cm">% 0       saturates at the bottom</span>
+int16(5) + 2.7          <span class="cm">% 8   int16: the double is absorbed</span>
+int16(5) + uint16(5)    <span class="cm">% error: different integer types</span></code></pre></div>
+        <p class="lec-note"><b>About the lecture code</b>In <code>z3 = x3*uint16(x1) - …</code>, <code>uint16(-10)</code> is already 0, so the whole expression ends up 0. The comment talks about int16, but these are uint16 values.</p>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/matlab_prog/integers.html" target="_blank" rel="noopener">Docs: integers</a></div>
+      </article>
+      <article class="syn-card" id="intmax">
+        <h3><span class="num">1.2.3.3</span>Integer limits</h3>
+        <div class="syn-list"><span class="syn"><code>intmax</code></span><span class="syn"><code>intmin</code></span><span class="syn"><code>intmax(&#x27;int16&#x27;)</code></span></div>
+        <p class="what">Without an argument, the limits of int32.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>intmax             <span class="cm">% 2147483647</span>
+intmin             <span class="cm">% -2147483648</span>
+intmax(&#x27;uint8&#x27;)    <span class="cm">% 255</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/intmax.html" target="_blank" rel="noopener">Docs: intmax</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/intmin.html" target="_blank" rel="noopener">Docs: intmin</a></div>
+      </article>
+      </div>
+      </section>
+
+      <section class="syn-section" id="s4">
+      <h2 class="section-title">Complex numbers <span class="count">01</span></h2>
+      <div class="syn-cards">
+      <article class="syn-card" id="complex">
+        <h3><span class="num">1.2.4.1</span>Complex numbers</h3>
+        <div class="syn-list"><span class="syn"><code>z = a + b*1i</code></span><span class="syn"><code>real(z), imag(z)</code></span><span class="syn"><code>abs(z), angle(z)</code></span><span class="syn"><code>isreal(z)</code></span></div>
+        <p class="what">Not a separate type: a double with an imaginary part. <code>abs</code> is the modulus, <code>angle</code> the argument in radians.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>1i^2               <span class="cm">% -1</span>
+z = 1 + 1i;
+real(z), imag(z)   <span class="cm">% 1, 1</span>
+abs(z)             <span class="cm">% 1.4142</span>
+angle(z)           <span class="cm">% 0.7854  (= pi/4)</span>
+z - abs(z)*exp(1i*angle(z))   <span class="cm">% 0  (exponential form)</span>
+class(z)           <span class="cm">% &#x27;double&#x27;</span>
+isreal(z)          <span class="cm">% 0</span></code></pre></div>
+        <p class="watch"><b>Watch out</b>Write <code>1i</code>, not <code>i</code>: <code>i</code> is often overwritten as a loop counter.</p>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/matlab_prog/complex-numbers.html" target="_blank" rel="noopener">Docs: complex numbers</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/abs.html" target="_blank" rel="noopener">Docs: abs</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/angle.html" target="_blank" rel="noopener">Docs: angle</a></div>
+      </article>
+      </div>
+      </section>
+
+      <section class="syn-section" id="s5">
+      <h2 class="section-title">Logical and char <span class="count">04</span></h2>
+      <div class="syn-cards">
+      <article class="syn-card" id="logical">
+        <h3><span class="num">1.2.5.1</span>Logical values</h3>
+        <div class="syn-list"><span class="syn"><code>true, false</code></span><span class="syn"><code>logical(x)</code></span></div>
+        <p class="what">Stored as 1 and 0. Arithmetic on them gives doubles.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>x = true;
+x + 5              <span class="cm">% 6   (double)</span>
+class(x)           <span class="cm">% &#x27;logical&#x27;</span>
+islogical(true)    <span class="cm">% 1</span>
+isnumeric(true)    <span class="cm">% 0</span>
+isnumeric(0.33*true)   <span class="cm">% 1</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/logical.html" target="_blank" rel="noopener">Docs: logical</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/true.html" target="_blank" rel="noopener">Docs: true</a></div>
+      </article>
+      <article class="syn-card" id="logic-ops">
+        <h3><span class="num">1.2.5.2</span>Logical operators</h3>
+        <div class="syn-list"><span class="syn"><code>~a</code><i>not</i></span><span class="syn"><code>a &amp; b</code><i>and</i></span><span class="syn"><code>a | b</code><i>or</i></span></div>
+        <p class="what">Work element by element on arrays of any size.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>~true              <span class="cm">% 0</span>
+true | false       <span class="cm">% 1</span>
+true &amp; false       <span class="cm">% 0</span>
+~(~false &amp; false)  <span class="cm">% 1  law of non-contradiction</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/and.html" target="_blank" rel="noopener">Docs: and</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/or.html" target="_blank" rel="noopener">Docs: or</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/not.html" target="_blank" rel="noopener">Docs: not</a></div>
+      </article>
+      <article class="syn-card" id="char">
+        <h3><span class="num">1.2.5.3</span>Characters</h3>
+        <div class="syn-list"><span class="syn"><code>c = &#x27;a&#x27;</code></span><span class="syn"><code>uint16(c)</code></span><span class="syn"><code>char(n)</code></span></div>
+        <p class="what">A char is a Unicode code (0–65535). Converting back and forth gives the code or the character.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>uint16(&#x27;a&#x27;)        <span class="cm">% 97</span>
+char(98)           <span class="cm">% &#x27;b&#x27;</span>
+char(uint16(&#x27;a&#x27;) + 2)   <span class="cm">% &#x27;c&#x27;</span>
+ischar(&#x27;a&#x27;)        <span class="cm">% 1</span></code></pre></div>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/char.html" target="_blank" rel="noopener">Docs: char</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/ischar.html" target="_blank" rel="noopener">Docs: ischar</a></div>
+      </article>
+      <article class="syn-card" id="relational">
+        <h3><span class="num">1.2.5.4</span>Relational operators</h3>
+        <div class="syn-list"><span class="syn"><code>&lt;   &lt;=   &gt;   &gt;=</code></span><span class="syn"><code>==</code><i>equal</i></span><span class="syn"><code>~=</code><i>not equal</i></span></div>
+        <p class="what">Compare values and return logical 1 or 0. Chars are compared by their codes.</p>
+        <p class="out-label">Example</p>
+        <div class="code"><pre><code>1 &lt; 2              <span class="cm">% 1</span>
+1.1 &lt;= 2.2         <span class="cm">% 1</span>
+&#x27;b&#x27; &gt;= &#x27;a&#x27;         <span class="cm">% 1  (98 ≥ 97)</span>
+1 ~= 2             <span class="cm">% 1</span>
+(1 &lt; 2) &amp; (1 == 1) <span class="cm">% 1</span></code></pre></div>
+        <p class="watch"><b>Watch out</b>“Not equal” is <code>~=</code>; <code>!=</code> does not exist in MATLAB.</p>
+        <div class="links"><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/lt.html" target="_blank" rel="noopener">Docs: lt</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/eq.html" target="_blank" rel="noopener">Docs: eq</a><a class="ext doc" href="https://www.mathworks.com/help/matlab/ref/ne.html" target="_blank" rel="noopener">Docs: ne</a></div>
+      </article>
+      </div>
+      </section>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="js/lecture.js"></script>
+<script src="../../assets/js/flags.js"></script>
+</body>
+</html>
