@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/analysis.css">
+  <link rel="stylesheet" href="css/recipes.css">
   <link rel="stylesheet" href="../../assets/css/flags.css">
 </head>
 <body data-root="../../" data-course="analysis-2" data-page="gradient">
@@ -24,7 +25,20 @@
         <h1>Gradient, directional derivative & differential</h1>
         <p class="lede">The gradient packs both partials into one vector. Dotting it with a unit direction gives the rate of change in that direction, and the differential uses the same numbers to approximate small changes.</p>
       </header>
-      <h2 class="section-title">Key formulas</h2>
+      <h2 class="section-title">How to solve <span class="count">02</span></h2>
+      <nav class="recipe-chips" aria-label="Recipes on this page"><a href="#recipe-directional"><span>1</span>Directional derivative and steepest direction</a><a href="#recipe-differential"><span>2</span>Estimate a value with the differential</a></nav>
+      <section class="recipe" id="recipe-directional">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Directional derivative and steepest direction</h3><p class="recipe-when"><b>Use when</b>"Rate of change of \(f\) at \(P\) in the direction of …".</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Take the derivatives</h4><p>\(\nabla f=(f_x,f_y)\), evaluated at \(P\).</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Make the direction a unit vector</h4><p>From a vector \(\vec v\), or from \(P\) towards a point \(Q\) with \(\vec v=Q-P\).</p><div class="eqs"><span class="eq">\(\displaystyle \vec u=\frac{\vec v}{|\vec v|}\)</span></div><p class="rs-why"><b>Why</b>Without dividing by \(|\vec v|\) the answer is scaled by the length of \(\vec v\).</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Use the formula</h4><p>The result is a <b>number</b>, not a vector.</p><div class="eqs"><span class="eq">\(\displaystyle D_{\vec u}f(P)=\nabla f(P)\cdot\vec u\)</span></div></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Fastest change</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">direction of \(\nabla f\)</span><span class="rs-then">fastest increase, rate \(|\nabla f|\)</span></div><div class="rs-case"><span class="rs-if">direction of \(-\nabla f\)</span><span class="rs-then">fastest decrease, rate \(-|\nabla f|\)</span></div><div class="rs-case"><span class="rs-if">perpendicular to \(\nabla f\)</span><span class="rs-then">no change (along the level curve)</span></div></div></div></li></ol>
+        <p class="recipe-check"><b>Check</b>If \(f\) is not differentiable at \(P\) (a piecewise function at the origin), use the definition \(\lim_{h\to0}\frac{f(P+h\vec u)-f(P)}{h}\).</p><p class="recipe-ex"><b>Practise on</b><a href="#f-37dlra">List 5 · 1</a> · <a href="#f-2xe02b">List 5 · 2</a> · <a href="#f-2needc">List 5 · 3</a> · <a href="#f-4lbm85">List 5 · 4</a></p>
+      </section>
+      <section class="recipe" id="recipe-differential">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 3 steps</span><h3>Estimate a value with the differential</h3><p class="recipe-when"><b>Use when</b>"Use differentials to approximate \(f(1.04,\,1.98)\)".</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Pick a nearby easy point</h4><p>Round to \((x_0,y_0)\) where \(f\) is easy to compute, e.g. \((1,2)\).</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Take the derivatives at that point</h4><p>\(f(x_0,y_0)\), \(f_x\), \(f_y\).</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Use the formula</h4><div class="eqs"><span class="eq">\(\displaystyle dx=x-x_0,\quad dy=y-y_0\)</span><span class="eq">\(\displaystyle f(x,y)\approx f(x_0,y_0)+f_x\,dx+f_y\,dy\)</span></div></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#f-41ceu7">List 5 · 6</a> · <a href="#f-3rct58">List 5 · 7</a></p>
+      </section>
+
+          <h2 class="section-title">Key formulas</h2>
           <div class="formula-grid">
           <article class="formula">
             <h3>Gradient</h3>
@@ -95,55 +109,55 @@
 
           <h2 class="section-title">Worked examples <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
           <div class="exercise-list">
-          <article class="exercise">
+          <article class="exercise" id="f-37dlra">
             <span class="tag">List 5 · 1</span>
             <div class="exercise-body">\(f=\dfrac{xy}{x^2+y^2},\ g=\dfrac{xy^2}{x^2+y^2}\) (both \(0\) at origin). Find \(f_{\vec u}(0,0),\ g_{\vec u}(0,0)\), \(\vec u=\big(\frac{\sqrt 2 }{2},\frac{\sqrt 2 }{2}\big)\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Use the definition (the functions are piecewise). \(t\vec u=\big(\frac{\sqrt 2 }{2}t,\frac{\sqrt 2 }{2}t\big)\).</p><p>\(f(t\vec u)=\frac{t^2/2}{t^2}=\frac{1}{2}\), so \(\frac{f(t\vec u)-0}{t}=\frac{1}{2t}\rightarrow±\infty\). <b>\(f_{\vec u}(0,0)\) does not exist.</b></p><p>\(g(t\vec u)=\frac{(\sqrt 2 /2)^3t^3}{t^2}=\frac{\sqrt 2 }{4}t\), so \(\frac{g(t\vec u)}{t}=\frac{\sqrt 2 }{4}\). <b>\(g_{\vec u}(0,0)=\frac{\sqrt 2 }{4}\).</b></p><p>Note \(g_x(0,0)=g_y(0,0)=0\), so \(\nabla g\cdot\vec u=0\neq\frac{\sqrt 2 }{4}\): \(g\) is not differentiable at the origin and the shortcut formula would have been wrong.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-2xe02b">
             <span class="tag">List 5 · 2</span>
             <div class="exercise-body">A student's answer for \(f=x^2e^y\) at \((1,0)\), direction \(4\vec i+3\vec j\), was \(\frac{8}{5}\vec i+\frac{3}{5}\vec j\). Why is it wrong, and what is correct?</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>(a) A directional derivative is a dot product — a <b>scalar</b>, not a vector.</p><p>(b) \(\nabla f=(2xe^y,x^2e^y)=(2,1)\), \(\vec u=\big(\frac{4}{5},\frac{3}{5}\big)\): <div class="eqs"><span class="eq">\(f_{\vec u}=2\cdot\frac{4}{5}+1\cdot\frac{3}{5}=\frac{11}{5}.\)</span></div></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-2needc">
             <span class="tag">List 5 · 3</span>
             <div class="exercise-body">At \((2,1)\): rate toward \((1,3)\) is \(-\frac{2\sqrt 5 }{5}\), rate toward \((5,5)\) is \(1\). Find \(f_x,f_y\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Unit vectors: toward \((1,3)\): \(\frac{(-1,2)}{\sqrt 5 }\); toward \((5,5)\): \(\frac{(3,4)}{5}\).</p><div class="eqs"><span class="eq">\(\dfrac{-f_x+2f_y}{\sqrt 5 }=-\dfrac{2}{\sqrt 5 },\)</span><span class="eq">\(\dfrac{3f_x+4f_y}{5}=1\)</span></div><p>So \(-f_x+2f_y=-2\) and \(3f_x+4f_y=5\): <b>\(f_x(2,1)=\frac{9}{5},\ f_y(2,1)=-\frac{1}{10}\)</b>.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-4lbm85">
             <span class="tag">List 5 · 4</span>
             <div class="exercise-body">\(f=(e^x-x)\cos y\). Vector normal to the level curve at \((2,3)\), pointing where \(f\) decreases fastest.</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(\nabla f=\big((e^x-1)\cos y,\ -(e^x-x)\sin y\big)\). Fastest decrease is \(-\nabla f\):</p><div class="eqs"><span class="eq">\(\displaystyle -\nabla f(2,3)=\big(-(e^2-1)\cos3,\ (e^2-2)\sin3\big)\approx(6.33,\ 0.76).\)</span></div><p>It is automatically perpendicular to the level curve.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-4bc0j6">
             <span class="tag">List 5 · 5</span>
             <div class="exercise-body">\(f(1,3)=7,\ \nabla f(1,3)=2\vec i-5\vec j\). (a) Tangent line to the level curve. (b) Tangent plane to \(z=f(x,y)\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>(a) \(2(x-1)-5(y-3)=0\;\Longleftrightarrow\;2x-5y+13=0\).</p><p>(b) \(z=7+2(x-1)-5(y-3)\;\Longleftrightarrow\;z=2x-5y+20\).</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-41ceu7">
             <span class="tag">List 5 · 6</span>
             <div class="exercise-body">Differentials: (a) \(f=xe^{-2y}\) at \((2,0)\); (b) \(h=e^{-3t}\sin(x+5t)\) at \((\pi/2,0)\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>(a) \(f_x=e^{-2y}=1,\ f_y=-2xe^{-2y}=-4\): \(\ df=dx-4\,dy\).</p><p>(b) \(h_x=e^{-3t}\cos(x+5t)=\cos\frac{\pi}{2}=0\), \(h_t=-3e^{-3t}\sin(x+5t)+5e^{-3t}\cos(x+5t)=-3\): \(\ dh=-3\,dt\).</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-3rct58">
             <span class="tag">List 5 · 7</span>
             <div class="exercise-body">\(df\) for \(f=\sqrt{x^2+y^3}\) at \((1,2)\); estimate \(f(1.04,1.98)\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(f(1,2)=3\). \(f_x=\frac{x}{f}=\frac{1}{3},\ f_y=\frac{3y^2}{2f}=2\). So \(df=\frac{1}{3}dx+2\,dy\).</p><p>With \(dx=0.04,\ dy=-0.02\): \(df=0.0133-0.04=-0.0267\).</p><div class="eqs"><span class="eq">\(f(1.04,1.98)\approx3-0.0267\approx2.973\)</span><span class="eq">\((\text{exact }2.9739).\)</span></div></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-10waiqq">
             <span class="tag">List 5 · 10</span>
             <div class="exercise-body">Distance between \(l_1:\frac{x+1}{1}=\frac{y+2}{2}=\frac{z}{2}\) and \(l_2:\frac{x}{1}=\frac{y+1}{2}=\frac{z-1}{-2}\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(P_1=(-1,-2,0),\ \vec d_1=(1,2,2)\); \(P_2=(0,-1,1),\ \vec d_2=(1,2,-2)\).</p><p>\(\vec n=\vec d_1\times\vec d_2=(-8,4,0)\), \(|\vec n|=4\sqrt 5 \). \(\overrightarrow{P_1P_2}=(1,1,1)\), \(\overrightarrow{P_1P_2}\cdot\vec n=-4\).</p><div class="eqs"><span class="eq">\(d=\dfrac{4}{4\sqrt 5 }=\dfrac{\sqrt 5 }{5}\approx0.447.\)</span></div></div></details>
           </article>
-          <article class="exercise extra">
+          <article class="exercise extra" id="f-15c7svl">
             <span class="tag">Extra example</span>
             <div class="exercise-body">\(f=xyz\) at \((1,2,3)\) in the direction of \((1,1,1)\).</div>
 

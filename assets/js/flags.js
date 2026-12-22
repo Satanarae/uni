@@ -84,6 +84,8 @@
      title: el => headText(el) || texText(el.querySelector('figcaption')).slice(0, 80)},
     {sel: 'div.rule-card', kind: 'Rule of thumb'},
     {sel: 'section.method-card', kind: 'Method'},
+    {sel: 'section.recipe', kind: 'Solving recipe', title: el => texText(el.querySelector('h3')),
+     preview: el => [...el.querySelectorAll('.rs-body > h4')].map((h, i) => (i + 1) + '. ' + h.textContent).join('   ')},
     {sel: 'article.ref-card', kind: 'Command'},
     {sel: 'article.syn-card', kind: 'Syntax'},
     {sel: 'section.lab-step', kind: 'Lab step', title: el => el.dataset.title || headText(el),
@@ -111,7 +113,8 @@
 
   function describe(el, rule, seen) {
     const title = (rule.title ? rule.title(el) : headText(el)) || clip(texText(el), 60) || rule.kind;
-    let base = el.id && !rule.dynamic ? '#' + el.id : rule.kind + '::' + title;
+    // ids starting with f- are the build's copy of the automatic anchors below: key by title as usual
+    let base = el.id && !rule.dynamic && !el.id.startsWith('f-') ? '#' + el.id : rule.kind + '::' + title;
     const n = (seen[base] = (seen[base] || 0) + 1);
     if (n > 1) base += '::' + n;
     const key = course + '/' + page + '::' + base;

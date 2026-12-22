@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/analysis.css">
+  <link rel="stylesheet" href="css/recipes.css">
   <link rel="stylesheet" href="../../assets/css/flags.css">
 </head>
 <body data-root="../../" data-course="analysis-2" data-page="improper-integrals">
@@ -24,7 +25,20 @@
         <h1>Improper integrals</h1>
         <p class="lede">An integral is improper when the interval is infinite or the integrand blows up somewhere on it. You never "plug in ∞": replace the bad endpoint with a variable, integrate normally, then take a limit. If the limit is a finite number the integral converges; otherwise it diverges.</p>
       </header>
-      <h2 class="section-title">Key formulas</h2>
+      <h2 class="section-title">How to solve <span class="count">02</span></h2>
+      <nav class="recipe-chips" aria-label="Recipes on this page"><a href="#recipe-improper-compute"><span>1</span>Compute an improper integral</a><a href="#recipe-improper-test"><span>2</span>Converges or diverges, without computing</a></nav>
+      <section class="recipe" id="recipe-improper-compute">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 5 steps</span><h3>Compute an improper integral</h3><p class="recipe-when"><b>Use when</b>An integral with \(\infty\) as a limit, or an integrand that blows up somewhere on the interval.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Find every problem point</h4><p>Mark the infinite limits, and every point of \([a,b]\) where the integrand is undefined: zeros of a denominator, \(\ln x\) or \(1/\sqrt x\) at \(0\), \(\tan x\) at \(\pi/2\).</p><p class="rs-why"><b>Why</b>A problem point inside the interval is easy to miss, and then the "answer" is wrong. \(\int_0^2\frac{dx}{(x-1)^2}\) has one at \(x=1\).</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Split so that each piece has one problem, at one end</h4><p>Cut at every interior problem point. For \((-\infty,\infty)\) cut at any convenient \(c\), usually \(0\).</p><div class="eqs"><span class="eq">\(\displaystyle \int_{-\infty}^{\infty}f\,dx=\int_{-\infty}^{0}f\,dx+\int_{0}^{\infty}f\,dx\)</span></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Replace the problem end with a variable</h4><p>Turn each piece into a limit of an ordinary integral.</p><div class="eqs"><span class="eq">\(\displaystyle \int_a^{\infty}f\,dx=\lim_{t\to\infty}\int_a^{t}f\,dx\)</span><span class="eq">\(\displaystyle \int_a^{b}f\,dx=\lim_{t\to a^+}\int_t^{b}f\,dx\ \ (f\text{ blows up at }a)\)</span></div></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Integrate on the finite piece</h4><p>Find an antiderivative \(F\) as usual (substitution, by parts, partial fractions) and evaluate \(F(t)-F(a)\).</p></div></li><li class="rs"><span class="rs-num">5</span><div class="rs-body"><h4>Take the limit and decide</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">every piece has a finite limit</span><span class="rs-then">converges; the value is the sum of the pieces</span></div><div class="rs-case"><span class="rs-if">any piece is \(\pm\infty\) or has no limit</span><span class="rs-then">the whole integral diverges</span></div></div><p class="rs-why"><b>Why</b>Infinities in different pieces never cancel: \(\int_{-\infty}^{\infty}\frac{x}{x^2+1}dx\) diverges even though the integrand is odd.</p></div></li></ol>
+        <p class="recipe-check"><b>Check</b>A positive integrand must give a positive value. Differentiate \(F\) to confirm the antiderivative.</p><p class="recipe-ex"><b>Practise on</b><a href="#f-fvln1">List 1 · 1a</a> · <a href="#f-1yx0g87">List 1 · 1c</a> · <a href="#f-1xj2frc">List 1 · 1f</a> · <a href="#f-1odceda">List 1 · 2a</a></p>
+      </section>
+      <section class="recipe" id="recipe-improper-test">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 5 steps</span><h3>Converges or diverges, without computing</h3><p class="recipe-when"><b>Use when</b>The task says "comparison" or "limit comparison", or there is no antiderivative you can find.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Locate the trouble</h4><p>At \(\infty\), at a finite point where the integrand blows up, or both (then split and test each piece).</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Find how the integrand behaves near the trouble</h4><p>Keep only the dominant terms. Near \(\infty\) the highest powers win; near \(0\) the lowest. Bounded factors such as \(\cos^2x\) or \(\sin x\) only change the constant.</p><div class="eqs"><span class="eq">\(\displaystyle \frac{\sqrt x+1}{x(x+1)}\sim\frac{\sqrt x}{x^2}=\frac{1}{x^{3/2}}\quad(x\to\infty)\)</span></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Compare with a p-integral</h4><div class="eqs"><span class="eq">\(\displaystyle \int_1^{\infty}\frac{dx}{x^p}\ \text{converges}\iff p>1,\qquad\int_0^{1}\frac{dx}{x^p}\ \text{converges}\iff p<1\)</span></div><p class="rs-why"><b>Why</b>The two conditions are opposite. Near \(\infty\) a function must fall fast; near \(0\) it may not blow up too fast.</p></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Make it rigorous with a test</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">Comparison: \(0\le f\le g\) and \(\int g\) converges</span><span class="rs-then">\(\int f\) converges</span></div><div class="rs-case"><span class="rs-if">Comparison: \(f\ge g\ge0\) and \(\int g\) diverges</span><span class="rs-then">\(\int f\) diverges</span></div><div class="rs-case"><span class="rs-if">Limit comparison: \(\lim\frac{f}{g}=L\in(0,\infty)\)</span><span class="rs-then">same behaviour as \(\int g\)</span></div></div><p class="rs-why"><b>Why</b>"Smaller than a divergent integral" and "bigger than a convergent one" prove nothing.</p></div></li><li class="rs"><span class="rs-num">5</span><div class="rs-body"><h4>Sign changes? Test the absolute value</h4><p>If \(\int|f|\) converges, so does \(\int f\).</p><div class="eqs"><span class="eq">\(\displaystyle \left|\frac{\sin x}{x^2}\right|\le\frac{1}{x^2}\)</span></div></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#f-1w4y4aj">List 1 · 3a</a> · <a href="#f-1woxboh">List 1 · 3c</a> · <a href="#f-1tn1p1s">List 1 · 3h</a> · <a href="#f-1ydj7xw">List 1 · 4a</a> · <a href="#f-6dz1p">List 1 · 4b</a></p>
+      </section>
+
+          <h2 class="section-title">Key formulas</h2>
           <div class="formula-grid">
           <article class="formula">
             <h3>Type I — infinite interval</h3>
@@ -93,145 +107,145 @@
 
           <h2 class="section-title">Worked examples <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
           <div class="exercise-list">
-          <article class="exercise">
+          <article class="exercise" id="f-fvln1">
             <span class="tag">List 1 · 1a</span>
             <div class="exercise-body"><div class="eqs"><span class="eq">\(\displaystyle \int_{-\infty}^{0}e^{3x}\,dx\)</span></div></div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><div class="eqs"><span class="eq">\(\displaystyle \lim_{t\rightarrow-\infty}\Big[\tfrac{1}{3}e^{3x}\Big]_t^0=\lim_{t\rightarrow-\infty}\Big(\tfrac{1}{3}-\tfrac{1}{3}e^{3t}\Big)=\tfrac{1}{3}.\)</span></div><p><b>Converges to \(1/3\).</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1yn0uj8">
             <span class="tag">List 1 · 1b</span>
             <div class="exercise-body"><div class="eqs"><span class="eq">\(\displaystyle \int_{0}^{\infty}xe^{-2x}\,dx\)</span></div></div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>By parts with \(u=x,\ dv=e^{-2x}dx\): \(\int xe^{-2x}dx=-\frac{x}{2}e^{-2x}-\frac{1}{4}e^{-2x}\).</p><div class="eqs"><span class="eq">\(\displaystyle \lim_{t\rightarrow\infty}\Big[-\tfrac{x}{2}e^{-2x}-\tfrac{1}{4}e^{-2x}\Big]_0^t=(0-0)-\big(0-\tfrac{1}{4}\big)=\tfrac{1}{4}.\)</span></div><p><b>Converges to \(1/4\).</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1yx0g87">
             <span class="tag">List 1 · 1c</span>
             <div class="exercise-body"><div class="eqs"><span class="eq">\(\displaystyle \int_{-\infty}^{\infty}xe^{-3x^2}\,dx\)</span></div></div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Split at 0. With \(u=-3x^2\): \(\int xe^{-3x^2}dx=-\frac{1}{6}e^{-3x^2}\).</p><div class="eqs"><span class="eq">\(\displaystyle \int_0^\infty xe^{-3x^2}dx=\tfrac{1}{6},\)</span><span class="eq">\(\displaystyle \int_{-\infty}^0xe^{-3x^2}dx=-\tfrac{1}{6}.\)</span></div><p>Both halves converge, so the whole integral <b>converges to \(0\)</b>.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1y31n5a">
             <span class="tag">List 1 · 1d</span>
             <div class="exercise-body"><div class="eqs"><span class="eq">\(\displaystyle \int_{2}^{\infty}\frac{dx}{(x+3)^{3/2}}\)</span></div></div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><div class="eqs"><span class="eq">\(\displaystyle \lim_{t\rightarrow\infty}\Big[-2(x+3)^{-1/2}\Big]_2^t=0+\frac{2}{\sqrt 5 }=\frac{2}{\sqrt 5 }.\)</span></div><p><b>Converges.</b> (Behaves like \(p=3/2&gt;1\).)</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1yd18u9">
             <span class="tag">List 1 · 1e</span>
             <div class="exercise-body"><div class="eqs"><span class="eq">\(\displaystyle \int_{2}^{\infty}\frac{dx}{\sqrt{x+3}}\)</span></div></div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><div class="eqs"><span class="eq">\(\displaystyle \lim_{t\rightarrow\infty}\Big[2\sqrt{x+3}\Big]_2^t=\infty.\)</span></div><p><b>Diverges.</b> (Behaves like \(p=1/2\le1\).)</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1xj2frc">
             <span class="tag">List 1 · 1f</span>
             <div class="exercise-body"><div class="eqs"><span class="eq">\(\displaystyle \int_{-\infty}^{\infty}\frac{x}{x^2+1}\,dx\)</span></div></div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><div class="eqs"><span class="eq">\(\displaystyle \int_0^\infty\frac{x}{x^2+1}dx=\lim_{t\rightarrow\infty}\tfrac{1}{2}\ln(1+t^2)=\infty.\)</span></div><p>One half diverges, so the integral <b>diverges</b> — even though the integrand is odd. The "answer 0" comes only from the symmetric limit \(\lim_{t\rightarrow\infty}\int_{-t}^t\), which is not the definition.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1xt21gb">
             <span class="tag">List 1 · 1g</span>
             <div class="exercise-body"><div class="eqs"><span class="eq">\(\displaystyle \int_{e}^{\infty}\frac{dx}{x(\ln x)^2}\)</span></div></div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Substitute \(u=\ln x,\ du=dx/x\): \(\int u^{-2}du=-1/u\).</p><div class="eqs"><span class="eq">\(\displaystyle \lim_{t\rightarrow\infty}\Big[-\frac{1}{\ln x}\Big]_e^t=0+1=1.\)</span></div><p><b>Converges to 1.</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1wz38de">
             <span class="tag">List 1 · 1h</span>
             <div class="exercise-body"><div class="eqs"><span class="eq">\(\displaystyle \int_{1}^{\infty}\frac{\ln x}{x^3}\,dx\)</span></div></div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Parts with \(u=\ln x,\ dv=x^{-3}dx\): \(\int\frac{\ln x}{x^3}dx=-\frac{\ln x}{2x^2}-\frac{1}{4x^2}\).</p><div class="eqs"><span class="eq">\(\Big[-\dfrac{\ln x}{2x^2}-\dfrac{1}{4x^2}\Big]_1^\infty=0-\Big(0-\dfrac{1}{4}\Big)=\dfrac{1}{4}.\)</span></div><p><b>Converges to \(1/4\).</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1x92u2d">
             <span class="tag">List 1 · 1i</span>
             <div class="exercise-body"><div class="eqs"><span class="eq">\(\displaystyle \int_{0}^{\infty}\frac{dx}{\sqrt{x}(1+x)}\)</span></div></div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Improper at both ends. Substitute \(u=\sqrt x ,\ dx=2u\,du\):</p><div class="eqs"><span class="eq">\(\displaystyle \int_0^\infty\frac{2u\,du}{u(1+u^2)}=2\big[\arctan u\big]_0^\infty=2\cdot\frac{\pi}{2}=\pi.\)</span></div><p><b>Converges to \(\pi\).</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1odceda">
             <span class="tag">List 1 · 2a</span>
             <div class="exercise-body"><div class="eqs"><span class="eq">\(\displaystyle \int_{0}^{1}\frac{\ln x}{\sqrt x }\,dx\)</span></div></div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Type II at \(0\). Parts with \(u=\ln x,\ dv=x^{-1/2}dx\): \(\int\frac{\ln x}{\sqrt x }dx=2\sqrt x \ln x-4\sqrt x \).</p><div class="eqs"><span class="eq">\(\displaystyle \lim_{t\rightarrow0^+}\Big[2\sqrt x \ln x-4\sqrt x \Big]_t^1=-4-\lim_{t\rightarrow0^+}\big(2\sqrt t \ln t-4\sqrt t \big)=-4.\)</span></div><p>(\(\sqrt t \ln t\rightarrow0\).) <b>Converges to \(-4\).</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1o3csob">
             <span class="tag">List 1 · 2b</span>
             <div class="exercise-body"><div class="eqs"><span class="eq">\(\displaystyle \int_{0}^{3}\frac{dx}{x\sqrt x }\)</span></div></div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(\frac{1}{x\sqrt x }=x^{-3/2}\), a p-integral at 0 with \(p=3/2\ge1\).</p><div class="eqs"><span class="eq">\(\displaystyle \lim_{t\rightarrow0^+}\Big[-2x^{-1/2}\Big]_t^3=-\frac{2}{\sqrt 3 }+\lim_{t\rightarrow0^+}\frac{2}{\sqrt t }=\infty.\)</span></div><p><b>Diverges.</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1w4y4aj">
             <span class="tag">List 1 · 3a</span>
             <div class="exercise-body">Comparison: \(\displaystyle \int_1^\infty\frac{\cos^2x}{1+x^2}dx\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(0\le\frac{\cos^2x}{1+x^2}\le\frac{1}{1+x^2}\) and \(\int_1^\infty\frac{dx}{1+x^2}=\frac{\pi}{2}-\frac{\pi}{4}=\frac{\pi}{4}&lt;\infty\).</p><p>Smaller than convergent ⇒ <b>converges</b>.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1wexpzi">
             <span class="tag">List 1 · 3b</span>
             <div class="exercise-body">Comparison: \(\displaystyle \int_1^\infty\frac{\sqrt{1+\sqrt x }}{\sqrt x }dx\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(\sqrt{1+\sqrt x }\ge1\), so the integrand \(\ge\frac{1}{\sqrt x }\), and \(\int_1^\infty x^{-1/2}dx\) diverges (\(p=\frac{1}{2}\)).</p><p>Bigger than divergent ⇒ <b>diverges</b>.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1woxboh">
             <span class="tag">List 1 · 3c</span>
             <div class="exercise-body">Comparison: \(\displaystyle \int_1^\infty\frac{dx}{x(\sqrt x +1)}\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(\frac{1}{x(\sqrt x +1)}\le\frac{1}{x\sqrt x }=x^{-3/2}\), \(p=\frac{3}{2}&gt;1\).</p><p><b>Converges.</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1wywxdg">
             <span class="tag">List 1 · 3d</span>
             <div class="exercise-body">Comparison: \(\displaystyle \int_\pi^\infty\frac{x+\sin x}{x^3}dx\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>For \(x\ge\pi\): \(0\le\frac{x+\sin x}{x^3}\le\frac{x+x}{x^3}=\frac{2}{x^2}\), and \(\int_\pi^\infty\frac{2}{x^2}dx&lt;\infty\).</p><p><b>Converges.</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1x8wj2f">
             <span class="tag">List 1 · 3e</span>
             <div class="exercise-body">Comparison: \(\displaystyle \int_1^\infty\frac{dx}{x+e^{2x}}\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(\frac{1}{x+e^{2x}}\le e^{-2x}\) and \(\int_1^\infty e^{-2x}dx=\frac{1}{2}e^{-2}\).</p><p><b>Converges.</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1xiw4re">
             <span class="tag">List 1 · 3f</span>
             <div class="exercise-body">Comparison: \(\displaystyle \int_1^\infty\frac{dx}{\sqrt{x^3+1}}\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(\sqrt{x^3+1}&gt;x^{3/2}\Rightarrow\frac{1}{\sqrt{x^3+1}}&lt;x^{-3/2}\), \(p=\frac{3}{2}\).</p><p><b>Converges.</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1xsvqgd">
             <span class="tag">List 1 · 3g</span>
             <div class="exercise-body">Comparison: \(\displaystyle \int_0^{\pi/2}\frac{dx}{x\sin x}\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>On \((0,\pi/2]\), \(0&lt;\sin x\le x\), so \(\frac{1}{x\sin x}\ge\frac{1}{x^2}\). \(\int_0^{\pi/2}x^{-2}dx\) diverges (\(p=2\ge1\) at 0).</p><p><b>Diverges.</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1tn1p1s">
             <span class="tag">List 1 · 3h</span>
             <div class="exercise-body">Comparison: \(\displaystyle \int_0^{1}\frac{e^{-x}}{\sqrt x }dx\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(0&lt;\frac{e^{-x}}{\sqrt x }\le\frac{1}{\sqrt x }\) on \((0,1]\), and \(\int_0^1x^{-1/2}dx=2\).</p><p><b>Converges.</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1ydj7xw">
             <span class="tag">List 1 · 4a</span>
             <div class="exercise-body">Limit comparison: \(\displaystyle \int_1^\infty\sin^2\frac{1}{x}\,dx\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Take \(g=\frac{1}{x^2}\). With \(u=1/x\rightarrow0\): <div class="eqs"><span class="eq">\(\displaystyle \lim_{x\rightarrow\infty}\frac{\sin^2(1/x)}{1/x^2}=\lim_{u\rightarrow0}\Big(\frac{\sin u}{u}\Big)^2=1.\)</span></div></p><p>\(0&lt;1&lt;\infty\) and \(\int_1^\infty x^{-2}dx\) converges ⇒ <b>converges</b>.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-6dz1p">
             <span class="tag">List 1 · 4b</span>
             <div class="exercise-body">Limit comparison: \(\displaystyle \int_1^\infty\frac{\sqrt x +1}{x(x+1)}dx\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Dominant part: \(\frac{\sqrt x }{x\cdot x}=x^{-3/2}\). <div class="eqs"><span class="eq">\(\displaystyle \lim_{x\rightarrow\infty}\frac{(\sqrt x +1)/(x(x+1))}{x^{-3/2}}=\lim_{x\rightarrow\infty}\frac{x^2+x^{3/2}}{x^2+x}=1.\)</span></div></p><p>\(p=\frac{3}{2}&gt;1\) ⇒ <b>converges</b>.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-fze8ui">
             <span class="tag">List 1 · 5</span>
             <div class="exercise-body">Show that \(\displaystyle \int_0^\infty x^2e^{-x^2}dx=\frac{1}{2}\int_0^\infty e^{-x^2}dx\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Parts with \(u=x,\ dv=xe^{-x^2}dx\), so \(v=-\frac{1}{2}e^{-x^2}\):</p><div class="eqs"><span class="eq">\(\displaystyle \int_0^\infty x^2e^{-x^2}dx=\Big[-\tfrac{x}{2}e^{-x^2}\Big]_0^\infty+\frac{1}{2}\int_0^\infty e^{-x^2}dx=0+\frac{1}{2}\int_0^\infty e^{-x^2}dx.\ \blacksquare\)</span></div></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-fpen5j">
             <span class="tag">List 1 · 6</span>
             <div class="exercise-body">Show that \(\displaystyle \int_0^\infty e^{-x^2}dx=\int_0^1\sqrt{-\ln y}\,dy\) by interpreting both as areas.</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>The left side is the area of the region under \(y=e^{-x^2}\), \(x\ge0\), i.e. \(\{0&lt;y\le e^{-x^2}\}\).</p><p>Solve for \(x\): \(y=e^{-x^2}\;\Longleftrightarrow\;x=\sqrt{-\ln y}\), \(0&lt;y\le1\). The same region is \(\{0\le x\le\sqrt{-\ln y},\ 0&lt;y\le1\}\) — slicing it horizontally instead of vertically gives the right side. Same region, same area. \(\blacksquare\)</p></div></details>
           </article>
-          <article class="exercise extra">
+          <article class="exercise extra" id="f-85efil">
             <span class="tag">Extra example</span>
             <div class="exercise-body">\(\displaystyle \int_1^\infty\frac{\sin x}{x^2}dx\)</div>
 

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/analysis.css">
+  <link rel="stylesheet" href="css/recipes.css">
   <link rel="stylesheet" href="../../assets/css/flags.css">
 </head>
 <body data-root="../../" data-course="analysis-2" data-page="surfaces">
@@ -24,7 +25,20 @@
         <h1>Surfaces, level curves & domains</h1>
         <p class="lede">A function of two variables has a graph \(z=f(x,y)\) — a surface in space. Slicing it at height \(c\) gives the level curve \(f(x,y)=c\), drawn in the plane like a contour map. The domain is the set of points where the formula makes sense.</p>
       </header>
-      <h2 class="section-title">Key formulas</h2>
+      <h2 class="section-title">How to solve <span class="count">02</span></h2>
+      <nav class="recipe-chips" aria-label="Recipes on this page"><a href="#recipe-domain"><span>1</span>Domain of f(x, y)</a><a href="#recipe-surface"><span>2</span>Identify and sketch a surface</a></nav>
+      <section class="recipe" id="recipe-domain">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Domain of f(x, y)</h3><p class="recipe-when"><b>Use when</b>"Find and sketch the domain".</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>List every restriction</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">fraction</span><span class="rs-then">denominator \(\ne0\)</span></div><div class="rs-case"><span class="rs-if">\(\sqrt[2k]{\ \cdot\ }\)</span><span class="rs-then">argument \(\ge0\) (\(>0\) if it is also in a denominator)</span></div><div class="rs-case"><span class="rs-if">\(\ln(\cdot)\), \(\log_a(\cdot)\)</span><span class="rs-then">argument \(>0\); base \(a>0\), \(a\ne1\)</span></div><div class="rs-case"><span class="rs-if">\(\arcsin,\ \arccos\)</span><span class="rs-then">argument in \([-1,1]\)</span></div><div class="rs-case"><span class="rs-if">\(\tan(\cdot)\)</span><span class="rs-then">argument \(\ne\frac{\pi}{2}+k\pi\)</span></div></div></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Turn each condition into a curve</h4><p>Replace the inequality with "=" to get the boundary. Complete the square to recognise circles.</p><div class="eqs"><span class="eq">\(\displaystyle x^2-4x+y^2+6y=51\iff(x-2)^2+(y+3)^2=64\)</span></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Pick the correct side</h4><p>Test one point that is not on the curve, for example \((0,0)\). If the condition holds there, shade that side.</p></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Intersect all conditions and sketch</h4><p>The domain is the common part. Draw the boundary solid where it belongs to the domain (\(\le,\ge\)) and dashed where it does not (\(<,>,\ne\)).</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#f-ot1a2z">List 3 · 4</a></p>
+      </section>
+      <section class="recipe" id="recipe-surface">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Identify and sketch a surface</h3><p class="recipe-when"><b>Use when</b>A quadratic equation in \(x,y,z\), or \(z=f(x,y)\) to sketch.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Complete the squares</h4><p>Bring it to a standard form with the centre or vertex visible.</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Take traces</h4><p>Set \(z=k\) (these are the level curves), then \(x=k\) and \(y=k\). Name each curve: circle, ellipse, parabola, hyperbola, lines.</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Match the table</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">all traces ellipses, all signs \(+\)</span><span class="rs-then">ellipsoid / sphere</span></div><div class="rs-case"><span class="rs-if">\(z\) to the first power, other squares the same sign</span><span class="rs-then">elliptic paraboloid</span></div><div class="rs-case"><span class="rs-if">\(z\) to the first power, squares of opposite sign</span><span class="rs-then">saddle (hyperbolic paraboloid)</span></div><div class="rs-case"><span class="rs-if">\(z^2=x^2+y^2\)</span><span class="rs-then">cone</span></div><div class="rs-case"><span class="rs-if">one minus sign, \(=1\)</span><span class="rs-then">hyperboloid of one sheet</span></div><div class="rs-case"><span class="rs-if">two minus signs, \(=1\)</span><span class="rs-then">hyperboloid of two sheets</span></div></div></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Sketch</h4><p>Centre or vertex, axis, which way it opens. With a root, \(z=\sqrt{\cdots}\), keep only the upper half.</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#f-pn035w">List 3 · 1</a> · <a href="#f-q6zaju">List 3 · 3</a></p>
+      </section>
+
+          <h2 class="section-title">Key formulas</h2>
           <div class="formula-grid">
           <article class="formula">
             <h3>Sphere</h3>
@@ -84,31 +98,31 @@
         <figcaption><b>Isotherms of \(T=100-x^2-y^2\).</b> Circles \(x^2+y^2=100-T\). Arrows show \(\nabla T=(-2x,-2y)\): straight toward the origin, crossing every isotherm at a right angle.</figcaption></figure>
           <h2 class="section-title">Worked examples <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
           <div class="exercise-list">
-          <article class="exercise">
+          <article class="exercise" id="f-pn035w">
             <span class="tag">List 3 · 1</span>
             <div class="exercise-body">Sphere \((x-1)^2+(y+3)^2+(z-2)^2=4\): intersections with the coordinate planes and axes.</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Centre \((1,-3,2)\), radius \(2\).</p><p><b>xy-plane</b> \((z=0)\): \((x-1)^2+(y+3)^2=4-4=0\) — just the point \((1,-3,0)\); the sphere is tangent, no circle.</p><p><b>xz-plane</b> \((y=0)\): \((x-1)^2+(z-2)^2=4-9&lt;0\) — no intersection.</p><p><b>yz-plane</b> \((x=0)\): \((y+3)^2+(z-2)^2=3\) — a circle of radius \(\sqrt 3 \), centre \((0,-3,2)\).</p><p><b>Axes:</b> x-axis gives \((x-1)^2+13=4\), y-axis \((y+3)^2+5=4\), z-axis \((z-2)^2+10=4\) — none has a solution, so the sphere meets no axis.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-qgyw8t">
             <span class="tag">List 3 · 2</span>
             <div class="exercise-body">\(T(x,y)=100-x^2-y^2\). Isotherms for \(T=100,75,50,25,0\); which way should a heat-seeking bug move?</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(T=c\;\Longleftrightarrow\;x^2+y^2=100-c\): circles centred at the origin.</p><p>\(T=100\): the point \((0,0)\). \(T=75\): \(r=5\). \(T=50\): \(r=\sqrt{50}\approx7.07\). \(T=25\): \(r=\sqrt{75}\approx8.66\). \(T=0\): \(r=10\). (See the figure above.)</p><p>\(\nabla T=(-2x,-2y)\) points straight toward the origin. The bug should move <b>toward the origin</b>; this direction is <b>perpendicular to the isotherm</b> through its position.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-q6zaju">
             <span class="tag">List 3 · 3</span>
             <div class="exercise-body">Sketch: (a) \(\sqrt{4-(x-1)^2-y^2}\), (b) \(4-\sqrt{(x-1)^2+y^2}\), (c) \(4+(x-1)^2+(y+1)^2\), (d) \(4-|x-1|\), (e) \(4+(x+1)^2\), (g) \(2\cos y\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>(a) Upper hemisphere, centre \((1,0,0)\), radius 2.</p><p>(b) Cone opening downward, vertex \((1,0,4)\).</p><p>(c) Paraboloid opening upward, vertex \((1,-1,4)\).</p><p>(d) A "roof": ridge along the line \(x=1,\ z=4\), each side a plane of slope 1; constant in \(y\).</p><p>(e) Parabolic cylinder: parabola \(z=4+(x+1)^2\) pushed along the \(y\)-axis.</p><p>(g) Corrugated sheet: the wave \(z=2\cos y\) pushed along the \(x\)-axis.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-ot1a2z">
             <span class="tag">List 3 · 4</span>
             <div class="exercise-body">Domains: (a) \(\dfrac{xy^2}{\sqrt{x^2+y^2-16}}\), (b) \(\ln\dfrac{x^2+y^2-4}{9-x^2-y^2}\), (c) \(\dfrac{x-y}{(x-1)^2+(y+1)^2}\), (d) \(4-|x-1|\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>(a) Root in the denominator: \(x^2+y^2&gt;16\) — everything <b>outside</b> the circle of radius 4 (circle excluded).</p><p>(b) Need the fraction \(&gt;0\): numerator and denominator same sign. Both positive: \(4&lt;x^2+y^2&lt;9\); both negative is impossible. Domain: the <b>open annulus</b> \(4&lt;x^2+y^2&lt;9\).</p><p>(c) Denominator \(=0\) only at \((1,-1)\). Domain: \(\mathbb{R}^2\setminus\{(1,-1)\}\).</p><p>(d) No restrictions: all of \(\mathbb{R}^2\).</p></div></details>
           </article>
-          <article class="exercise extra">
+          <article class="exercise extra" id="f-18x3iu1">
             <span class="tag">Extra example</span>
             <div class="exercise-body">Domain of \(f=\arcsin(x^2+y^2-2)\).</div>
 

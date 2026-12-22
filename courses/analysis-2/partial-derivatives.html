@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/analysis.css">
+  <link rel="stylesheet" href="css/recipes.css">
   <link rel="stylesheet" href="../../assets/css/flags.css">
 </head>
 <body data-root="../../" data-course="analysis-2" data-page="partial-derivatives">
@@ -24,7 +25,20 @@
         <h1>Partial derivatives & tangent planes</h1>
         <p class="lede">A partial derivative is an ordinary derivative in one variable with all the others frozen as constants. Second-order partials come from doing it twice; for nice functions the order doesn't matter. The two first partials at a point build the tangent plane.</p>
       </header>
-      <h2 class="section-title">Key formulas</h2>
+      <h2 class="section-title">How to solve <span class="count">02</span></h2>
+      <nav class="recipe-chips" aria-label="Recipes on this page"><a href="#recipe-partials"><span>1</span>Partial derivatives (first and second)</a><a href="#recipe-tangent-plane"><span>2</span>Tangent plane to a surface</a></nav>
+      <section class="recipe" id="recipe-partials">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Partial derivatives (first and second)</h3><p class="recipe-when"><b>Use when</b>\(f_x,\ f_y,\ f_{xx},\ f_{xy},\dots\)</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Freeze the other variables</h4><p>For \(f_x\) treat \(y\) (and \(z\)) as constants and differentiate in \(x\) with the usual rules. Then \(f_y\) the same way.</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Differentiate again</h4><div class="eqs"><span class="eq">\(\displaystyle f_{xx}=(f_x)_x,\quad f_{xy}=(f_x)_y,\quad f_{yy}=(f_y)_y\)</span></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Use Schwarz to save work</h4><p>If the second partials are continuous, \(f_{xy}=f_{yx}\). For high orders choose the easiest order of differentiation.</p></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>At an awkward point, use the definition</h4><p>Where the formula is undefined (a piecewise function at the origin), go back to the limit.</p><div class="eqs"><span class="eq">\(\displaystyle f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}{h}\)</span></div></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#f-z9os7z">List 4 · 3</a> · <a href="#f-1knpzbc">List 4 · 5a</a> · <a href="#f-y5qdg3">List 4 · 7</a></p>
+      </section>
+      <section class="recipe" id="recipe-tangent-plane">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Tangent plane to a surface</h3><p class="recipe-when"><b>Use when</b>"Tangent plane to \(z=f(x,y)\) at the point …" or to \(F(x,y,z)=0\).</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Identify the point</h4><p>Get all three coordinates: \(z_0=f(x_0,y_0)\).</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Take the derivatives</h4><p>\(f_x\) and \(f_y\), evaluated at \((x_0,y_0)\). For \(F(x,y,z)=0\): \(F_x,F_y,F_z\) at the point.</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Use the formula</h4><div class="eqs"><span class="eq">\(\displaystyle z-z_0=f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)\)</span><span class="eq">\(\displaystyle F_x(x-x_0)+F_y(y-y_0)+F_z(z-z_0)=0\)</span></div><p class="rs-why"><b>Why</b>The normal vector is \((f_x,f_y,-1)\), or \(\nabla F\). It is what the "parallel to a plane" tasks use.</p></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Parallel to a given plane? Match normals</h4><p>For \(Ax+By+Cz+D=0\), require \((f_x,f_y,-1)\parallel(A,B,C)\):</p><div class="eqs"><span class="eq">\(\displaystyle f_x=-\frac{A}{C},\qquad f_y=-\frac{B}{C}\)</span></div><p class="rs-why"><b>Why</b>Solve for \((x,y)\), then get \(z\) from the surface.</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#f-11rl7gq">List 4 · 8</a> · <a href="#f-121kt5p">List 4 · 9</a></p>
+      </section>
+
+          <h2 class="section-title">Key formulas</h2>
           <div class="formula-grid">
           <article class="formula">
             <h3>Definition</h3>
@@ -90,73 +104,73 @@
 
           <h2 class="section-title">Worked examples <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
           <div class="exercise-list">
-          <article class="exercise">
+          <article class="exercise" id="f-z9os7z">
             <span class="tag">List 4 · 3</span>
             <div class="exercise-body">\(f_x\) and \(f_y\) for \(f=\sqrt{x^2+y^4}\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Away from the origin: <div class="eqs"><span class="eq">\(f_x=\dfrac{x}{\sqrt{x^2+y^4}},\)</span><span class="eq">\(f_y=\dfrac{2y^3}{\sqrt{x^2+y^4}}.\)</span></div></p><p>At \((0,0)\), by definition: \(f_x(0,0)=\lim\frac{|h|}{h}\) — <b>does not exist</b> (±1). \(f_y(0,0)=\lim\frac{\sqrt{h^4}}{h}=\lim h=0\).</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1vjesyb">
             <span class="tag">List 4 · 4a–c</span>
             <div class="exercise-body">(a) \(\partial F/\partial r\), \(F=\frac{Gm_1m_2}{r^2}\) (b) \(m_v\), \(m=\frac{m_0}{\sqrt{1-v^2/c^2}}\) (c) \(f_y\), \(f=4^{\cos(x/y^2)}\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>(a) \(\dfrac{\partial F}{\partial r}=-\dfrac{2Gm_1m_2}{r^3}\).</p><p>(b) \(m_v=m_0\cdot\big(-\frac{1}{2}\big)\big(1-\frac{v^2}{c^2}\big)^{-3/2}\cdot\big(-\frac{2v}{c^2}\big)=\dfrac{m_0v}{c^2\,(1-v^2/c^2)^{3/2}}\).</p><p>(c) \((a^u)^{\prime}=a^u\ln a\cdot u^{\prime}\): <div class="eqs"><span class="eq">\(\displaystyle f_y=4^{\cos(x/y^2)}\ln4\cdot\Big(-\sin\frac{x}{y^2}\Big)\cdot\Big(-\frac{2x}{y^3}\Big)=\frac{2x\ln4}{y^3}\sin\frac{x}{y^2}\;4^{\cos(x/y^2)}.\)</span></div></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-19a34di">
             <span class="tag">List 4 · 4d</span>
             <div class="exercise-body">\(\dfrac{\partial}{\partial\lambda}\left(\dfrac{x^2y\lambda-3\lambda^5}{\sqrt{\lambda^2-3\lambda+7}}\right)\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Quotient rule, everything except \(\lambda\) constant:</p><div class="eqs"><span class="eq">\(\dfrac{(x^2y-15\lambda^4)\sqrt{\lambda^2-3\lambda+7}-(x^2y\lambda-3\lambda^5)\frac{2\lambda-3}{2\sqrt{\lambda^2-3\lambda+7}}}{\lambda^2-3\lambda+7}\)</span></div><div class="eqs"><span class="eq">\(=\dfrac{2(x^2y-15\lambda^4)(\lambda^2-3\lambda+7)-(x^2y\lambda-3\lambda^5)(2\lambda-3)}{2(\lambda^2-3\lambda+7)^{3/2}}.\)</span></div></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1knpzbc">
             <span class="tag">List 4 · 5a</span>
             <div class="exercise-body">All second partials of \(f=\sin(x^2+y^2)\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(f_x=2x\cos(x^2+y^2),\ f_y=2y\cos(x^2+y^2)\).</p><div class="eqs"><span class="eq">\(\displaystyle f_{xx}=2\cos(x^2+y^2)-4x^2\sin(x^2+y^2),\)</span><span class="eq">\(\displaystyle f_{yy}=2\cos(x^2+y^2)-4y^2\sin(x^2+y^2),\)</span></div><div class="eqs"><span class="eq">\(\displaystyle f_{xy}=f_{yx}=-4xy\sin(x^2+y^2).\)</span></div></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1lhose9">
             <span class="tag">List 4 · 5b</span>
             <div class="exercise-body">All second partials of \(f=xe^{xy}\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(f_x=(1+xy)e^{xy},\quad f_y=x^2e^{xy}\).</p><div class="eqs"><span class="eq">\(\displaystyle f_{xx}=(2y+xy^2)e^{xy},\)</span><span class="eq">\(\displaystyle f_{yy}=x^3e^{xy},\)</span><span class="eq">\(\displaystyle f_{xy}=f_{yx}=(2x+x^2y)e^{xy}.\)</span></div></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1e3p7fd">
             <span class="tag">List 4 · 5c–d</span>
             <div class="exercise-body">(c) \(f=x+\frac{x}{y}\) (d) \(f=y\ln(xy)\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>(c) \(f_x=1+\frac{1}{y},\ f_y=-\frac{x}{y^2}\); \(\ f_{xx}=0,\ f_{xy}=-\frac{1}{y^2},\ f_{yy}=\frac{2x}{y^3}\).</p><p>(d) \(f=y\ln x+y\ln y\): \(f_x=\frac{y}{x},\ f_y=\ln(xy)+1\); \(\ f_{xx}=-\frac{y}{x^2},\ f_{xy}=\frac{1}{x},\ f_{yy}=\frac{1}{y}\).</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1lroe38">
             <span class="tag">List 4 · 5e</span>
             <div class="exercise-body">All second partials of \(f=(x^2+y^2+z^2)^{-1/2}\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Let \(\rho=\sqrt{x^2+y^2+z^2}\). Then \(f_x=-x\rho^{-3}\), and similarly for \(y,z\).</p><div class="eqs"><span class="eq">\(f_{xx}=\dfrac{2x^2-y^2-z^2}{\rho^5},\)</span><span class="eq">\(f_{yy}=\dfrac{2y^2-x^2-z^2}{\rho^5},\)</span><span class="eq">\(f_{zz}=\dfrac{2z^2-x^2-y^2}{\rho^5},\)</span></div><div class="eqs"><span class="eq">\(f_{xy}=\dfrac{3xy}{\rho^5},\)</span><span class="eq">\(f_{xz}=\dfrac{3xz}{\rho^5},\)</span><span class="eq">\(f_{yz}=\dfrac{3yz}{\rho^5}.\)</span></div></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-xvqrr4">
             <span class="tag">List 4 · 6</span>
             <div class="exercise-body">Show \(f=\arctan\frac{x}{y}\) satisfies \(f_{xx}+f_{yy}=0\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(f_x=\frac{1/y}{1+x^2/y^2}=\frac{y}{x^2+y^2},\quad f_y=\frac{-x/y^2}{1+x^2/y^2}=-\frac{x}{x^2+y^2}\).</p><div class="eqs"><span class="eq">\(f_{xx}=-\dfrac{2xy}{(x^2+y^2)^2},\)</span><span class="eq">\(f_{yy}=\dfrac{2xy}{(x^2+y^2)^2}\ \Rightarrow\ f_{xx}+f_{yy}=0.\ \blacksquare\)</span></div></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-y5qdg3">
             <span class="tag">List 4 · 7</span>
             <div class="exercise-body">(a) \(\dfrac{\partial^3f}{\partial y\,\partial x^2}\), \(f=\cos(xy)\) (b) \(\dfrac{\partial^5f}{\partial x\,\partial y^2\,\partial z^2}\), \(f=e^{xy+z}\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>(a) \(f_x=-y\sin(xy),\ f_{xx}=-y^2\cos(xy)\), then in \(y\): <div class="eqs"><span class="eq">\(\displaystyle \frac{\partial^3f}{\partial y\,\partial x^2}=-2y\cos(xy)+xy^2\sin(xy).\)</span></div></p><p>(b) Two \(z\)-derivatives leave \(e^{xy+z}\); two \(y\)-derivatives give \(x^2e^{xy+z}\); one \(x\)-derivative: <div class="eqs"><span class="eq">\(\displaystyle (2x+x^2y)\,e^{xy+z}.\)</span></div></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-11rl7gq">
             <span class="tag">List 4 · 8</span>
             <div class="exercise-body">Tangent plane to \(z=\dfrac{8}{xy}\) at \((2,1,4)\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(z_x=-\frac{8}{x^2y}=-2,\quad z_y=-\frac{8}{xy^2}=-4\) at \((2,1)\).</p><div class="eqs"><span class="eq">\(z=4-2(x-2)-4(y-1)\;\Longleftrightarrow\;2x+4y+z=12.\)</span></div></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-121kt5p">
             <span class="tag">List 4 · 9</span>
             <div class="exercise-body">Where on \(z=1+x^2+y^2\) is the tangent plane parallel to (a) \(z-5=0\), (b) \(6x-10y-2z+5=0\)?</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Normal to the surface: \((2x,2y,-1)\).</p><p>(a) Need \(\parallel(0,0,1)\): \(x=y=0\). Point <b>\((0,0,1)\)</b>.</p><p>(b) \((6,-10,-2)\parallel(3,-5,-1)\), so \(2x=3,\ 2y=-5\): \(x=\frac{3}{2},\ y=-\frac{5}{2},\ z=1+\frac{9}{4}+\frac{25}{4}=\frac{19}{2}\). Point <b>\(\big(\frac{3}{2},-\frac{5}{2},\frac{19}{2}\big)\)</b>.</p></div></details>
           </article>
-          <article class="exercise extra">
+          <article class="exercise extra" id="f-4h5z8l">
             <span class="tag">Extra example</span>
             <div class="exercise-body">\(f_x,\ f_y\) for \(f=\log_2(x^2+y^3)\).</div>
 

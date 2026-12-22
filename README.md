@@ -16,7 +16,8 @@ assets/                     shared by every page
   js/math.js                renders \( inline \) and \[ display \] maths with KaTeX
   vendor/katex/             KaTeX maths renderer (local copy, works offline)
 courses/
-  analysis-2/               Mathematical Analysis II: one page per topic, css/
+  analysis-2/               Mathematical Analysis II (Lists 1–7): one page per topic incl. series,
+                            solving recipes on each topic + recipes.html, css/ (analysis, recipes)
   math-for-electronics/     Math for Electronics (Lists 0–5): topic pages, formula sheet, css/, js/plots.js
   scientific-programming/   SciEng: Lab 2 guide, command reference, Lecture 1 cheat sheet + syntax pages, css/, js/
   electronic-components/    interactive workbook: topic pages, css/, js/ (lib, schematics,

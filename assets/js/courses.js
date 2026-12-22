@@ -11,9 +11,9 @@ window.UNI_HUB = {
       "path": "courses/analysis-2/",
       "title": "Mathematical Analysis II",
       "short": "Analysis II",
-      "kicker": "Lists 1–6",
-      "desc": "Improper integrals, the Laplace transform, functions of two variables, partial derivatives, gradient, extrema and double integrals, plus a one-variable toolbox.",
-      "footer": "Built from Mathematical Analysis II, Lists 1–6. Worksheet answers and extra examples checked numerically.",
+      "kicker": "Lists 1–7",
+      "desc": "Improper integrals, the Laplace transform, functions of two variables, partial derivatives, gradient, extrema, double integrals and series, step-by-step solving recipes, and a one-variable toolbox.",
+      "footer": "Built from Mathematical Analysis II, Lists 1–7. Worksheet answers and extra examples checked numerically.",
       "groups": [
         {
           "label": "",
@@ -58,6 +58,10 @@ window.UNI_HUB = {
             {
               "id": "multiple-integrals",
               "title": "Double integrals"
+            },
+            {
+              "id": "series",
+              "title": "Series"
             }
           ]
         },
@@ -79,6 +83,15 @@ window.UNI_HUB = {
             {
               "id": "vectors",
               "title": "Vectors"
+            }
+          ]
+        },
+        {
+          "label": "Methods",
+          "pages": [
+            {
+              "id": "recipes",
+              "title": "How to solve: all recipes"
             }
           ]
         }

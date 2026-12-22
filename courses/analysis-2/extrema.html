@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/analysis.css">
+  <link rel="stylesheet" href="css/recipes.css">
   <link rel="stylesheet" href="../../assets/css/flags.css">
 </head>
 <body data-root="../../" data-course="analysis-2" data-page="extrema">
@@ -24,7 +25,25 @@
         <h1>Extrema & optimisation</h1>
         <p class="lede">Local extrema live at critical points, where \(\nabla f=\vec0\). The second-derivative test classifies them. On a closed bounded region the absolute max and min exist and sit either at an interior critical point or on the boundary — check both.</p>
       </header>
-      <h2 class="section-title">Key formulas</h2>
+      <h2 class="section-title">How to solve <span class="count">03</span></h2>
+      <nav class="recipe-chips" aria-label="Recipes on this page"><a href="#recipe-local-extrema"><span>1</span>Local extrema of f(x, y)</a><a href="#recipe-absolute-extrema"><span>2</span>Absolute max and min on a closed region</a><a href="#recipe-optimisation"><span>3</span>Word problem: optimise a quantity</a></nav>
+      <section class="recipe" id="recipe-local-extrema">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 5 steps</span><h3>Local extrema of f(x, y)</h3><p class="recipe-when"><b>Use when</b>"Find the local extrema" or "classify the critical points".</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Identify the domain</h4><p>Points outside it cannot be extrema. Note where \(f\) is not differentiable.</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Take the first derivatives</h4><p>\(f_x\) and \(f_y\).</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Find the critical points</h4><p>Solve the system completely. Factor rather than divide, or solutions get lost: from \(x(y-1)=0\) both \(x=0\) and \(y=1\) count.</p><div class="eqs"><span class="eq">\(\displaystyle f_x=0,\qquad f_y=0\)</span></div></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Take the second derivatives</h4><p>\(f_{xx},\ f_{yy},\ f_{xy}\).</p></div></li><li class="rs"><span class="rs-num">5</span><div class="rs-body"><h4>Use the formula at each point</h4><div class="eqs"><span class="eq">\(\displaystyle D=f_{xx}f_{yy}-f_{xy}^2\)</span></div><div class="rs-branch"><div class="rs-case"><span class="rs-if">\(D>0,\ f_{xx}>0\)</span><span class="rs-then">local minimum</span></div><div class="rs-case"><span class="rs-if">\(D>0,\ f_{xx}<0\)</span><span class="rs-then">local maximum</span></div><div class="rs-case"><span class="rs-if">\(D<0\)</span><span class="rs-then">saddle point (no extremum)</span></div><div class="rs-case"><span class="rs-if">\(D=0\)</span><span class="rs-then">test fails: look at \(f\) near the point directly</span></div></div><p class="rs-why"><b>Why</b>\(D\) is the determinant of the Hessian: \(D>0\) means the surface bends the same way in every direction.</p></div></li></ol>
+        <p class="recipe-check"><b>Check</b>Give the value of \(f\) at every extremum, not just the point.</p><p class="recipe-ex"><b>Practise on</b><a href="#f-17jdc1q">List 5 · 8a</a> · <a href="#f-179dqcr">List 5 · 8b</a> · <a href="#f-16ze4ns">List 5 · 8c</a> · <a href="#f-m4bhw8">List 5 · 9</a></p>
+      </section>
+      <section class="recipe" id="recipe-absolute-extrema">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 5 steps</span><h3>Absolute max and min on a closed region</h3><p class="recipe-when"><b>Use when</b>"Absolute (global) max/min on \(D\)", with \(D\) closed and bounded (a disc, a square, a triangle).</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Identify the area</h4><p>Sketch \(D\) and split its boundary into pieces: segments, arcs. Mark the corners.</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Interior: take the derivatives</h4><p>Solve \(f_x=f_y=0\). Keep only the points that lie <b>inside</b> \(D\). No need to classify them.</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Boundary: reduce to one variable</h4><p>On each piece, substitute its equation to get a function of one variable on an interval, and find its critical points.</p><div class="eqs"><span class="eq">\(\displaystyle y=c:\ g(x)=f(x,c),\qquad x^2+y^2=R^2:\ g(t)=f(R\cos t,\,R\sin t)\)</span></div><p class="rs-why"><b>Why</b>Alternatively use Lagrange multipliers: \(\nabla f=\lambda\nabla g,\ g=c\).</p></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Add the corners</h4><p>The endpoints of every boundary piece are candidates too.</p></div></li><li class="rs"><span class="rs-num">5</span><div class="rs-body"><h4>Evaluate and compare</h4><p>Compute \(f\) at every candidate. The largest value is the absolute max, the smallest the absolute min.</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#f-1opu3yh">List 5 · 13</a> · <a href="#f-1oztpng">List 5 · 14</a></p>
+      </section>
+      <section class="recipe" id="recipe-optimisation">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Word problem: optimise a quantity</h3><p class="recipe-when"><b>Use when</b>A canal, a box, a revenue: "find the dimensions that minimise …".</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Name the variables and the target</h4><p>Write the quantity to optimise as a formula in the variables.</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Use the constraint to eliminate a variable</h4><p>E.g. a fixed area of \(50\ \text{m}^2\) gives one variable in terms of the others.</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Run the local-extrema recipe</h4><p>On the remaining function of two variables.</p></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Check it makes sense</h4><p>Lengths positive, angles in range; give the answer in the units of the problem.</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#f-1o5uwkj">List 5 · 11</a> · <a href="#f-1ofui9i">List 5 · 12</a></p>
+      </section>
+
+          <h2 class="section-title">Key formulas</h2>
           <div class="formula-grid">
           <article class="formula">
             <h3>Critical points</h3>
@@ -92,55 +111,55 @@
 
           <h2 class="section-title">Worked examples <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
           <div class="exercise-list">
-          <article class="exercise">
+          <article class="exercise" id="f-17jdc1q">
             <span class="tag">List 5 · 8a</span>
             <div class="exercise-body">Local extrema of \(f=(x+y)(xy+1)\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(f=x^2y+xy^2+x+y\). \(f_x=2xy+y^2+1,\ f_y=x^2+2xy+1\).</p><p>Subtract: \(y^2-x^2=0\Rightarrow y=±x\). \(y=x\): \(3x^2+1=0\), none. \(y=-x\): \(1-x^2=0\Rightarrow(1,-1),(-1,1)\).</p><p>\(f_{xx}=2y,\ f_{yy}=2x,\ f_{xy}=2x+2y\). At both points \(D=-4&lt;0\): <b>two saddle points, no local extrema</b>.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-179dqcr">
             <span class="tag">List 5 · 8b</span>
             <div class="exercise-body">Local extrema of \(f=1-\cos x+\frac{y^2}{2}\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(f_x=\sin x=0\Rightarrow x=k\pi\); \(f_y=y=0\).</p><p>\(f_{xx}=\cos x,\ f_{yy}=1,\ f_{xy}=0\Rightarrow D=\cos k\pi=(-1)^k\).</p><p><b>\(k\) even:</b> \(D=1&gt;0,\ f_{xx}&gt;0\) — local minima at \((2m\pi,0)\), value 0. <b>\(k\) odd:</b> saddle points.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-16ze4ns">
             <span class="tag">List 5 · 8c</span>
             <div class="exercise-body">Local extrema of \(f=x^3+y^3-3xy\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(f_x=3x^2-3y=0,\ f_y=3y^2-3x=0\Rightarrow y=x^2,\ x^4=x\Rightarrow(0,0),(1,1)\).</p><p>\(f_{xx}=6x,\ f_{yy}=6y,\ f_{xy}=-3\).</p><p>\((0,0)\): \(D=-9\) — saddle. \((1,1)\): \(D=36-9=27&gt;0,\ f_{xx}=6&gt;0\) — <b>local min, \(f(1,1)=-1\)</b>.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-m4bhw8">
             <span class="tag">List 5 · 9</span>
             <div class="exercise-body">\(f_x=f_y=0\) at \((a,b)\) and (a) \(f_{xx}&gt;0,f_{yy}&gt;0,f_{xy}=0\); (b) \(f_{xx}&gt;0,f_{yy}=0,f_{xy}&gt;0\); (c) \(f_{xx}&gt;0,f_{yy}&lt;0\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>(a) \(D=f_{xx}f_{yy}&gt;0,\ f_{xx}&gt;0\): <b>local minimum</b>.</p><p>(b) \(D=0-f_{xy}^2&lt;0\): <b>saddle</b>.</p><p>(c) \(D=f_{xx}f_{yy}-f_{xy}^2&lt;0\): <b>saddle</b>.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1o5uwkj">
             <span class="tag">List 5 · 11</span>
             <div class="exercise-body">Best conditions for \(R=27800-5t^2-6ht-3h^2+400t+300h\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(R_t=-10t-6h+400=0,\ R_h=-6t-6h+300=0\Rightarrow t=25,\ h=25\).</p><p>\(R_{tt}=-10,\ R_{hh}=-6,\ R_{th}=-6\Rightarrow D=60-36=24&gt;0,\ R_{tt}&lt;0\): maximum.</p><p><b>\(25^\circ\)C and \(25\%\) humidity</b>, giving \(R=36\,550\).</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1ofui9i">
             <span class="tag">List 5 · 12</span>
             <div class="exercise-body">Trapezoidal canal, area \(50\ \text{m}^2\). Minimise the wetted perimeter \(p\) (base + two sides).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Depth \(d\), base \(w\), side angle \(\alpha\) with the horizontal. Side length \(d/\sin\alpha\), top width \(w+2d\cot\alpha\).</p><p>Area: \(d(w+d\cot\alpha)=50\Rightarrow w=\frac{50}{d}-d\cot\alpha\). So <div class="eqs"><span class="eq">\(p=\dfrac{50}{d}+d\,\dfrac{2-\cos\alpha}{\sin\alpha}.\)</span></div></p><p>\(p_\alpha=d\,\frac{1-2\cos\alpha}{\sin^2\alpha}=0\Rightarrow\cos\alpha=\frac{1}{2},\ \alpha=60^\circ\). Then \(p=\frac{50}{d}+\sqrt 3 \,d\), \(p_d=0\Rightarrow d^2=\frac{50}{\sqrt 3 }\).</p><p><b>\(d=\sqrt{50/\sqrt 3 }\approx5.37\ \text{m},\ \ w=\frac{2d}{\sqrt 3 }\approx6.20\ \text{m},\ \ \alpha=60^\circ\)</b> — half a regular hexagon.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1opu3yh">
             <span class="tag">List 5 · 13</span>
             <div class="exercise-body">Absolute max/min of \(f=4x^2-xy+4y^2\) on \(x^2+y^2\le2\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p><b>Interior:</b> \(8x-y=0,\ -x+8y=0\Rightarrow(0,0)\), \(f=0\).</p><p><b>Boundary:</b> \(x=\sqrt 2 \cos t,\ y=\sqrt 2 \sin t\): \(f=8-2\sin t\cos t=8-\sin2t\in[7,9]\).</p><p>Max \(9\) at \(\sin2t=-1\): \((1,-1),(-1,1)\). Boundary min 7 at \((1,1),(-1,-1)\).</p><p><b>Absolute min \(0\) at \((0,0)\); absolute max \(9\) at \((1,-1)\) and \((-1,1)\).</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-1oztpng">
             <span class="tag">List 5 · 14</span>
             <div class="exercise-body">Absolute max/min of \(f=\sin x+\sin y+\sin(x+y)\) on \([0,\frac{\pi}{2}]^2\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p><b>Interior:</b> \(\cos x+\cos(x+y)=0=\cos y+\cos(x+y)\Rightarrow x=y\), \(\cos x+\cos2x=0\Rightarrow\cos x=\frac{1}{2}\), \(x=y=\frac{\pi}{3}\): \(f=\frac{3\sqrt 3 }{2}\approx2.60\).</p><p><b>Edges:</b> \(x=0\): \(2\sin y\in[0,2]\). \(x=\frac{\pi}{2}\): \(1+\sin y+\cos y\), max \(1+\sqrt 2 \approx2.41\) at \(y=\frac{\pi}{4}\). Same by symmetry for \(y=0,\frac{\pi}{2}\).</p><p><b>Corners:</b> \(f(0,0)=0,\ f(\frac{\pi}{2},\frac{\pi}{2})=2,\ f(0,\frac{\pi}{2})=2\).</p><p><b>Max \(\frac{3\sqrt 3 }{2}\) at \((\frac{\pi}{3},\frac{\pi}{3})\); min \(0\) at \((0,0)\).</b></p></div></details>
           </article>
-          <article class="exercise extra">
+          <article class="exercise extra" id="f-xe51ub">
             <span class="tag">Extra example</span>
             <div class="exercise-body">Extremes of \(f=xy\) on the circle \(x^2+y^2=8\) (Lagrange).</div>
 

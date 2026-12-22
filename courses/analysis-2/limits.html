@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/analysis.css">
+  <link rel="stylesheet" href="css/recipes.css">
   <link rel="stylesheet" href="../../assets/css/flags.css">
 </head>
 <body data-root="../../" data-course="analysis-2" data-page="limits">
@@ -24,7 +25,20 @@
         <h1>Limits & continuity</h1>
         <p class="lede">In two variables a point can be approached along infinitely many paths, and the limit exists only if every path gives the same value. To <b>disprove</b> a limit, find two paths that disagree. To <b>prove</b> one, bound the function or change to a single variable (like \(r^2=x^2+y^2\)).</p>
       </header>
-      <h2 class="section-title">Key formulas</h2>
+      <h2 class="section-title">How to solve <span class="count">02</span></h2>
+      <nav class="recipe-chips" aria-label="Recipes on this page"><a href="#recipe-limit"><span>1</span>Limit of f(x, y) at a point</a><a href="#recipe-continuity"><span>2</span>Continuity, or "find A so f is continuous"</a></nav>
+      <section class="recipe" id="recipe-limit">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 5 steps</span><h3>Limit of f(x, y) at a point</h3><p class="recipe-when"><b>Use when</b>\(\lim_{(x,y)\to(a,b)}f(x,y)\), usually a "\(\frac{0}{0}\)" case.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Plug in</h4><p>If \(f\) is continuous at \((a,b)\) (no division by zero, no log of 0), the limit is just \(f(a,b)\). Done.</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Move the point to the origin</h4><p>If \((a,b)\ne(0,0)\), substitute \(x=a+u,\ y=b+v\) and let \((u,v)\to(0,0)\).</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Suspect no limit? Try paths</h4><p>Approach along \(y=0\), \(x=0\), \(y=kx\), \(y=kx^2\). Pick the path that makes the powers in numerator and denominator match.</p><div class="eqs"><span class="eq">\(\displaystyle \frac{x^2y}{x^4+y^2}\Big|_{y=kx^2}=\frac{k}{1+k^2}\)</span></div><div class="rs-branch"><div class="rs-case"><span class="rs-if">two paths give different values, or the value depends on \(k\)</span><span class="rs-then"><b>the limit does not exist</b></span></div></div></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Suspect a limit L? Squeeze it</h4><p>Use polar coordinates \(x=r\cos\theta,\ y=r\sin\theta\) and bound \(|f-L|\) by something that depends on \(r\) only.</p><div class="eqs"><span class="eq">\(\displaystyle |f(x,y)-L|\le g(r)\to0\quad\Rightarrow\quad\lim f=L\)</span></div><p class="rs-why"><b>Why</b>The bound must hold for every \(\theta\). A result that still contains \(\theta\) proves nothing.</p></div></li><li class="rs"><span class="rs-num">5</span><div class="rs-body"><h4>Or reduce to one variable</h4><p>When \(f\) depends only on \(t=x^2+y^2\) or \(t=xy\), use a standard limit.</p><div class="eqs"><span class="eq">\(\displaystyle \frac{\sin t}{t}\to1,\quad\frac{e^t-1}{t}\to1,\quad\frac{\ln(1+t)}{t}\to1,\quad\frac{1-\cos t}{t^2}\to\frac12\)</span></div></div></li></ol>
+        <p class="recipe-check"><b>Check</b>Paths can only prove that a limit does not exist. Agreement along many paths is not a proof that it does.</p><p class="recipe-ex"><b>Practise on</b><a href="#f-10d10n4">List 3 · 5</a> · <a href="#f-116ztq1">List 3 · 6</a></p>
+      </section>
+      <section class="recipe" id="recipe-continuity">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 2 steps</span><h3>Continuity, or "find A so f is continuous"</h3><p class="recipe-when"><b>Use when</b>A function defined in pieces, with a separate value at one point.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Compute the limit at the special point</h4><p>With the limit recipe above.</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Compare with the value</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">the limit exists and equals \(f(a,b)\)</span><span class="rs-then">continuous</span></div><div class="rs-case"><span class="rs-if">no limit, or a different value</span><span class="rs-then">not continuous</span></div><div class="rs-case"><span class="rs-if">"find \(A\)"</span><span class="rs-then">\(A\) = the limit</span></div></div></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#f-29hunn">List 4 · 2a</a> · <a href="#f-2jhgcm">List 4 · 2b</a></p>
+      </section>
+
+          <h2 class="section-title">Key formulas</h2>
           <div class="formula-grid">
           <article class="formula">
             <h3>Limit of a sequence of points</h3>
@@ -87,37 +101,37 @@
 
           <h2 class="section-title">Worked examples <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
           <div class="exercise-list">
-          <article class="exercise">
+          <article class="exercise" id="f-1y66n3t">
             <span class="tag">List 4 · 1</span>
             <div class="exercise-body">Convergent or divergent? (a) \((\log_n4,\,4)\) (b) \(\big(\tan\frac{\pi}{3n},\arccos\frac{1}{n}\big)\) (c) \(\big(\sqrt[{n}]{2+\frac{3}{n}},(1+\frac{3}{n})^n,\frac{3}{2^n}\big)\) (d) \(\big(2+\frac{1}{n},\cos\frac{n+4}{n^2},\sin\frac{n\pi}{2}\big)\)</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>(a) \(\log_n4=\frac{\ln4}{\ln n}\rightarrow0\): converges to \((0,4)\).</p><p>(b) \(\tan\frac{\pi}{3n}\rightarrow\tan0=0\), \(\arccos\frac{1}{n}\rightarrow\arccos0=\frac{\pi}{2}\): converges to \(\big(0,\frac{\pi}{2}\big)\).</p><p>(c) \(\sqrt[{n}]{2+3/n}\rightarrow1\) (base between 2 and 5), \((1+\frac{3}{n})^n\rightarrow e^3\), \(\frac{3}{2^n}\rightarrow0\): converges to \((1,e^3,0)\).</p><p>(d) \(\sin\frac{n\pi}{2}\) cycles \(1,0,-1,0,\dots\) and has no limit, so the sequence <b>diverges</b> (the other coordinates don't help).</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-10d10n4">
             <span class="tag">List 3 · 5</span>
             <div class="exercise-body">\(f(x,y)=\dfrac{x^2}{x^2+y}\). Approach \((0,0)\) along \(y=kx^2\) and show there is no limit.</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>On \(y=kx^2\) (\(k\neq-1\)): <div class="eqs"><span class="eq">\(\displaystyle f(x,kx^2)=\frac{x^2}{x^2+kx^2}=\frac{1}{1+k}.\)</span></div></p><p>The value depends on \(k\): \(k=0\) gives 1, \(k=1\) gives \(\frac{1}{2}\). Different paths, different limits ⇒ <b>no limit</b> at \((0,0)\).</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-116ztq1">
             <span class="tag">List 3 · 6</span>
             <div class="exercise-body">\(f=\dfrac{xy}{x^2+y^2}\), \(f(0,0)=0\). (a) Are \(f(0,y)\), \(f(x,0)\) continuous? (b) Rays from the origin lie in contours? (c) Is \(f\) continuous at \((0,0)\)?</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>(a) \(f(0,y)=0\) and \(f(x,0)=0\) for all values — constant functions, hence continuous.</p><p>(b) On the ray \(y=mx\ (x&gt;0)\): \(f=\frac{mx^2}{x^2+m^2x^2}=\frac{m}{1+m^2}\), a constant. So each ray sits inside one level set.</p><p>(c) <b>No.</b> Along \(y=x\), \(f\equiv\frac{1}{2}\), but \(f(0,0)=0\). Continuity in each variable separately does not give continuity.</p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-29hunn">
             <span class="tag">List 4 · 2a</span>
             <div class="exercise-body">Find \(A\) so that \(f=\dfrac{x^2+y^2}{\sqrt{x^2+y^2+1}-1}\), \(f(0,0)=A\), is continuous.</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Let \(u=x^2+y^2\rightarrow0^+\) and rationalise:</p><div class="eqs"><span class="eq">\(\displaystyle \frac{u}{\sqrt{u+1}-1}\cdot\frac{\sqrt{u+1}+1}{\sqrt{u+1}+1}=\sqrt{u+1}+1\rightarrow2.\)</span></div><p><b>\(A=2\).</b></p></div></details>
           </article>
-          <article class="exercise">
+          <article class="exercise" id="f-2jhgcm">
             <span class="tag">List 4 · 2b</span>
             <div class="exercise-body">Find \(A\): \(f=\dfrac{\sin xy}{y}\) for \(y\neq0\), \(f=A\) for \(y=0\), continuous at \((0,0)\).</div>
 
             <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Since \(|\sin u|\le|u|\): \(\Big|\frac{\sin xy}{y}\Big|\le\frac{|xy|}{|y|}=|x|\rightarrow0.\)</p><p>So the limit is 0 and <b>\(A=0\)</b> makes \(f\) continuous at the origin.</p></div></details>
           </article>
-          <article class="exercise extra">
+          <article class="exercise extra" id="f-67frl">
             <span class="tag">Extra example</span>
             <div class="exercise-body">\(\displaystyle \lim_{(x,y)\rightarrow(0,0)}\frac{x^2y}{x^2+y^2}\)</div>
 
