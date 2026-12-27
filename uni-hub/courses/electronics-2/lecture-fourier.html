@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L4 · Fourier series in circuits · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+  <link rel="stylesheet" href="../../assets/css/flags.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="lecture-fourier">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>L4</span><span>Lecture</span><span>Nonsinusoidal circuits</span></div>
+        <h1>Fourier series in <em>circuits</em></h1>
+        <p class="lede">Any periodic signal is a DC level plus sinusoids at whole multiples of its fundamental frequency. A linear circuit treats each one separately, so: expand the input, solve one phasor circuit per harmonic, and add the results in time. Power and rms add harmonic by harmonic.</p>
+        <p class="muted">More series, symmetry graphs and a synthesiser are on the <a href="fourier.html">Fourier series</a> and <a href="periodic-excitation.html">Periodic excitation</a> pages.</p>
+      </header>
+
+      <h2 class="section-title">Three equivalent forms <span class="count">\(\omega_0=2\pi/T_0\)</span></h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Exponential (complex) form</h3><div class="eq">\[f(t)=\sum_{n=-\infty}^{\infty}c_ne^{jn\omega_0t},\qquad c_n=\frac1{T_0}\int_{t_1}^{t_1+T_0}f(t)e^{-jn\omega_0t}dt\]</div><p>\(c_0\) is the average value. For a real signal \(c_{-n}=c_n^*\).</p></div>
+        <div class="formula wide"><h3>Trigonometric form</h3><div class="eq">\[f(t)=a_0+\sum_{n=1}^\infty\big(a_n\cos n\omega_0t+b_n\sin n\omega_0t\big)\]</div><div class="eq">\[a_n=\frac2{T_0}\int_{T_0}f(t)\cos n\omega_0t\,dt,\qquad b_n=\frac2{T_0}\int_{T_0}f(t)\sin n\omega_0t\,dt\]</div><p></p></div>
+        <div class="formula wide"><h3>Cosine (phasor) form</h3><div class="eq">\[f(t)=a_0+\sum_{n=1}^\infty D_n\cos(n\omega_0t+\theta_n),\qquad D_n\angle\theta_n=2c_n=a_n-jb_n\]</div><p>Each harmonic becomes a phasor: the form you use in circuit analysis. \(n=1\): fundamental; \(n=k\): \(k\)-th harmonic.</p></div>
+        <div class="formula wide"><h3>Useful integrals</h3><div class="eq">\[\int x\cos ax\,dx=\frac{\cos ax}{a^2}+\frac{x\sin ax}{a},\qquad\int x\sin ax\,dx=\frac{\sin ax}{a^2}-\frac{x\cos ax}{a}\]</div><p>Plus \(\int\cos ax=\frac1a\sin ax\), \(\int\sin ax=-\frac1a\cos ax\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Symmetry saves work</h2>
+      <div class="table-wrap">
+      <table class="data text full">
+        <tr><th>Symmetry</th><th>Test</th><th>What survives</th><th>Coefficients</th></tr>
+        <tr><td>Even (axis)</td><td>\(f(t)=f(-t)\)</td><td>\(a_0\) and cosines; \(c_n\) real, \(\theta_n=0^\circ\) or \(180^\circ\)</td><td>\(a_n=\dfrac4{T_0}\displaystyle\int_0^{T_0/2}f\cos n\omega_0t\,dt\), \(b_n=0\)</td></tr>
+        <tr><td>Odd (point)</td><td>\(f(t)=-f(-t)\)</td><td>sines only; \(c_n\) imaginary, \(\theta_n=\pm90^\circ\)</td><td>\(b_n=\dfrac4{T_0}\displaystyle\int_0^{T_0/2}f\sin n\omega_0t\,dt\), \(a_0=a_n=0\)</td></tr>
+        <tr><td>Half-wave (mirror)</td><td>\(f(t)=-f\big(t-\frac{T_0}2\big)\)</td><td>odd harmonics only, no DC</td><td>\(a_n,b_n=\dfrac4{T_0}\displaystyle\int_0^{T_0/2}\dots\) for odd \(n\), 0 for even \(n\)</td></tr>
+      </table>
+      </div>
+
+      <h2 class="section-title">Properties</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Linearity</h3><div class="eq">\[\mathfrak F_n\{a_1f_1+a_2f_2\}=a_1\mathfrak F_n\{f_1\}+a_2\mathfrak F_n\{f_2\}\]</div><p>Two waveforms can be added to build a third.</p></div>
+        <div class="formula"><h3>Time shift = phase shift</h3><div class="eq">\[\mathfrak F_n\{f(t-t_0)\}=e^{-jn\omega_0t_0}\mathfrak F_n\{f(t)\}\]</div><p>Magnitudes unchanged; harmonic \(n\) turns by \(n\omega_0t_0\). A delay of \(T_0/4\) turns harmonic \(n\) by \(n\cdot90^\circ\).</p></div>
+        <div class="formula"><h3>Differentiation</h3><div class="eq">\[\mathfrak F_n\Big\{\frac{df}{dt}\Big\}=jn\omega_0\,\mathfrak F_n\{f\}\]</div><p>Jumps in \(f\) become impulses in \(f'\): handy for piecewise-linear waveforms.</p></div>
+        <div class="formula"><h3>Periodic impulse train</h3><div class="eq">\[\delta_T(t)=\sum_k\delta(t-kT)\ \Rightarrow\ c_n=\frac1T\ \text{for every }n\]</div><p>A flat line spectrum.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Waveforms from the lecture</h2>
+      <div class="table-wrap">
+      <table class="data text full">
+        <tr><th>Waveform (amplitude A or V)</th><th>Series</th></tr>
+        <tr><td>Square ±V, even (centred on t = 0)</td><td>\(\dfrac{4V}\pi\displaystyle\sum_{n\ odd}\frac1n\sin\frac{n\pi}2\cos n\omega_0t\)</td></tr>
+        <tr><td>Square ±A, odd</td><td>\(\dfrac{4A}\pi\displaystyle\sum_{n\ odd}\frac1n\sin n\omega_0t\)</td></tr>
+        <tr><td>Triangle ±V, odd (zero at t = 0)</td><td>\(\dfrac{8V}{\pi^2}\displaystyle\sum_{n\ odd}\frac1{n^2}\sin\frac{n\pi}2\sin n\omega_0t\)</td></tr>
+        <tr><td>Sawtooth 0…A</td><td>\(\dfrac A2-\dfrac A\pi\displaystyle\sum_{n=1}^\infty\frac1n\sin n\omega_0t\)</td></tr>
+        <tr><td>Pulse train 0/A, width \(\delta\)</td><td>\(\displaystyle\sum_n\frac{A\delta}{T}\,\frac{\sin(n\pi\delta/T)}{n\pi\delta/T}\,e^{jn\omega_0(t-\delta/2)}\)</td></tr>
+        <tr><td>Half-wave rectified sine</td><td>\(\dfrac A\pi+\dfrac A2\sin\omega_0t-\dfrac{2A}\pi\displaystyle\sum_{n\ even}\frac{\cos n\omega_0t}{n^2-1}\)</td></tr>
+        <tr><td>Full-wave rectified sine</td><td>\(\dfrac{2A}\pi-\dfrac{4A}\pi\displaystyle\sum_{n\ even}\frac{\cos n\omega_0t}{n^2-1}\)</td></tr>
+        <tr><td>“Modified sine” inverter: ±\(V_{in}\) pulses of width \(\delta\) centred at \(T/4\), \(3T/4\)</td><td>\(b_n=\dfrac{4V_{in}}{n\pi}\sin\dfrac{n\pi}2\sin\dfrac{n\delta}2\) (odd \(n\))</td></tr>
+      </table>
+      </div>
+      <p class="muted">The magnitudes depend only on the shape, not on the time scale; a DC level or a time shift changes only \(a_0\) or the phases.</p>
+
+      <div class="graph-pair">
+      <figure class="graph-card">
+        <h3>Choosing the pulse width to remove a harmonic</h3>
+        <div class="graph" data-graph="pulse-harmonics"></div>
+        <figcaption>Modified-sine inverter: \(b_1\) peaks at \(4/\pi=1.273\,V_{in}\) for \(\delta=180^\circ\); \(b_3=0\) at \(\delta=120^\circ\); \(b_5=0\) at \(\delta=72^\circ\).</figcaption>
+      </figure>
+      <figure class="graph-card">
+        <h3>Partial sums converge to the waveform</h3>
+        <div class="graph" data-graph="gibbs"></div>
+        <figcaption>More terms, closer fit; near a jump the overshoot stays (Gibbs phenomenon).</figcaption>
+      </figure>
+      </div>
+
+      <h2 class="section-title">Spectra, filters, response and power</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Line spectra</h3><p><b>Amplitude spectrum</b>: \(D_n\) (or \(|c_n|\)) against frequency \(n\omega_0\). <b>Phase spectrum</b>: \(\theta_n\) against frequency. Discrete lines, because only harmonics exist.</p></div>
+        <div class="formula"><h3>Notch filter (trap)</h3><div class="eq">\[f_{res}=\frac1{2\pi\sqrt{LC}}\ \Rightarrow\ C=\frac1{(2\pi f)^2L}\]</div><p>A series LC branch across the line shorts one harmonic. 1 kHz square wave, \(L=33\) mH: \(C_3=85.3\) nF, \(C_5=30.7\) nF, \(C_7=15.7\) nF.</p></div>
+        <div class="formula wide"><h3>Steady-state response to a periodic input</h3><div class="eq">\[v(t)=V_0+\sum_nV_n\cos(n\omega_0t+\theta_n)\ \Rightarrow\ v_o(t)=H(0)V_0+\sum_n|H(jn\omega_0)|V_n\cos\big(n\omega_0t+\theta_n+\angle H(jn\omega_0)\big)\]</div><p>1. Expand the input. 2. Treat each term as its own source. 3. Phasor analysis at each frequency \(n\omega_0\) (DC: \(C\) open, \(L\) short). 4. Back to time. 5. Add (superposition). Never add phasors of different frequencies.</p></div>
+        <div class="formula"><h3>Average power</h3><div class="eq">\[P=V_{DC}I_{DC}+\sum_{n=1}^\infty\frac{V_nI_n}{2}\cos(\theta_{v_n}-\theta_{i_n})\]</div><p>\(V_n, I_n\) peak values. Only products of the same frequency contribute; mixed products average to zero.</p></div>
+        <div class="formula"><h3>Rms value</h3><div class="eq">\[F_{rms}=\sqrt{a_0^2+\sum_{n=1}^\infty\frac{D_n^2}{2}}=\sqrt{F_0^2+\sum_nF_{n,rms}^2}\]</div><p>The squares add (Parseval): \(V_{rms}^2=V_0^2+\sum V_{n,rms}^2\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Lecture examples, recomputed <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+      <div class="exercise-list">
+        <article class="exercise" id="fs-ex-square">
+          <span class="tag">Exponential series</span>
+          <div class="exercise-body">Square wave ±V, even: \(+V\) for \(|t|&lt;T/4\), \(-V\) for \(T/4&lt;|t|&lt;T/2\). Find \(c_n\) and the trigonometric series.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Integrate over the three pieces of \([-T/2, T/2]\) with \(\omega_0T=2\pi\):</p>
+            <div class="eq">\[c_n=\frac{V}{jn\omega_0T}\Big[-e^{-jn\omega_0t}\Big|_{-T/4}^{T/4}+\dots\Big]=\frac{2V}{n\pi}\sin\frac{n\pi}2\ (n\ \text{odd}),\qquad c_n=0\ (n\ \text{even}),\qquad c_0=0\]</div>
+            <div class="eq">\[v(t)=\sum_{n\ odd}2\,\text{Re}\{c_ne^{jn\omega_0t}\}=\frac{4V}\pi\Big(\cos\omega_0t-\frac13\cos3\omega_0t+\frac15\cos5\omega_0t-\dots\Big)\]</div>
+            <p>Delayed by \(T/4\) it becomes the odd square wave: each \(c_n\) is multiplied by \(e^{-jn90^\circ}\), giving \(\frac{2V}{jn\pi}\) for odd \(n\).</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="fs-ex-triangle">
+          <span class="tag">Trigonometric series</span>
+          <div class="exercise-body">Triangle wave, odd and half-wave symmetric: \(v=\frac{4V}{T}t\) on \([0, T/4]\), \(v=-\frac{4V}Tt+2V\) on \([T/4, T/2]\). Find \(b_n\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Odd and half-wave symmetric: only \(b_n\) for odd \(n\), from a quarter-period integral doubled (or the half-period formula):</p>
+            <div class="eq">\[b_n=\frac4T\int_0^{T/2}v(t)\sin n\omega_0t\,dt=\frac{8V}{n^2\pi^2}\sin\frac{n\pi}2\quad(n\ \text{odd})\]</div>
+            <div class="eq">\[v(t)=\frac{8V}{\pi^2}\Big(\sin\omega_0t-\frac19\sin3\omega_0t+\frac1{25}\sin5\omega_0t-\dots\Big)\]</div>
+            <p>Coefficients fall as \(1/n^2\): a triangle is much closer to a sine than a square is.</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="fs-ex-spectrum">
+          <span class="tag">Spectrum</span>
+          <div class="exercise-body">\(v(t)=\displaystyle\sum_{n\ odd}\Big(\frac{20}{n\pi}\sin n\omega_0t-\frac{40}{n^2\pi^2}\cos n\omega_0t\Big)\). Give \(D_n\angle\theta_n\) for \(n=1,3,5,7\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(D_n\angle\theta_n=a_n-jb_n\) with \(a_n=-\frac{40}{n^2\pi^2}\), \(b_n=\frac{20}{n\pi}\):</p>
+            <div class="eq">\[D_1=7.55\angle{-122.5^\circ},\quad D_3=2.17\angle{-102.0^\circ},\quad D_5=1.28\angle{-97.3^\circ},\quad D_7=0.91\angle{-94.8^\circ}\]</div>
+            <p>The angle tends to \(-90^\circ\): for large \(n\) the \(1/n\) sine term dominates the \(1/n^2\) cosine term.</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="fs-ex-response">
+          <span class="tag">Steady-state response</span>
+          <div class="exercise-body">The source of the previous example (\(\omega_0=2\) rad/s) drives a network with \(\mathbf H(j\omega)=\frac{\mathbf V_o}{\mathbf V}=\frac1{4+j4\omega}\). Find the first terms of \(v_o(t)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Harmonic \(n\) has \(\omega=2n\): \(\mathbf H=\frac1{4+j8n}\).</p>
+            <div class="eq">\[\mathbf V_{o1}=\frac{7.55\angle{-122.5^\circ}}{4+j8}=0.84\angle{-185.9^\circ},\qquad\mathbf V_{o3}=\frac{2.17\angle{-102^\circ}}{4+j24}=0.089\angle{-182.5^\circ}\]</div>
+            <div class="eq">\[v_o(t)=0.84\cos(2t-185.9^\circ)+0.089\cos(6t-182.5^\circ)+0.032\cos(10t-181.6^\circ)+\dots\ \text{V}\]</div>
+            <p>The network is a low-pass, so the output is much closer to a pure sine than the input.</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="fs-ex-power">
+          <span class="tag">Average power</span>
+          <div class="exercise-body">\(v(t)=42+16\cos(377t+30^\circ)+12\cos(754t-20^\circ)\) V across a series \(16\ \Omega\), \(20\) mH, \(100\ \mu\)F. Find \(i(t)\) and the average power.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>DC: the capacitor blocks, \(I_{DC}=0\).</p>
+            <p>\(\omega=377\): \(Z=16+j7.54-j26.53=16-j18.99=24.8\angle{-49.9^\circ}\ \Omega\), \(\mathbf I_1=0.644\angle79.9^\circ\) A.</p>
+            <p>\(\omega=754\): \(Z=16+j15.08-j13.26=16+j1.82=16.1\angle6.5^\circ\ \Omega\), \(\mathbf I_2=0.745\angle{-26.5^\circ}\) A.</p>
+            <div class="eq">\[P=42\cdot0+\frac{16\cdot0.644}2\cos(30^\circ-79.9^\circ)+\frac{12\cdot0.745}2\cos(-20^\circ+26.5^\circ)=3.32+4.44=7.76\ \text{W}\]</div>
+            <p>Check: \(P=\frac{0.644^2+0.745^2}2\cdot16=7.76\) W, all in the resistor. The slide shows \(\mathbf I_2\) at \(+13.5^\circ\) and 7.05 W, a sign slip.</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="fs-ex-notch">
+          <span class="tag">Notch filters</span>
+          <div class="exercise-body">A 1 kHz square-wave generator. Design series LC traps with \(L=33\) mH that remove the 3rd, 5th and 7th harmonics.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="eq">\[C=\frac1{(2\pi f)^2L}:\quad C_3=\frac1{(2\pi\cdot3000)^2\cdot0.033}=85.3\ \text{nF},\quad C_5=30.7\ \text{nF},\quad C_7=15.7\ \text{nF}\]</div>
+          </div></details>
+        </article>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/graphs.js"></script>
+<script src="../../assets/js/flags.js"></script>
+</body>
+</html>

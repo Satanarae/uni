@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L6 · Transmission lines · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+  <link rel="stylesheet" href="../../assets/css/flags.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="lecture-transmission-lines">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>L6</span><span>Lecture</span><span>Transmission lines</span></div>
+        <h1>Transmission <em>lines</em></h1>
+        <p class="lede">When a line is not short compared with the wavelength, voltage and current become waves. Four per-unit-length constants give the propagation constant and the characteristic impedance; the load decides how much of the wave comes back.</p>
+        <p class="muted">Lecture example throughout: RG58 coaxial cable, \(L=245\) nH/m, \(C=100\) pF/m, \(R=21.6\) mΩ/m, 3960 m long, 50 kHz.</p>
+      </header>
+
+      <h2 class="section-title">What and when</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Wave-guiding structures</h3><p>Transmission lines (coax, twin lead, twisted pair, microstrip), optical fibres and waveguides. A line guides a <b>TEM</b> wave between two conductors: no field component along the line (\(E_z=H_z=0\)).</p></div>
+        <div class="formula"><h3>Lumped or distributed?</h3><div class="eq">\[\lambda=\frac cf\]</div><p>Use line theory when the length is significant compared with \(\lambda\). 50 Hz: 6000 km; 1 kHz: 300 km; 1 MHz: 300 m; 1 GHz: 0.3 m. Lumped elements ignore the delay (phase) along the circuit.</p></div>
+        <div class="formula"><h3>Per-unit-length model</h3><p>A section \(\Delta z\) is a series \(R\Delta z,\ L\Delta z\) and a shunt \(G\Delta z,\ C\Delta z\). \(R\) [Ω/m] conductor loss, \(L\) [H/m], \(G\) [S/m] dielectric loss, \(C\) [F/m]. They depend on the geometry, the conductor resistivity and the dielectric permittivity.</p></div>
+      </div>
+
+      <h2 class="section-title">Telegrapher’s equations</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Time domain</h3><div class="eq">\[\frac{\partial v}{\partial z}=-Ri-L\frac{\partial i}{\partial t},\qquad\frac{\partial i}{\partial z}=-Gv-C\frac{\partial v}{\partial t}\]</div><p>KVL and KCL on one section, then \(\Delta z\to0\).</p></div>
+        <div class="formula"><h3>Phasors and the wave equation</h3><div class="eq">\[\frac{dV}{dz}=-(R+j\omega L)I,\qquad\frac{dI}{dz}=-(G+j\omega C)V\]</div><div class="eq">\[\frac{d^2V}{dz^2}-\gamma^2V=0,\qquad\frac{d^2I}{dz^2}-\gamma^2I=0\]</div><p></p></div>
+        <div class="formula"><h3>Propagation constant</h3><div class="eq">\[\gamma=\sqrt{(R+j\omega L)(G+j\omega C)}=\alpha+j\beta\]</div><p>\(\alpha\) attenuation [Np/m] (1 Np = 8.686 dB), \(\beta\) phase constant [rad/m]; both \(\ge0\).</p></div>
+        <div class="formula"><h3>Characteristic impedance</h3><div class="eq">\[Z_0=\frac{V^+}{I^+}=\sqrt{\frac{R+j\omega L}{G+j\omega C}}\]</div><p>Ratio of voltage to current in <b>one</b> travelling wave; depends only on the line itself.</p></div>
+        <div class="formula wide"><h3>General solution: forward plus backward wave</h3><div class="eq">\[V(z)=V_0^+e^{-\gamma z}+V_0^-e^{\gamma z},\qquad I(z)=\frac1{Z_0}\big(V_0^+e^{-\gamma z}-V_0^-e^{\gamma z}\big)\]</div><div class="eq">\[v(z,t)=V_0^+e^{-\alpha z}\cos(\omega t-\beta z)+V_0^-e^{\alpha z}\cos(\omega t+\beta z)\]</div><p>The backward current carries a minus sign because both waves use the same reference directions.</p></div>
+        <div class="formula"><h3>Wavelength and phase velocity</h3><div class="eq">\[\lambda_g=\frac{2\pi}\beta,\qquad v_p=\frac\omega\beta=\lambda_gf\]</div><p>\(v_p\): speed of a point of constant phase (\(\omega t-\beta z=\text{const}\)).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Lossless, low-loss, general</h2>
+      <div class="table-wrap">
+      <table class="data text full">
+        <tr><th>Line</th><th>Condition</th><th>\(\alpha\)</th><th>\(\beta\)</th><th>\(Z_0\)</th><th>\(v_p\)</th></tr>
+        <tr><td>Lossless</td><td>\(R=G=0\)</td><td>\(0\)</td><td>\(\omega\sqrt{LC}\)</td><td>\(\sqrt{L/C}\)</td><td>\(1/\sqrt{LC}\)</td></tr>
+        <tr><td>Low-loss</td><td>\(R\ll\omega L,\ G\ll\omega C\)</td><td>\(\dfrac R2\sqrt{\dfrac CL}+\dfrac G2\sqrt{\dfrac LC}\)</td><td>\(\approx\omega\sqrt{LC}\)</td><td>\(\approx\sqrt{L/C}\)</td><td>\(\approx1/\sqrt{LC}\)</td></tr>
+        <tr><td>General</td><td>any</td><td colspan="2">\(\gamma=\sqrt{(R+j\omega L)(G+j\omega C)}\)</td><td>\(\sqrt{\dfrac{R+j\omega L}{G+j\omega C}}\)</td><td>\(\omega/\beta\)</td></tr>
+      </table>
+      </div>
+      <div class="formula-grid" style="margin-top:22px">
+        <div class="formula"><h3>Speed in the dielectric</h3><div class="eq">\[LC=\mu\varepsilon\ \Rightarrow\ v_p=\frac1{\sqrt{\mu\varepsilon}}=\frac{c}{\sqrt{\varepsilon_r}}\ \ (\mu_r=1)\]</div><p>Vacuum: \(c=1/\sqrt{\mu_0\varepsilon_0}=299\,792\,458\) m/s and \(Z_0=\sqrt{\mu_0/\varepsilon_0}\approx377\ \Omega\).</p></div>
+        <div class="formula wide"><h3>RG58 numbers</h3><div class="eq">\[Z_0=\sqrt{\frac{245\cdot10^{-9}}{100\cdot10^{-12}}}\approx49.5\ \Omega,\quad v_p\approx2.02\cdot10^8\ \text{m/s}\approx0.67c\]</div><div class="eq">\[\lambda_g=\frac{v_p}f=4040\ \text{m at 50 kHz},\qquad\alpha\approx\frac R2\sqrt{\frac CL}=2.18\cdot10^{-4}\ \text{Np/m}\]</div><p>Amplitude falls as \(e^{-\alpha z}\): \(\alpha=-\frac1z\ln\frac{V(z)}{V_0}\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Terminated line <span class="count">y = distance from the load</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Reflection coefficient of the load</h3><div class="eq">\[\Gamma_L=\frac{V_L^-}{V_L^+}=\frac{Z_L-Z_0}{Z_L+Z_0},\qquad|\Gamma_L|\le1\ \text{(passive load)}\]</div><p>Open: \(\Gamma=1\). Short: \(\Gamma=-1\). Matched (\(Z_L=Z_0\)): \(\Gamma=0\).</p></div>
+        <div class="formula wide"><h3>Voltage and current along the line</h3><div class="eq">\[V(y)=V_L^+e^{\gamma y}\big(1+\Gamma_Le^{-2\gamma y}\big),\qquad I(y)=\frac{V_L^+}{Z_0}e^{\gamma y}\big(1-\Gamma_Le^{-2\gamma y}\big)\]</div><p></p></div>
+        <div class="formula"><h3>Impedance seen at distance y</h3><div class="eq">\[Z(y)=Z_0\frac{1+\Gamma_Le^{-2\gamma y}}{1-\Gamma_Le^{-2\gamma y}}=Z_0\frac{Z_L+Z_0\tanh\gamma y}{Z_0+Z_L\tanh\gamma y}\]</div><p>Input impedance of a line of length \(l\): \(Z_{in}=Z(l)\).</p></div>
+        <div class="formula"><h3>Lossless line</h3><div class="eq">\[Z(y)=Z_0\frac{Z_L+jZ_0\tan\beta y}{Z_0+jZ_L\tan\beta y}\]</div><p>Periodic in \(y\) with period \(\lambda_g/2\): a half-wave line repeats its load.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Special loads and lengths</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Matched load \(Z_L=Z_0\)</h3><div class="eq">\[\Gamma_L=0,\qquad Z(y)=Z_0\ \text{for every }y\]</div><p>No reflection: all the forward power reaches the load, and only attenuation remains.</p></div>
+        <div class="formula"><h3>Short-circuited stub \(Z_L=0\)</h3><div class="eq">\[Z_{in}=jZ_0\tan\beta l\]</div><p>Purely reactive: inductive for \(0&lt;l&lt;\lambda/4\), capacitive for \(\lambda/4&lt;l&lt;\lambda/2\), and so on.</p></div>
+        <div class="formula"><h3>Quarter-wave transformer \(l=\lambda_g/4\)</h3><div class="eq">\[\beta l=\frac\pi2\ \Rightarrow\ Z_{in}=\frac{Z_0^2}{Z_L}\]</div><p>Matches \(R_L\) to \(R_{in}\) with a section of \(Z_0=\sqrt{R_{in}R_L}\).</p></div>
+        <div class="formula"><h3>Voltage standing wave ratio</h3><div class="eq">\[|V|_{max}=|V^+|(1+|\Gamma_L|),\quad|V|_{min}=|V^+|(1-|\Gamma_L|)\]</div><div class="eq">\[\text{VSWR}=\frac{|V|_{max}}{|V|_{min}}=\frac{1+|\Gamma_L|}{1-|\Gamma_L|}\]</div><p>\(1\) for a matched line, \(\infty\) for a short or open. Maxima and minima are \(\lambda/4\) apart.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <figure class="graph-card">
+        <h3>Standing waves on a lossless line</h3>
+        <div class="graph" data-graph="standing-wave"></div>
+        <figcaption>\(Z_L=6Z_0\): \(\Gamma_L=\frac57=0.714\), so \(|V|\) swings between \(0.29\) and \(1.71\) and VSWR \(=6\). For a resistive load VSWR equals \(Z_L/Z_0\) or \(Z_0/Z_L\). Matched: flat.</figcaption>
+      </figure>
+
+      <h2 class="section-title">Power flow</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Power at distance y</h3><div class="eq">\[P(y)=\tfrac12\text{Re}\{V(y)I^*(y)\}\approx\frac{|V_L^+|^2}{2Z_0}\big(e^{2\alpha y}-|\Gamma_L|^2e^{-2\alpha y}\big)\]</div><p>Forward power minus reflected power (for nearly real \(Z_0\)).</p></div>
+        <div class="formula"><h3>Lossless line, and maximum transfer</h3><div class="eq">\[P=\frac{|V_L^+|^2}{2Z_0}\big(1-|\Gamma_L|^2\big),\qquad P_{av,max}=\frac{V_g^2}{4R_g}\]</div><p>The maximum is reached with a conjugate match at the generator, \(Z_{in}=Z_g^*\), whatever the load. \(V_g\) is the rms value here; with peak phasors it is \(|V_g|^2/8R_g\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Lecture examples, recomputed <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+      <div class="exercise-list">
+        <article class="exercise" id="tl-ex-rg58">
+          <span class="tag">RG58 line constants</span>
+          <div class="exercise-body">\(L=245\) nH/m, \(C=100\) pF/m, lossless. Find \(Z_0\), \(v_p\), \(\lambda_g\) at 50 kHz, and how long the wave needs to travel 1320 m.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="eq">\[Z_0=\sqrt{L/C}=49.5\ \Omega,\quad v_p=\frac1{\sqrt{LC}}=2.02\cdot10^8\ \text{m/s},\quad\lambda_g=\frac{2.02\cdot10^8}{5\cdot10^4}=4040\ \text{m}\]</div>
+            <div class="eq">\[t=\frac{1320}{2.02\cdot10^8}\approx6.5\ \mu\text{s}\]</div>
+          </div></details>
+        </article>
+        <article class="exercise" id="tl-ex-gamma">
+          <span class="tag">Mismatched loads</span>
+          <div class="exercise-body">Same line, loads \(Z_L=6Z_0\), \(Z_L=Z_0/6\) and \(Z_L=Z_0\). Find \(\Gamma_L\) and VSWR for each.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="eq">\[Z_L=6Z_0:\ \Gamma_L=\frac{6-1}{6+1}=0.714,\qquad Z_L=\tfrac16Z_0:\ \Gamma_L=\frac{1/6-1}{1/6+1}=-0.714,\qquad Z_L=Z_0:\ \Gamma_L=0\]</div>
+            <p>VSWR \(=\frac{1+0.714}{1-0.714}=6\) for both mismatched loads (only \(|\Gamma|\) matters), and 1 when matched. The simulation in the lecture measured \(\Gamma\approx0.72\).</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="tl-ex-alpha">
+          <span class="tag">Attenuation on a matched lossy line</span>
+          <div class="exercise-body">RG58 with \(R=21.6\) mΩ/m (\(G\approx0\)), matched. What fraction of the input amplitude reaches the end of 3960 m?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="eq">\[\alpha\approx\frac R2\sqrt{\frac CL}=\frac{0.0216}2\sqrt{\frac{100\cdot10^{-12}}{245\cdot10^{-9}}}=2.18\cdot10^{-4}\ \text{Np/m}\]</div>
+            <div class="eq">\[\frac{V(l)}{V_0}=e^{-\alpha l}=e^{-0.864}=0.42\quad(-7.5\ \text{dB})\]</div>
+          </div></details>
+        </article>
+        <article class="exercise" id="tl-ex-quarter">
+          <span class="tag">Quarter-wave transformer</span>
+          <div class="exercise-body">Match a \(100\ \Omega\) resistive load to a \(50\ \Omega\) line at 50 kHz with a quarter-wave section of RG58-type dielectric (\(v_p=2.02\cdot10^8\) m/s). Find the section’s \(Z_0\) and length.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="eq">\[Z_{0,\lambda/4}=\sqrt{50\cdot100}=70.7\ \Omega,\qquad l=\frac{\lambda_g}4=\frac{4040}4=1010\ \text{m}\]</div>
+            <p>Check: \(Z_{in}=\frac{70.7^2}{100}=50\ \Omega\). (At 50 kHz this is impractically long, which is why quarter-wave transformers are a high-frequency technique.)</p>
+          </div></details>
+        </article>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/graphs.js"></script>
+<script src="../../assets/js/flags.js"></script>
+</body>
+</html>

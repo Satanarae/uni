@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theory questions · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+  <link rel="stylesheet" href="../../assets/css/recipes.css">
+  <link rel="stylesheet" href="../../assets/css/flags.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="exam-questions">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>Exam prep</span><span>Theory</span></div>
+        <h1>Theory <em>questions</em></h1>
+        <p class="lede">The open questions the lectures prepare you for, each with a short model answer. Say or write your answer first, then open the model answer and compare. Flag the ones you missed.</p>
+      </header>
+
+      <div class="qa-tools">
+      <div class="chips" role="group" aria-label="Filter by lecture"><button type="button" class="chip on" data-l="">All <span>46</span></button><button type="button" class="chip" data-l="poly">Polyphase systems <span>9</span></button><button type="button" class="chip" data-l="tr">Transient analysis <span>12</span></button><button type="button" class="chip" data-l="fs">Fourier series <span>9</span></button><button type="button" class="chip" data-l="tp">Two-port networks <span>8</span></button><button type="button" class="chip" data-l="tl">Transmission lines <span>8</span></button></div>
+      <button type="button" class="toggle" id="qa-reveal" aria-pressed="false">Show all answers</button>
+      </div>
+
+      <section class="qa-group" id="q-poly" data-l="poly">
+      <h2 class="section-title"><a href="lecture-polyphase.html">Polyphase systems</a> <span class="count">09</span></h2>
+      <article class="qa" id="q-poly-1" data-l="poly">
+        <h3><span class="qa-num">01</span>Why are three-phase systems used instead of single-phase ones?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>For the same kVA and voltage they need about 25 % less copper, so lines are thinner, lighter and cheaper to build and maintain. A balanced three-phase load takes constant instantaneous power, so motors run smoother, and three-phase motors start by themselves without extra starting circuits.</p></div></details>
+      </article>
+      <article class="qa" id="q-poly-2" data-l="poly">
+        <h3><span class="qa-num">02</span>Write the phase voltages of a three-phase generator with sequence ABC.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(e_{AN}=E_m\sin\omega t\), \(e_{BN}=E_m\sin(\omega t-120^\circ)\), \(e_{CN}=E_m\sin(\omega t+120^\circ)\); as phasors \(E_\varphi\angle0^\circ\), \(E_\varphi\angle{-120^\circ}\), \(E_\varphi\angle120^\circ\). They have the same amplitude and frequency and add up to zero at every instant.</p></div></details>
+      </article>
+      <article class="qa" id="q-poly-3" data-l="poly">
+        <h3><span class="qa-num">03</span>What is the phase sequence and why does it matter?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>The order in which the phase voltages pass a fixed point of the (counter-clockwise rotating) phasor diagram: ABC or ACB. Swapping two phases reverses the sequence, which reverses the direction of rotation of a three-phase motor.</p></div></details>
+      </article>
+      <article class="qa" id="q-poly-4" data-l="poly">
+        <h3><span class="qa-num">04</span>How are line and phase voltages related in a Y-connected generator? Show it.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(\mathbf E_{AB}=\mathbf E_{AN}-\mathbf E_{BN}\). The two phasors are 120° apart, so the difference has magnitude \(2E_\varphi\cos30^\circ=\sqrt3E_\varphi\) and leads \(\mathbf E_{AN}\) by 30°: \(\mathbf E_{AB}=\sqrt3E_\varphi\angle30^\circ\). Line currents equal phase currents.</p></div></details>
+      </article>
+      <article class="qa" id="q-poly-5" data-l="poly">
+        <h3><span class="qa-num">05</span>How are line and phase currents related for a balanced Δ load?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Each line current is the difference of two phase currents (KCL at a corner), e.g. \(\mathbf I_{Aa}=\mathbf I_{ab}-\mathbf I_{ca}\). For a balanced load \(I_L=\sqrt3I_\varphi\), and the voltage across each phase equals the line voltage.</p></div></details>
+      </article>
+      <article class="qa" id="q-poly-6" data-l="poly">
+        <h3><span class="qa-num">06</span>When can the neutral wire be removed, and why is it kept in practice?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>For a balanced load \(\mathbf I_N=\mathbf I_a+\mathbf I_b+\mathbf I_c=0\), so the neutral carries nothing and can be removed. In distribution networks single-phase loads switch on and off, the load is never balanced, and the neutral is needed to carry the resulting current back and to keep each phase voltage fixed.</p></div></details>
+      </article>
+      <article class="qa" id="q-poly-7" data-l="poly">
+        <h3><span class="qa-num">07</span>Give P, Q and S of a balanced three-phase load in terms of line quantities.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(P_T=\sqrt3E_LI_L\cos\theta\), \(Q_T=\sqrt3E_LI_L\sin\theta\), \(S_T=\sqrt3E_LI_L\), with \(\theta\) the angle of the phase impedance. Power factor \(F_p=P_T/S_T=\cos\theta\), leading for capacitive, lagging for inductive loads.</p></div></details>
+      </article>
+      <article class="qa" id="q-poly-8" data-l="poly">
+        <h3><span class="qa-num">08</span>The same three resistors are connected first in Y, then in Δ, to the same supply. Compare the power.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>In Y each resistor gets \(E_L/\sqrt3\): \(P_Y=3\frac{(E_L/\sqrt3)^2}R=\frac{E_L^2}R\). In Δ each gets \(E_L\): \(P_\Delta=\frac{3E_L^2}R\). So \(P_\Delta=3P_Y\), the idea behind star–delta starting of motors.</p></div></details>
+      </article>
+      <article class="qa" id="q-poly-9" data-l="poly">
+        <h3><span class="qa-num">09</span>What happens in a three-wire Y system when the load is unbalanced?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>The load star point shifts away from the source neutral: \(\mathbf V_{N^{\prime}N}=\frac{\mathbf E_{AN}Z_2Z_3+\mathbf E_{BN}Z_1Z_3+\mathbf E_{CN}Z_1Z_2}{Z_1Z_2+Z_2Z_3+Z_1Z_3}\ne0\), so the three load voltages become unequal (some phases get more than 230 V). A phase-sequence indicator uses exactly this.</p></div></details>
+      </article>
+      </section>
+      <section class="qa-group" id="q-tr" data-l="tr">
+      <h2 class="section-title"><a href="lecture-transients.html">Transient analysis</a> <span class="count">12</span></h2>
+      <article class="qa" id="q-tr-1" data-l="tr">
+        <h3><span class="qa-num">01</span>Define the one-sided Laplace transform. When does it exist?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(\mathbf F(s)=\int_0^\infty f(t)e^{-st}dt\), \(s=\sigma+j\omega\), with \(f(t)=0\) for \(t&lt;0\). It exists if \(\int_0^\infty|f(t)|e^{-\sigma t}dt&lt;\infty\) for some real \(\sigma\), which holds for every physically meaningful signal.</p></div></details>
+      </article>
+      <article class="qa" id="q-tr-2" data-l="tr">
+        <h3><span class="qa-num">02</span>Why do we use the Laplace transform in circuit analysis?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>It turns the integro-differential equations of a circuit into algebraic equations in s, and it includes the initial conditions automatically. We solve the algebra and return to time with a table of pairs (the transform is unique, so the table is enough).</p></div></details>
+      </article>
+      <article class="qa" id="q-tr-3" data-l="tr">
+        <h3><span class="qa-num">03</span>What are the unit step and the unit impulse, and their transforms?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(u(t)\): 0 for \(t&lt;0\), 1 for \(t&gt;0\) (closing a switch onto a 1 V source); \(\mathcal L=1/s\). \(\delta(t)\): zero except at \(t=0\), unit area, sampling property \(\int f\delta(t-t_0)dt=f(t_0)\); \(\mathcal L=1\). \(\delta=du/dt\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tr-4" data-l="tr">
+        <h3><span class="qa-num">04</span>State the initial- and final-value theorems and their conditions.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(f(0^+)=\lim_{s\to\infty}s\mathbf F(s)\); \(f(\infty)=\lim_{s\to0}s\mathbf F(s)\). Both need \(f\) and \(f^{\prime}\) to be transformable; the final-value theorem also needs \(f(\infty)\) to exist, i.e. all poles of \(s\mathbf F(s)\) in the left half-plane.</p></div></details>
+      </article>
+      <article class="qa" id="q-tr-5" data-l="tr">
+        <h3><span class="qa-num">05</span>How do you find the residue K for a simple pole, a complex pair and a double pole?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Simple: \(K_i=(s+p_i)\mathbf F(s)|_{s=-p_i}\). Complex pair \(-\alpha\pm j\beta\): compute \(K_1=|K_1|\angle\theta\) at \(-\alpha+j\beta\) only; the pair gives \(2|K_1|e^{-\alpha t}\cos(\beta t+\theta)\). Order r: \(K_{1r}=(s+p)^r\mathbf F|_{-p}\), lower ones by derivatives: \(K_{1,r-n}=\frac1{n!}\frac{d^n}{ds^n}[(s+p)^r\mathbf F]_{-p}\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tr-6" data-l="tr">
+        <h3><span class="qa-num">06</span>Draw (describe) the s-domain models of an inductor and a capacitor with initial conditions.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Inductor: impedance \(sL\) in series with a voltage source \(Li(0)\) (\(\mathbf V=sL\mathbf I-Li(0)\)), or \(sL\) in parallel with a current source \(i(0)/s\). Capacitor: \(1/sC\) in series with \(v(0)/s\) (\(\mathbf V=\mathbf I/sC+v(0)/s\)), or \(1/sC\) in parallel with a current source \(Cv(0)\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tr-7" data-l="tr">
+        <h3><span class="qa-num">07</span>List the steps for solving a switched circuit with the Laplace transform.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Steady state before the switch: C open, L short; find v<sub>C</sub>(0) and i<sub>L</sub>(0), which do not jump. Draw the circuit for t &gt; 0. Replace elements by s-domain models (initial conditions become sources). Solve with nodal/mesh analysis, Thevenin, superposition… Invert with partial fractions.</p></div></details>
+      </article>
+      <article class="qa" id="q-tr-8" data-l="tr">
+        <h3><span class="qa-num">08</span>What is a transfer function and how is it related to the impulse response?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(\mathbf H(s)=\mathbf Y_o(s)/\mathbf X_i(s)\) with all initial conditions zero (voltage or current gain, transfer impedance or admittance). With \(x_i=\delta(t)\), \(\mathbf X_i=1\), so the output is \(h(t)=\mathcal L^{-1}[\mathbf H]\). For any input, \(y=h*x\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tr-9" data-l="tr">
+        <h3><span class="qa-num">09</span>How can h(t) be measured if an impulse cannot be generated?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Apply a step \(V_0u(t)\) and record the response: \(\mathbf V_o=\mathbf H V_0/s\), so \(h(t)=\frac1{V_0}\frac{dv_o}{dt}\). Numerically: \(\frac{v_o[(n+1)T_s]-v_o[nT_s]}{T_s}\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tr-10" data-l="tr">
+        <h3><span class="qa-num">10</span>What does convolution mean and why is it useful?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(f_1*f_2=\int_0^tf_1(\lambda)f_2(t-\lambda)d\lambda\), and \(\mathcal L[f_1*f_2]=\mathbf F_1\mathbf F_2\). The output of a linear network is the input convolved with \(h(t)\); it works even for inputs with no analytical form (sampled data).</p></div></details>
+      </article>
+      <article class="qa" id="q-tr-11" data-l="tr">
+        <h3><span class="qa-num">11</span>Classify the natural response of a second-order network.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(s^2+2\zeta\omega_0s+\omega_0^2=0\). \(\zeta&gt;1\): two real poles, overdamped, slow, no overshoot. \(\zeta=1\): double pole \(-\omega_0\), critically damped, fastest without overshoot. \(\zeta&lt;1\): complex poles, underdamped, fast but overshoots and rings at \(\omega_0\sqrt{1-\zeta^2}\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tr-12" data-l="tr">
+        <h3><span class="qa-num">12</span>When is a network BIBO stable?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>When (1) the degree of the denominator of \(\mathbf H(s)\) is at least that of the numerator, and (2) every pole has a negative real part (lies in the left half of the s-plane).</p></div></details>
+      </article>
+      </section>
+      <section class="qa-group" id="q-fs" data-l="fs">
+      <h2 class="section-title"><a href="lecture-fourier.html">Fourier series</a> <span class="count">09</span></h2>
+      <article class="qa" id="q-fs-1" data-l="fs">
+        <h3><span class="qa-num">01</span>State the Fourier series in exponential form and the formula for its coefficients.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(f(t)=\sum_{-\infty}^{\infty}c_ne^{jn\omega_0t}\), \(c_n=\frac1{T_0}\int_{T_0}f(t)e^{-jn\omega_0t}dt\), \(\omega_0=2\pi/T_0\). \(c_0\) is the average; for a real signal \(c_{-n}=c_n^*\).</p></div></details>
+      </article>
+      <article class="qa" id="q-fs-2" data-l="fs">
+        <h3><span class="qa-num">02</span>How are \(c_n\), \(a_n\), \(b_n\) and \(D_n\angle\theta_n\) related?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(2c_n=a_n-jb_n=D_n\angle\theta_n\), \(a_0=c_0\). So \(D_n=\sqrt{a_n^2+b_n^2}\) and \(f=a_0+\sum D_n\cos(n\omega_0t+\theta_n)\).</p></div></details>
+      </article>
+      <article class="qa" id="q-fs-3" data-l="fs">
+        <h3><span class="qa-num">03</span>What do even, odd and half-wave symmetry tell you about the coefficients?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Even (\(f(t)=f(-t)\)): only \(a_0\) and cosines (\(b_n=0\)). Odd (\(f(t)=-f(-t)\)): only sines (\(a_0=a_n=0\)). Half-wave (\(f(t)=-f(t-T/2)\)): only odd harmonics, no DC. In each case integrate over half a period and multiply by \(4/T_0\).</p></div></details>
+      </article>
+      <article class="qa" id="q-fs-4" data-l="fs">
+        <h3><span class="qa-num">04</span>What happens to the Fourier coefficients when the waveform is delayed by \(t_0\)?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>They are multiplied by \(e^{-jn\omega_0t_0}\): magnitudes are unchanged, harmonic \(n\) is phase-shifted by \(n\omega_0t_0\). A shift in time is a phase shift in frequency.</p></div></details>
+      </article>
+      <article class="qa" id="q-fs-5" data-l="fs">
+        <h3><span class="qa-num">05</span>How do you find the steady-state response of a circuit to a periodic non-sinusoidal input?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Expand the input into a Fourier series; treat the DC term and each harmonic as a separate source; solve each with phasors at its own frequency nω₀ (DC: C open, L short); convert each result to time; add them (superposition). Phasors of different frequencies are never added.</p></div></details>
+      </article>
+      <article class="qa" id="q-fs-6" data-l="fs">
+        <h3><span class="qa-num">06</span>How is average power computed for non-sinusoidal voltage and current?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(P=V_{DC}I_{DC}+\sum\frac{V_nI_n}2\cos(\theta_{vn}-\theta_{in})\). Products of different frequencies integrate to zero over a period, so only same-frequency pairs contribute.</p></div></details>
+      </article>
+      <article class="qa" id="q-fs-7" data-l="fs">
+        <h3><span class="qa-num">07</span>How do you compute the rms value of a non-sinusoidal signal?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(F_{rms}=\sqrt{F_0^2+\sum F_{n,rms}^2}=\sqrt{a_0^2+\sum D_n^2/2}\). The squares of the DC value and of every harmonic’s rms value add.</p></div></details>
+      </article>
+      <article class="qa" id="q-fs-8" data-l="fs">
+        <h3><span class="qa-num">08</span>What are amplitude and phase spectra, and why are they “line” spectra?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Plots of \(D_n\) (or \(|c_n|\)) and \(\theta_n\) against frequency \(n\omega_0\). A periodic signal contains only discrete harmonic frequencies, so the spectrum is a set of lines.</p></div></details>
+      </article>
+      <article class="qa" id="q-fs-9" data-l="fs">
+        <h3><span class="qa-num">09</span>How can one harmonic be removed from a periodic signal?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>With a notch filter: a series LC branch tuned to that harmonic, \(f=\frac1{2\pi\sqrt{LC}}\), shorts it. In a modified-sine inverter, choosing the pulse width \(\delta\) removes one harmonic (\(b_3=0\) at 120°, \(b_5=0\) at 72°).</p></div></details>
+      </article>
+      </section>
+      <section class="qa-group" id="q-tp" data-l="tp">
+      <h2 class="section-title"><a href="lecture-two-ports.html">Two-port networks</a> <span class="count">08</span></h2>
+      <article class="qa" id="q-tp-1" data-l="tp">
+        <h3><span class="qa-num">01</span>What is a two-port network and when can it be described by two-port parameters?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>A linear network with two terminal pairs (ports), seen only through V₁, I₁, V₂, I₂. It must contain no independent sources and no initial stored energy, and the current entering one terminal of each port must leave by the other.</p></div></details>
+      </article>
+      <article class="qa" id="q-tp-2" data-l="tp">
+        <h3><span class="qa-num">02</span>Write the Z, Y, H and T equations.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Z: \(V_1=z_{11}I_1+z_{12}I_2\), \(V_2=z_{21}I_1+z_{22}I_2\). Y: \(I_1=y_{11}V_1+y_{12}V_2\), \(I_2=y_{21}V_1+y_{22}V_2\). H: \(V_1=h_{11}I_1+h_{12}V_2\), \(I_2=h_{21}I_1+h_{22}V_2\). T: \(V_1=AV_2-BI_2\), \(I_1=CV_2-DI_2\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tp-3" data-l="tp">
+        <h3><span class="qa-num">03</span>Why are Z parameters called open-circuit and Y parameters short-circuit parameters?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Each \(z_{ij}\) is measured with the other port open (\(I=0\)), e.g. \(z_{11}=V_1/I_1|_{I_2=0}\). Each \(y_{ij}\) is measured with the other port shorted (\(V=0\)), e.g. \(y_{11}=I_1/V_1|_{V_2=0}\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tp-4" data-l="tp">
+        <h3><span class="qa-num">04</span>When is a two-port reciprocal, and when symmetrical? Give the conditions.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Reciprocal: the response/excitation ratio is unchanged when the ports are swapped: \(z_{12}=z_{21}\), \(y_{12}=y_{21}\), \(h_{12}=-h_{21}\), \(\Delta_T=1\). Every R, L, C, M network is reciprocal. Symmetrical (and reciprocal): also \(z_{11}=z_{22}\), \(y_{11}=y_{22}\), \(A=D\), \(\Delta_H=1\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tp-5" data-l="tp">
+        <h3><span class="qa-num">05</span>How do two-ports combine in series, parallel and cascade?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Series: \(\mathbf Z=\mathbf Z_a+\mathbf Z_b\). Parallel: \(\mathbf Y=\mathbf Y_a+\mathbf Y_b\). Cascade: \(\mathbf T=\mathbf T_a\mathbf T_b\) (order matters). Series and parallel connections are valid only if regular (each port still carries equal and opposite currents); cascade is always regular.</p></div></details>
+      </article>
+      <article class="qa" id="q-tp-6" data-l="tp">
+        <h3><span class="qa-num">06</span>What is a gyrator and what is it used for?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>A two-port with \(\mathbf T=\begin{bmatrix}0&amp;R\\1/R&amp;0\end{bmatrix}\): \(Z_{in}=R^2/Z_0\). It is not reciprocal (\(\Delta_T=-1\)). A capacitor at its output looks like an inductor \(L=CR^2\) at its input: simulated inductors in integrated circuits.</p></div></details>
+      </article>
+      <article class="qa" id="q-tp-7" data-l="tp">
+        <h3><span class="qa-num">07</span>Give the input impedance and voltage gain of a two-port terminated with \(Z_0\).</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(Z_{in}=\frac{AZ_0+B}{CZ_0+D}=z_{11}-\frac{z_{12}z_{21}}{z_{22}+Z_0}\); \(K_u=\frac{V_2}{V_1}=\frac{Z_0}{AZ_0+B}\). Current gain \(K_i=\frac1{CZ_0+D}\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tp-8" data-l="tp">
+        <h3><span class="qa-num">08</span>Why do the ideal transformer’s Z and Y matrices not exist?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(\mathbf T=\begin{bmatrix}n&amp;0\\0&amp;1/n\end{bmatrix}\) has \(C=0\) and \(B=0\), and Z needs \(1/C\), Y needs \(1/B\). Physically, with one port open no current flows at all, so \(V/I\) is undefined. It transforms impedances: \(Z_{in}=n^2Z_0\).</p></div></details>
+      </article>
+      </section>
+      <section class="qa-group" id="q-tl" data-l="tl">
+      <h2 class="section-title"><a href="lecture-transmission-lines.html">Transmission lines</a> <span class="count">08</span></h2>
+      <article class="qa" id="q-tl-1" data-l="tl">
+        <h3><span class="qa-num">01</span>When must a connection be treated as a transmission line?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>When its length is not negligible compared with the wavelength \(\lambda=c/f\) (or \(v_p/f\)), so the delay (phase shift) along it matters. 50 Hz: \(\lambda\approx6000\) km; 1 GHz: 0.3 m.</p></div></details>
+      </article>
+      <article class="qa" id="q-tl-2" data-l="tl">
+        <h3><span class="qa-num">02</span>Write the telegrapher’s equations and explain the four line constants.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(\frac{\partial v}{\partial z}=-Ri-L\frac{\partial i}{\partial t}\), \(\frac{\partial i}{\partial z}=-Gv-C\frac{\partial v}{\partial t}\). R [Ω/m] series resistance of the conductors, L [H/m] series inductance, G [S/m] leakage conductance of the dielectric, C [F/m] capacitance between conductors.</p></div></details>
+      </article>
+      <article class="qa" id="q-tl-3" data-l="tl">
+        <h3><span class="qa-num">03</span>Define the propagation constant and the characteristic impedance.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(\gamma=\sqrt{(R+j\omega L)(G+j\omega C)}=\alpha+j\beta\): \(\alpha\) attenuation [Np/m], \(\beta\) phase constant [rad/m]. \(Z_0=\sqrt{\frac{R+j\omega L}{G+j\omega C}}\): ratio of voltage to current in a single travelling wave. Lossless: \(\beta=\omega\sqrt{LC}\), \(Z_0=\sqrt{L/C}\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tl-4" data-l="tl">
+        <h3><span class="qa-num">04</span>What are the phase velocity and the guided wavelength?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(v_p=\omega/\beta\): the speed of a point of constant phase. \(\lambda_g=2\pi/\beta\). Lossless line: \(v_p=1/\sqrt{LC}=1/\sqrt{\mu\varepsilon}\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tl-5" data-l="tl">
+        <h3><span class="qa-num">05</span>Define the reflection coefficient and give its values for open, short and matched loads.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(\Gamma_L=\frac{V^-}{V^+}=\frac{Z_L-Z_0}{Z_L+Z_0}\). Open: \(+1\); short: \(-1\); matched (\(Z_L=Z_0\)): 0, no reflected wave.</p></div></details>
+      </article>
+      <article class="qa" id="q-tl-6" data-l="tl">
+        <h3><span class="qa-num">06</span>What is VSWR? Give its range.</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>Ratio of maximum to minimum voltage amplitude of the standing wave: \(\text{VSWR}=\frac{1+|\Gamma_L|}{1-|\Gamma_L|}\), from 1 (matched) to \(\infty\) (open or short). For a resistive load it equals \(R_L/Z_0\) or \(Z_0/R_L\).</p></div></details>
+      </article>
+      <article class="qa" id="q-tl-7" data-l="tl">
+        <h3><span class="qa-num">07</span>What is a quarter-wave transformer?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>A line section of length \(\lambda/4\) (\(\beta l=\pi/2\)): \(Z_{in}=Z_0^2/Z_L\). Choosing \(Z_0=\sqrt{R_{in}R_L}\) matches two different resistances.</p></div></details>
+      </article>
+      <article class="qa" id="q-tl-8" data-l="tl">
+        <h3><span class="qa-num">08</span>What is the input impedance of a short-circuited lossless line, and what is it used for?</h3>
+        <details class="qa-answer"><summary>Show model answer</summary><div class="qa-body"><p>\(Z_{in}=jZ_0\tan\beta l\): purely reactive; inductive for \(l&lt;\lambda/4\), capacitive between \(\lambda/4\) and \(\lambda/2\). Stubs replace inductors and capacitors at high frequencies.</p></div></details>
+      </article>
+      </section>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/exam.js"></script>
+<script src="../../assets/js/flags.js"></script>
+</body>
+</html>

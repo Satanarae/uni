@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L5 · Two-port networks · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+  <link rel="stylesheet" href="../../assets/css/flags.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="lecture-two-ports">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>L5</span><span>Lecture</span><span>Two-port networks</span></div>
+        <h1>Two-port <em>networks</em>: the lecture</h1>
+        <p class="lede">A linear network with an input port and an output port, seen only through \(V_1, I_1, V_2, I_2\). Four parameter sets, how to measure each, how to convert between them, how two-ports combine, the standard building blocks, and what a two-port does between a source and a load.</p>
+        <p class="muted">Lecture convention: both currents flow <b>into</b> the two-port at the upper terminals; the T (ABCD) equations carry \(-I_2\). The <a href="two-ports.html">Two-ports</a> syllabus page writes the same thing with \(I_2'=-I_2\) and adds image parameters.</p>
+      </header>
+
+      <h2 class="section-title">When the two-port model applies</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Conditions</h3><p>Linear circuit, <b>no independent sources</b>, no initial energy stored, and the same current entering and leaving each port (no coupling between the ports outside the network). Only the four port variables are accessible.</p></div>
+        <div class="formula"><h3>Frequency dependence</h3><p>The parameters are network functions of \(s\). \(s=j\omega\) gives sinusoidal steady state, \(s=0\) the DC values. Every parameter can be measured with the other port <b>open</b> or <b>shorted</b>.</p></div>
+      </div>
+
+      <h2 class="section-title">The four parameter sets</h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Admittance Y: short-circuit parameters [S]</h3><div class="eq">\[\begin{aligned}I_1&amp;=y_{11}V_1+y_{12}V_2\\I_2&amp;=y_{21}V_1+y_{22}V_2\end{aligned}\]</div><div class="eq">\[y_{11}=\frac{I_1}{V_1}\Big|_{V_2=0},\ y_{12}=\frac{I_1}{V_2}\Big|_{V_1=0},\ y_{21}=\frac{I_2}{V_1}\Big|_{V_2=0},\ y_{22}=\frac{I_2}{V_2}\Big|_{V_1=0}\]</div><p>The equations are the <b>nodal equations</b> of the network.</p></div>
+        <div class="formula wide"><h3>Impedance Z: open-circuit parameters [Ω]</h3><div class="eq">\[\begin{aligned}V_1&amp;=z_{11}I_1+z_{12}I_2\\V_2&amp;=z_{21}I_1+z_{22}I_2\end{aligned}\]</div><div class="eq">\[z_{11}=\frac{V_1}{I_1}\Big|_{I_2=0},\ z_{12}=\frac{V_1}{I_2}\Big|_{I_1=0},\ z_{21}=\frac{V_2}{I_1}\Big|_{I_2=0},\ z_{22}=\frac{V_2}{I_2}\Big|_{I_1=0}\]</div><p>The equations are the <b>mesh equations</b>.</p></div>
+        <div class="formula wide"><h3>Hybrid H</h3><div class="eq">\[\begin{aligned}V_1&amp;=h_{11}I_1+h_{12}V_2\\I_2&amp;=h_{21}I_1+h_{22}V_2\end{aligned}\]</div><div class="eq">\[h_{11}=\frac{V_1}{I_1}\Big|_{V_2=0}[\Omega],\ h_{12}=\frac{V_1}{V_2}\Big|_{I_1=0},\ h_{21}=\frac{I_2}{I_1}\Big|_{V_2=0},\ h_{22}=\frac{I_2}{V_2}\Big|_{I_1=0}[\text S]\]</div><p>The transistor amplifier model.</p></div>
+        <div class="formula wide"><h3>Transmission T (ABCD)</h3><div class="eq">\[\begin{aligned}V_1&amp;=AV_2-BI_2\\I_1&amp;=CV_2-DI_2\end{aligned}\]</div><div class="eq">\[A=\frac{V_1}{V_2}\Big|_{I_2=0},\ B=\frac{V_1}{-I_2}\Big|_{V_2=0},\ C=\frac{I_1}{V_2}\Big|_{I_2=0},\ D=\frac{I_1}{-I_2}\Big|_{V_2=0}\]</div><p>A: open-circuit voltage ratio. B: negative short-circuit transfer impedance. C: open-circuit transfer admittance. D: negative short-circuit current ratio.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Conversions <span class="count">Δ = determinant</span></h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Y and Z are inverse matrices</h3><div class="eq">\[\mathbf Y=\mathbf Z^{-1}=\frac1{\Delta_Z}\begin{bmatrix}z_{22}&amp;-z_{12}\\-z_{21}&amp;z_{11}\end{bmatrix},\qquad\Delta_Z=z_{11}z_{22}-z_{12}z_{21}\]</div><p>Example: \(\mathbf Z=\begin{bmatrix}18&amp;6\\6&amp;9\end{bmatrix}\Rightarrow\Delta_Z=126,\ \mathbf Y=\begin{bmatrix}\frac1{14}&amp;-\frac1{21}\\-\frac1{21}&amp;\frac17\end{bmatrix}\) S.</p></div>
+        <div class="formula"><h3>T from Z and Y</h3><div class="eq">\[\mathbf T=\frac1{z_{21}}\begin{bmatrix}z_{11}&amp;\Delta_Z\\1&amp;z_{22}\end{bmatrix}=-\frac1{y_{21}}\begin{bmatrix}y_{22}&amp;1\\\Delta_Y&amp;y_{11}\end{bmatrix}\]</div><p></p></div>
+        <div class="formula wide"><h3>Z and H from T</h3><div class="eq">\[\mathbf Z=\frac1C\begin{bmatrix}A&amp;\Delta_T\\1&amp;D\end{bmatrix},\qquad\mathbf H=\frac1D\begin{bmatrix}B&amp;\Delta_T\\-1&amp;C\end{bmatrix},\qquad\Delta_T=AD-BC\]</div><p></p></div>
+        <div class="formula"><h3>H from Z and Y</h3><div class="eq">\[\mathbf H=\frac1{z_{22}}\begin{bmatrix}\Delta_Z&amp;z_{12}\\-z_{21}&amp;1\end{bmatrix}=\frac1{y_{11}}\begin{bmatrix}1&amp;-y_{12}\\y_{21}&amp;\Delta_Y\end{bmatrix}\]</div><p>A set exists only if its denominator is not zero: an ideal transformer has no Z or Y.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Reciprocal and symmetrical</h2>
+      <div class="table-wrap">
+      <table class="data text full">
+        <tr><th></th><th>Z</th><th>Y</th><th>T</th><th>H</th></tr>
+        <tr><td><b>Reciprocal</b>: ratio response/excitation unchanged when the ports are swapped. Every R, L, C, M network is reciprocal.</td><td>\(z_{12}=z_{21}\)</td><td>\(y_{12}=y_{21}\)</td><td>\(\Delta_T=1\)</td><td>\(h_{12}=-h_{21}\)</td></tr>
+        <tr><td><b>Symmetrical</b> (and reciprocal): the ports can be interchanged without any change.</td><td>\(+\ z_{11}=z_{22}\)</td><td>\(+\ y_{11}=y_{22}\)</td><td>\(+\ A=D\)</td><td>\(+\ \Delta_H=1\)</td></tr>
+      </table>
+      </div>
+
+      <h2 class="section-title">Interconnections</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Series: add Z</h3><div class="eq">\[\mathbf Z=\mathbf Z_a+\mathbf Z_b\]</div><p>Voltages add, currents are common. Valid only if the connection is <b>regular</b>: the same current still enters and leaves each port of each two-port (check: no voltage across the links that would carry a circulating current).</p></div>
+        <div class="formula"><h3>Parallel: add Y</h3><div class="eq">\[\mathbf Y=\mathbf Y_a+\mathbf Y_b\]</div><p>Currents add, voltages are common. Again only for a regular connection; a three-terminal network (common ground) always connects regularly.</p></div>
+        <div class="formula"><h3>Cascade: multiply T</h3><div class="eq">\[\mathbf T=\mathbf T_a\mathbf T_b=\begin{bmatrix}A_aA_b+B_aC_b&amp;A_aB_b+B_aD_b\\C_aA_b+D_aC_b&amp;C_aB_b+D_aD_b\end{bmatrix}\]</div><p>Always regular. Keep the order: matrix multiplication does not commute.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Typical configurations <span class="count">T matrices</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Γ (L) section: series \(Z_1\), shunt \(Z_2\)</h3><div class="eq">\[\mathbf T=\begin{bmatrix}1+\frac{Z_1}{Z_2}&amp;Z_1\\\frac1{Z_2}&amp;1\end{bmatrix},\qquad\mathbf Z=\begin{bmatrix}Z_1+Z_2&amp;Z_2\\Z_2&amp;Z_2\end{bmatrix}\]</div><p>The voltage divider.</p></div>
+        <div class="formula wide"><h3>T section: \(Z_1\), shunt \(Z_2\), \(Z_3\)</h3><div class="eq">\[\mathbf Z=\begin{bmatrix}Z_1+Z_2&amp;Z_2\\Z_2&amp;Z_2+Z_3\end{bmatrix},\qquad\mathbf T=\frac1{Z_2}\begin{bmatrix}Z_1+Z_2&amp;M\\1&amp;Z_2+Z_3\end{bmatrix}\]</div><p>\(M=Z_1Z_2+Z_1Z_3+Z_2Z_3\). The Z matrix can be read straight off the T shape.</p></div>
+        <div class="formula wide"><h3>Π section: shunt \(Z_1\), series \(Z_2\), shunt \(Z_3\)</h3><div class="eq">\[\mathbf Y=\begin{bmatrix}\frac1{Z_1}+\frac1{Z_2}&amp;-\frac1{Z_2}\\-\frac1{Z_2}&amp;\frac1{Z_2}+\frac1{Z_3}\end{bmatrix},\qquad\mathbf T=\begin{bmatrix}1+\frac{Z_2}{Z_3}&amp;Z_2\\\frac{M}{Z_1Z_3}&amp;1+\frac{Z_2}{Z_1}\end{bmatrix}\]</div><p>\(M=Z_1+Z_2+Z_3\). The Y matrix can be read straight off the Π shape.</p></div>
+        <div class="formula wide"><h3>Ideal transformer (ratio n)</h3><div class="eq">\[\mathbf T=\begin{bmatrix}n&amp;0\\0&amp;\frac1n\end{bmatrix},\qquad V_1=nV_2,\ \ I_1=-\frac1nI_2,\qquad Z_{in}=n^2Z_0\]</div><p>Z and Y do not exist.</p></div>
+        <div class="formula"><h3>Gyrator (constant R)</h3><div class="eq">\[\mathbf T=\begin{bmatrix}0&amp;R\\\frac1R&amp;0\end{bmatrix},\qquad Z_{in}=\frac{R^2}{Z_0}\]</div><p>\(\Delta_T=-1\): not reciprocal. A capacitor at the output looks like an inductor at the input: \(Z_{in}=j\omega CR^2\), \(L_s=CR^2\).</p></div>
+        <div class="formula wide"><h3>Controlled sources</h3><div class="eq">\[\text{VCVS}\ \begin{bmatrix}\frac1\alpha&amp;0\\0&amp;0\end{bmatrix},\ \ \text{CCCS}\ \begin{bmatrix}0&amp;0\\0&amp;\frac1\beta\end{bmatrix},\ \ \text{VCCS}\ \begin{bmatrix}0&amp;\frac1\gamma\\0&amp;0\end{bmatrix},\ \ \text{CCVS}\ \begin{bmatrix}0&amp;0\\\frac1\rho&amp;0\end{bmatrix}\]</div><p>Ideal controlled sources in T form (gain α, β, γ, ρ).</p></div>
+        <div class="formula wide"><h3>Bridge (lattice): series arms \(Z_a\), cross arms \(Z_b\)</h3><div class="eq">\[\mathbf Z=\frac12\begin{bmatrix}Z_a+Z_b&amp;Z_b-Z_a\\Z_b-Z_a&amp;Z_a+Z_b\end{bmatrix}\]</div><p>The symmetric lattice. For four different arms the lecture’s matrices share the denominator \(M_1=Z_1+Z_2+Z_3+Z_4\), and the transfer terms vanish when the bridge is balanced: then nothing reaches the output.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Equivalent circuit from a Z matrix</h3><div class="eq">\[V_1=(z_{11}-z_{12})I_1+z_{12}(I_1+I_2),\qquad V_2=(z_{21}-z_{12})I_1+(z_{22}-z_{12})I_2+z_{12}(I_1+I_2)\]</div><p>A T of \(z_{11}-z_{12}\), \(z_{12}\), \(z_{22}-z_{12}\), plus one current-controlled voltage source \((z_{21}-z_{12})I_1\) in the output branch. For a reciprocal network the source disappears. Two networks are <b>equivalent</b> when they have the same matrix.</p></div>
+      </div>
+
+      <h2 class="section-title">Terminated two-port <span class="count">source \(E_g, Z_g\); load \(Z_0\)</span></h2>
+      <div class="table-wrap">
+      <table class="data text full">
+        <tr><th>Quantity</th><th>From T (ABCD)</th><th>From Z</th></tr>
+        <tr><td>Input impedance</td><td>\(Z_{in}=\dfrac{AZ_0+B}{CZ_0+D}\)</td><td>\(Z_{in}=z_{11}-\dfrac{z_{12}z_{21}}{z_{22}+Z_0}\)</td></tr>
+        <tr><td>Output impedance</td><td>\(Z_{out}=\dfrac{DZ_g+B}{CZ_g+A}\)</td><td>\(Z_{out}=z_{22}-\dfrac{z_{12}z_{21}}{z_{11}+Z_g}\)</td></tr>
+        <tr><td>Voltage gain \(V_2/V_1\)</td><td>\(K_u=\dfrac{Z_0}{AZ_0+B}\)</td><td>\(K_u=\dfrac{z_{21}Z_0}{z_{11}Z_0+\Delta_Z}\)</td></tr>
+        <tr><td>Current gain \(-I_2/I_1\)</td><td>\(K_i=\dfrac1{CZ_0+D}\)</td><td>\(K_i=\dfrac{z_{21}}{z_{22}+Z_0}\)</td></tr>
+        <tr><td>Effective voltage gain \(V_2/E_g\)</td><td>\(K_{uef}=\dfrac{Z_0}{AZ_0+B+CZ_gZ_0+DZ_g}\)</td><td>\(K_{uef}=\dfrac{Z_{in}}{Z_{in}+Z_g}\cdot\dfrac{z_{21}Z_0}{Z_{in}(z_{22}+Z_0)}\)</td></tr>
+        <tr><td>Characteristic (image) input impedance</td><td colspan="2">\(Z_{in,f}=\sqrt{Z_{in,0}Z_{in,c}}=\sqrt{\dfrac{AB}{CD}}\) (\(Z_{in,0}\): output open, \(Z_{in,c}\): output shorted)</td></tr>
+      </table>
+      </div>
+
+      <h2 class="section-title">Lecture examples, recomputed <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+      <div class="exercise-list">
+        <article class="exercise" id="tp-ex-y">
+          <span class="tag">Y parameters, then a load</span>
+          <div class="exercise-body">A network has \(y_{11}=\frac32\), \(y_{12}=y_{21}=-\frac12\), \(y_{22}=\frac56\) S. A 2 A current source drives port 1; port 2 is loaded with \(4\ \Omega\). Find \(V_2\) and \(I_2\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Load: \(V_2=-4I_2\), so \(I_2=-\frac14V_2\). Put \(I_1=2\) and this \(I_2\) into the Y equations:</p>
+            <div class="eq">\[2=\tfrac32V_1-\tfrac12V_2,\qquad0=-\tfrac12V_1+\big(\tfrac56+\tfrac14\big)V_2=-\tfrac12V_1+\tfrac{13}{12}V_2\]</div>
+            <p>From the second, \(V_1=\frac{13}6V_2\); then \(2=\frac{11}4V_2\).</p>
+            <div class="eq">\[V_2=\frac8{11}\ \text{V},\qquad I_2=-\frac2{11}\ \text{A}\]</div>
+          </div></details>
+        </article>
+        <article class="exercise" id="tp-ex-z">
+          <span class="tag">Z parameters, then source and load</span>
+          <div class="exercise-body">\(z_{11}=2-j4\), \(z_{12}=z_{21}=-j4\), \(z_{22}=-j2\ \Omega\). Source \(12\angle0^\circ\) V with internal \(1\ \Omega\); load \(4\ \Omega\). Find \(I_2\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(V_1=12-1\cdot I_1\) and \(V_2=-4I_2\). Substituting gives the mesh equations:</p>
+            <div class="eq">\[\begin{bmatrix}3-j4&amp;-j4\\-j4&amp;4-j2\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}12\\0\end{bmatrix}\ \Rightarrow\ I_2=1.61\angle137.7^\circ\ \text{A}\]</div>
+          </div></details>
+        </article>
+        <article class="exercise" id="tp-ex-conv">
+          <span class="tag">Conversion</span>
+          <div class="exercise-body">\(\mathbf Z=\begin{bmatrix}18&amp;6\\6&amp;9\end{bmatrix}\ \Omega\). Find Y and T. Is the network reciprocal? Symmetrical?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(\Delta_Z=18\cdot9-6\cdot6=126\).</p>
+            <div class="eq">\[\mathbf Y=\frac1{126}\begin{bmatrix}9&amp;-6\\-6&amp;18\end{bmatrix}=\begin{bmatrix}\frac1{14}&amp;-\frac1{21}\\-\frac1{21}&amp;\frac17\end{bmatrix}\text{S},\qquad\mathbf T=\frac16\begin{bmatrix}18&amp;126\\1&amp;9\end{bmatrix}=\begin{bmatrix}3&amp;21\ \Omega\\\frac16\ \text{S}&amp;1.5\end{bmatrix}\]</div>
+            <p>Reciprocal (\(z_{12}=z_{21}\); check \(\Delta_T=4.5-3.5=1\)). Not symmetrical (\(z_{11}\ne z_{22}\)).</p>
+          </div></details>
+        </article>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/graphs.js"></script>
+<script src="../../assets/js/flags.js"></script>
+</body>
+</html>

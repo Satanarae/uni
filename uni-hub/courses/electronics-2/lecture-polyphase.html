@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L1 · Polyphase systems · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+  <link rel="stylesheet" href="../../assets/css/flags.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="lecture-polyphase">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>L1</span><span>Lecture</span><span>Polyphase systems</span></div>
+        <h1>Polyphase <em>systems</em></h1>
+        <p class="lede">A three-phase generator produces three equal sinusoids 120° apart. How the source and the load are connected (Y or Δ) decides which voltages and currents are equal and where a factor of √3 appears. Power is three times the power of one phase.</p>
+        <p class="muted">Sign convention as in the lecture: \(E\) for source voltages, \(V\) for load voltages, rms phasors, sequence ABC unless stated. The three- and two-wattmeter methods were marked <b>not required for the test</b>.</p>
+      </header>
+
+      <h2 class="section-title">Why three phases</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Advantages over single-phase</h3><p>About 25 % less copper for the same kVA and voltage, so thinner, lighter lines and lighter towers. Power flows evenly (the total instantaneous power of a balanced load is constant). Three-phase motors start by themselves and run smoother.</p></div>
+        <div class="formula"><h3>Frequency</h3><p>Set by the number of rotor poles and the shaft speed: 50 Hz in Europe, 60 Hz in the USA. Chosen because it can be generated efficiently and lets many generators be synchronised on one grid.</p></div>
+      </div>
+
+      <h2 class="section-title">The three-phase generator</h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Phase voltages (three coils 120° apart, sequence ABC)</h3><div class="eq">\[e_{AN}=E_m\sin\omega t,\qquad e_{BN}=E_m\sin(\omega t-120^\circ),\qquad e_{CN}=E_m\sin(\omega t+120^\circ)\]</div><div class="eq">\[\mathbf E_{AN}=E_\varphi\angle0^\circ,\quad \mathbf E_{BN}=E_\varphi\angle{-120^\circ},\quad \mathbf E_{CN}=E_\varphi\angle{+120^\circ},\qquad E_\varphi=\frac{E_m}{\sqrt2}\]</div><p>Same amplitude, shape and frequency, because each coil has the same number of turns.</p></div>
+        <div class="formula"><h3>They always add up to zero</h3><div class="eq">\[e_{AN}+e_{BN}+e_{CN}=0,\qquad \mathbf E_{AN}+\mathbf E_{BN}+\mathbf E_{CN}=0\]</div><p>At every instant, and as phasors. The same holds for the three line voltages.</p></div>
+        <div class="formula"><h3>Phase sequence</h3><p>The order in which the phasors, rotating counter-clockwise, pass a fixed point. ABC: B lags A by 120°. ACB: the reverse. Swapping two phases reverses the sequence, and with it the direction of rotation of a three-phase motor.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <div class="graph-pair">
+      <figure class="graph-card">
+        <h3>The three phase voltages</h3>
+        <div class="graph" data-graph="three-phase"></div>
+        <figcaption>Each phase is shifted by a third of a period. The dashed sum is zero at every instant.</figcaption>
+      </figure>
+      <figure class="graph-card">
+        <h3>Phase and line voltages of a Y source</h3>
+        <div class="graph" data-graph="three-phase-phasors"></div>
+        <figcaption>\(\mathbf E_{AB}=\mathbf E_{AN}-\mathbf E_{BN}\): \(\sqrt3\) times longer and 30° ahead of \(\mathbf E_{AN}\).</figcaption>
+      </figure>
+      </div>
+
+      <h2 class="section-title">Connections: Y and Δ <span class="count">φ = phase, L = line</span></h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Y-connected generator</h3><div class="eq">\[I_L=I_{\varphi g},\qquad E_L=\sqrt3\,E_\varphi\]</div><div class="eq">\[\mathbf E_{AB}=\sqrt3E_\varphi\angle30^\circ,\ \ \mathbf E_{BC}=\sqrt3E_\varphi\angle{-90^\circ},\ \ \mathbf E_{CA}=\sqrt3E_\varphi\angle150^\circ\]</div><p>Three-wire (N not taken to the load) or four-wire (with the neutral). 230 V phase gives 398 V ≈ 400 V line.</p></div>
+        <div class="formula"><h3>Δ-connected generator</h3><div class="eq">\[E_L=E_{\varphi g},\qquad I_L=\sqrt3\,I_{\varphi g}\]</div><p>Only one voltage is available. Line and phase currents differ, by KCL at each corner.</p></div>
+        <div class="formula"><h3>Y–Y, four-wire</h3><div class="eq">\[I_{\varphi g}=I_L=I_{\varphi L},\qquad V_\varphi=E_\varphi,\qquad E_L=\sqrt3V_\varphi\]</div><div class="eq">\[\mathbf I_N=\mathbf I_{an}+\mathbf I_{bn}+\mathbf I_{cn}\]</div><p>Balanced load (\(Z_1=Z_2=Z_3\)): \(\mathbf I_N=0\), so the neutral can be removed. In practice it stays, because single-phase equipment switches on and off and the load is never exactly balanced.</p></div>
+        <div class="formula"><h3>Y–Δ (no neutral)</h3><div class="eq">\[V_\varphi=E_L,\qquad I_L=\sqrt3\,I_\varphi\ \text{(balanced)}\]</div><div class="eq">\[\mathbf I_{Aa}=\mathbf I_{ab}-\mathbf I_{ca}\]</div><p>Each load phase sits between two lines, so it gets the full line voltage.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <div class="table-wrap">
+      <table class="data text full">
+        <tr><th>Connection</th><th>Voltage across a load phase</th><th>Current in a load phase</th><th>Line current</th></tr>
+        <tr><td>Y load</td><td>\(V_\varphi=E_L/\sqrt3\)</td><td>\(I_\varphi=V_\varphi/Z\)</td><td>\(I_L=I_\varphi\)</td></tr>
+        <tr><td>Δ load</td><td>\(V_\varphi=E_L\)</td><td>\(I_\varphi=E_L/Z\)</td><td>\(I_L=\sqrt3I_\varphi\)</td></tr>
+      </table>
+      </div>
+
+      <h2 class="section-title">Power <span class="count">balanced load</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Active power</h3><div class="eq">\[P_\varphi=V_\varphi I_\varphi\cos\theta=I_\varphi^2R_\varphi=\frac{V_R^2}{R_\varphi}\]</div><div class="eq">\[P_T=3P_\varphi=\sqrt3\,E_LI_L\cos\theta\ \ [\text{W}]\]</div><p>\(\theta\) = angle of the load impedance (between phase voltage and phase current), not between line quantities.</p></div>
+        <div class="formula wide"><h3>Reactive power</h3><div class="eq">\[Q_\varphi=V_\varphi I_\varphi\sin\theta=I_\varphi^2X_\varphi,\qquad Q_T=3Q_\varphi=\sqrt3E_LI_L\sin\theta\ \ [\text{var}]\]</div><p>\(Q&gt;0\) for an inductive (lagging) load, \(Q&lt;0\) for a capacitive (leading) one.</p></div>
+        <div class="formula"><h3>Apparent power and power factor</h3><div class="eq">\[S_T=3V_\varphi I_\varphi=\sqrt3E_LI_L\ \ [\text{VA}],\qquad S_T=\sqrt{P_T^2+Q_T^2}\]</div><div class="eq">\[F_p=\frac{P_T}{S_T}=\cos\theta\]</div><p>State “leading” (capacitive) or “lagging” (inductive). For several loads add the \(P\)s and the \(Q\)s, never the \(S\)s.</p></div>
+        <div class="formula"><h3>Same load in Y and in Δ</h3><div class="eq">\[P_Y=3\frac{E_\varphi^2}{R}=\frac{E_L^2}{R},\qquad P_\Delta=3\frac{E_L^2}{R}\quad\Rightarrow\quad P_\Delta=3P_Y\]</div><p>The principle of star–delta starting: a motor started in Y draws a third of the power (and current) it draws in Δ.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Unbalanced loads</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Four-wire Y: each phase on its own</h3><div class="eq">\[\mathbf I_k=\frac{\mathbf E_{\varphi k}}{Z_k},\qquad \mathbf I_N=\mathbf I_1+\mathbf I_2+\mathbf I_3\ne0\]</div><p>The neutral fixes every phase voltage, so each phase is a separate single-phase circuit.</p></div>
+        <div class="formula"><h3>Three-wire Y: neutral point shift</h3><div class="eq">\[\mathbf V_{N'N}=\frac{\mathbf E_{AN}Z_2Z_3+\mathbf E_{BN}Z_1Z_3+\mathbf E_{CN}Z_1Z_2}{Z_1Z_2+Z_2Z_3+Z_1Z_3}\]</div><div class="eq">\[\mathbf I_{an}=\frac{\mathbf E_{AB}Z_3-\mathbf E_{CA}Z_2}{Z_1Z_2+Z_1Z_3+Z_2Z_3}\ \ (\text{and cyclically})\]</div><p>The load star point moves away from N, and the phase voltages become unequal. A phase-sequence indicator (capacitor and two lamps) uses this: one lamp glows brighter.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Measuring power <span class="count">not required for the test</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Wattmeter</h3><div class="eq">\[P=VI\cos\varphi,\qquad\varphi=\psi_u-\psi_i\]</div><p>Current coil in series, voltage coil in parallel.</p></div>
+        <div class="formula wide"><h3>Three wattmeters / two wattmeters (Aron)</h3><div class="eq">\[P_T=P_1+P_2+P_3,\qquad P_T=P_1+P_2\ \text{(three-wire)},\qquad Q_T=\sqrt3(P_1-P_2)\ \text{(balanced)}\]</div><p>For a balanced load one wattmeter is enough: \(P_T=3P_x\).</p></div>
+      </div>
+
+      <h2 class="section-title">Glossary <span class="count">13 terms</span></h2>
+      <dl class="glossary">
+        <dt>Single-phase ac generator</dt><dd>Produces one sinusoidal voltage; its frequency depends on the rotor speed and number of poles.</dd>
+        <dt>Polyphase ac generator</dt><dd>Produces more than one sinusoidal voltage per rotation of the rotor (in practice three).</dd>
+        <dt>Y-connected three-phase generator</dt><dd>The three phases joined at one point, the neutral, like the letter Y.</dd>
+        <dt>Δ-connected ac generator</dt><dd>The three phases joined end to end in a closed triangle, like the letter Δ.</dd>
+        <dt>Phase voltage</dt><dd>Between a line and the neutral in a Y generator; between two lines in a Δ generator.</dd>
+        <dt>Line voltage</dt><dd>The voltage between two lines.</dd>
+        <dt>Phase current</dt><dd>The current through one phase of the generator or the load.</dd>
+        <dt>Line current</dt><dd>The current in a line between the generator and the load.</dd>
+        <dt>Neutral connection</dt><dd>The wire between the generator and load star points; it carries no current when the load is balanced.</dd>
+        <dt>Phase sequence</dt><dd>The order in which the phase voltages reach the load (ABC or ACB).</dd>
+        <dt>Unbalanced polyphase load</dt><dd>A load whose phases do not all have the same impedance.</dd>
+        <dt>Three-wattmeter method</dt><dd>Total power as the sum of three wattmeter readings, one per phase.</dd>
+        <dt>Two-wattmeter method</dt><dd>Total power of a three-wire Y or Δ load from two wattmeters; with a balanced load the readings also give the power factor.</dd>
+      </dl>
+
+      <h2 class="section-title">Lecture examples, recomputed <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+      <div class="exercise-list">
+        <article class="exercise" id="poly-ex-yy">
+          <span class="tag">Y–Y, balanced</span>
+          <div class="exercise-body">Y generator, \(E_\varphi=230\) V, 50 Hz, sequence ABC; each load phase \(R=330\ \Omega\) in series with \(C=7\ \mu\text{F}\). Find the line voltage, the line currents and \(\mathbf I_N\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(E_L=\sqrt3\cdot230=398\) V. \(X_C=\frac{1}{2\pi\cdot50\cdot7\cdot10^{-6}}=455\ \Omega\), so \(Z=330-j455=562\angle{-54.05^\circ}\ \Omega\).</p>
+            <div class="eq">\[\mathbf I_{an}=\frac{230\angle0^\circ}{562\angle{-54.05^\circ}}=0.41\angle54.05^\circ\text{ A},\quad \mathbf I_{bn}=0.41\angle{-65.95^\circ}\text{ A},\quad \mathbf I_{cn}=0.41\angle174.05^\circ\text{ A}\]</div>
+            <p>Three equal currents 120° apart: \(\mathbf I_N=0\), as it must be for a balanced load.</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="poly-ex-yd">
+          <span class="tag">Y–Δ, balanced</span>
+          <div class="exercise-body">The same source and the same impedances \(Z=330-j455\ \Omega\), now connected in Δ. Find the load phase currents and the line currents.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Each phase gets a line voltage: \(\mathbf V_{ab}=398\angle30^\circ\), \(\mathbf V_{bc}=398\angle{-90^\circ}\), \(\mathbf V_{ca}=398\angle150^\circ\) V.</p>
+            <div class="eq">\[\mathbf I_{ab}=\frac{398\angle30^\circ}{562\angle{-54.05^\circ}}=0.71\angle84.05^\circ\text{ A}\]</div>
+            <div class="eq">\[\mathbf I_{Aa}=\mathbf I_{ab}-\mathbf I_{ca}=1.23\angle54.05^\circ\text{ A},\qquad I_L=\sqrt3\cdot0.71=1.23\text{ A}\]</div>
+            <p>Three times the Y line current (0.41 A): the same impedances draw 3× the power in Δ.</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="poly-ex-power">
+          <span class="tag">Power of a mixed load</span>
+          <div class="exercise-body">\(E_L=200\) V feeds a Δ load \(Z_\Delta=6-j8\ \Omega\) and, in parallel, a Y load \(Z_Y=4+j3\ \Omega\). Find \(P_T\), \(Q_T\), \(S_T\) and the power factor.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p><b>Δ:</b> \(|Z_\Delta|=10\ \Omega\), \(I_\varphi=200/10=20\) A. \(P=3\cdot20^2\cdot6=7200\) W, \(Q=3\cdot20^2\cdot(-8)=-9600\) var.</p>
+            <p><b>Y:</b> \(V_\varphi=200/\sqrt3=115.5\) V, \(|Z_Y|=5\ \Omega\), \(I_\varphi=23.09\) A. \(P=3\cdot23.09^2\cdot4=6400\) W, \(Q=3\cdot23.09^2\cdot3=4800\) var.</p>
+            <div class="eq">\[P_T=13\,600\text{ W},\quad Q_T=-4800\text{ var},\quad S_T=\sqrt{P_T^2+Q_T^2}=14\,422\text{ VA},\quad F_p=0.943\ \text{leading}\]</div>
+            <p>The slides give 6414 W and 4811 var for the Y part because \(I_\varphi\) was rounded to 23.12 A; the exact values are above.</p>
+          </div></details>
+        </article>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/graphs.js"></script>
+<script src="../../assets/js/flags.js"></script>
+</body>
+</html>

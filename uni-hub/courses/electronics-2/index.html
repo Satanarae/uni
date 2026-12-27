@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+  <link rel="stylesheet" href="../../assets/css/flags.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="index">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="hero single">
+        <div>
+          <div class="eyebrow"><span>Electronics 2</span><span>Syllabus · lectures · exam prep</span></div>
+          <h1>Electronics 2, <em>every formula you need</em></h1>
+          <p class="lede">Built from the course syllabus: Laplace (operator) analysis, Fourier series, circuits with periodic excitation, two-ports and logic circuits, plus the complex-number toolbox they all rely on. Each page has formulas, graphs and an interactive tool. The lecture notes add polyphase systems and transmission lines, and the exam prep turns it all into questions, a quiz and practice problems.</p>
+          <div class="stats"><div><b>6</b><span>syllabus pages</span></div><div><b>5</b><span>lecture pages</span></div><div><b>46</b><span>theory questions</span></div><div><b>16</b><span>practice problems</span></div></div>
+        </div>
+      </header>
+
+      <h2 class="section-title">Syllabus <span class="count">how it maps to the pages</span></h2>
+      <ol class="syllabus">
+        <li><span>1</span><div><a href="laplace.html">Analysis of electric circuits by the operator method (Laplace transform)</a><i>Analiza obwodów elektrycznych metodą operatorową</i></div></li>
+        <li><span>2</span><div><a href="fourier.html">Expanding periodic functions into a Fourier series</a><i>Rozwijanie funkcji okresowych w szereg Fouriera</i></div></li>
+        <li><span>3</span><div><a href="periodic-excitation.html">Circuit analysis with periodic excitation</a><i>Analiza obwodów przy pobudzeniach okresowych</i></div></li>
+        <li><span>4</span><div><a href="two-ports.html">Image (own) and working parameters of two-ports</a><i>Wyznaczanie parametrów własnych i roboczych czwórników</i></div></li>
+        <li><span>5</span><div><a href="logic.html">Analysis and synthesis of elementary logic circuits</a><i>Analiza i synteza elementarnych obwodów logicznych</i></div></li>
+      </ol>
+
+      <h2 class="section-title">Syllabus pages <span class="count">07</span></h2>
+      <div class="card-grid">
+      <a class="card" href="complex-numbers.html">
+        <span class="card-num"><span>01 · Toolbox</span><span class="arr">→</span></span>
+        <span class="card-title">Complex numbers &amp; phasors</span>
+        <span class="card-math">\(a+jb=r\angle\varphi=re^{j\varphi}\)</span>
+        <span class="card-desc">Polar ⇄ rectangular with the quadrant rule, arithmetic, Euler, impedance, complex power. Live converter.</span>
+      </a>
+      <a class="card" href="laplace.html">
+        <span class="card-num"><span>02 · Syllabus 1</span><span class="arr">→</span></span>
+        <span class="card-title">Laplace transform</span>
+        <span class="card-math">\(F(s)=\int_0^\infty f(t)e^{-st}dt\)</span>
+        <span class="card-desc">Transform table, properties, operator models of L and C, Heaviside expansion, RC and RLC responses, poles.</span>
+      </a>
+      <a class="card" href="fourier.html">
+        <span class="card-num"><span>03 · Syllabus 2</span><span class="arr">→</span></span>
+        <span class="card-title">Fourier series</span>
+        <span class="card-math">\(f=a_0+\sum a_n\cos n\omega_0t+b_n\sin n\omega_0t\)</span>
+        <span class="card-desc">Coefficients, symmetry shortcuts, standard series, Parseval. Harmonic synthesiser with spectrum.</span>
+      </a>
+      <a class="card" href="periodic-excitation.html">
+        <span class="card-num"><span>04 · Syllabus 3</span><span class="arr">→</span></span>
+        <span class="card-title">Periodic excitation</span>
+        <span class="card-math">\(U=\sqrt{U_0^2+\textstyle\sum U_n^2}\)</span>
+        <span class="card-desc">Harmonic-by-harmonic analysis, rms, power, THD, form and crest factors. Square wave through an RC filter.</span>
+      </a>
+      <a class="card" href="two-ports.html">
+        <span class="card-num"><span>05 · Syllabus 4</span><span class="arr">→</span></span>
+        <span class="card-title">Two-ports</span>
+        <span class="card-math">\(Z_{in}=\frac{AZ_L+B}{CZ_L+D}\)</span>
+        <span class="card-desc">Z, Y, H, A parameters, conversions, connections, working parameters and image parameters.</span>
+      </a>
+      <a class="card" href="logic.html">
+        <span class="card-num"><span>06 · Syllabus 5</span><span class="arr">→</span></span>
+        <span class="card-title">Logic circuits</span>
+        <span class="card-math">\(\overline{AB}=\overline A+\overline B\)</span>
+        <span class="card-desc">Gates, Boolean laws, canonical forms, Karnaugh maps, adders and multiplexers. Gate tester and K-map solver.</span>
+      </a>
+      <a class="card" href="formula-sheet.html">
+        <span class="card-num"><span>∑ · Reference</span><span class="arr">→</span></span>
+        <span class="card-title">Formula sheet</span>
+        <span class="card-desc">Every formula card from every page, on one page, for the last read before the exam.</span>
+      </a>
+      </div>
+
+      <h2 class="section-title">Lectures <span class="count">05</span></h2>
+      <div class="card-grid">
+      <a class="card" href="lecture-polyphase.html">
+        <span class="card-num"><span>L1</span><span class="arr">→</span></span>
+        <span class="card-title">Polyphase systems</span>
+        <span class="card-math">\(E_L=\sqrt3E_\varphi\)</span>
+        <span class="card-desc">Three-phase generator, Y and Δ, line vs phase quantities, power, unbalanced loads, glossary.</span>
+      </a>
+      <a class="card" href="lecture-transients.html">
+        <span class="card-num"><span>L2–L3</span><span class="arr">→</span></span>
+        <span class="card-title">Transient analysis</span>
+        <span class="card-math">\(\mathbf Y_o=\mathbf H\mathbf X_i\)</span>
+        <span class="card-desc">Laplace transform, partial fractions, s-domain circuit models, transfer function, damping, stability.</span>
+      </a>
+      <a class="card" href="lecture-fourier.html">
+        <span class="card-num"><span>L4</span><span class="arr">→</span></span>
+        <span class="card-title">Fourier series in circuits</span>
+        <span class="card-math">\(D_n\angle\theta_n=a_n-jb_n\)</span>
+        <span class="card-desc">Three forms, symmetry, properties, spectra, notch filters, steady-state response, power and rms.</span>
+      </a>
+      <a class="card" href="lecture-two-ports.html">
+        <span class="card-num"><span>L5</span><span class="arr">→</span></span>
+        <span class="card-title">Two-port networks</span>
+        <span class="card-math">\(Z_{in}=\frac{AZ_0+B}{CZ_0+D}\)</span>
+        <span class="card-desc">Z, Y, H, T, conversions, interconnections, T/Π/Γ, transformer, gyrator, terminated two-port.</span>
+      </a>
+      <a class="card" href="lecture-transmission-lines.html">
+        <span class="card-num"><span>L6</span><span class="arr">→</span></span>
+        <span class="card-title">Transmission lines</span>
+        <span class="card-math">\(\Gamma_L=\frac{Z_L-Z_0}{Z_L+Z_0}\)</span>
+        <span class="card-desc">Telegrapher’s equations, γ and Z₀, reflection, VSWR, input impedance, quarter-wave transformer.</span>
+      </a>
+      </div>
+
+      <h2 class="section-title">Exam prep <span class="count">04</span></h2>
+      <div class="card-grid">
+      <a class="card" href="exam-prep.html"><span class="card-num"><span>Checklist</span><span class="arr">→</span></span><span class="card-title">What to know</span><span class="card-desc">Every skill the lectures expect, ticked off as you learn it, plus what is not on the test.</span></a>
+      <a class="card" href="exam-questions.html"><span class="card-num"><span>46 questions</span><span class="arr">→</span></span><span class="card-title">Theory questions</span><span class="card-desc">Open questions with model answers, filterable by lecture.</span></a>
+      <a class="card" href="exam-quiz.html"><span class="card-num"><span>31 questions</span><span class="arr">→</span></span><span class="card-title">Self-test quiz</span><span class="card-desc">Multiple choice with explanations; retry your mistakes.</span></a>
+      <a class="card" href="exam-problems.html"><span class="card-num"><span>10 recipes · 16 problems</span><span class="arr">→</span></span><span class="card-title">Recipes &amp; problems</span><span class="card-desc">How to solve each task type, then new problems with checked solutions.</span></a>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="../../assets/js/flags.js"></script>
+</body>
+</html>

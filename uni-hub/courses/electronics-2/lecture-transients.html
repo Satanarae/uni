@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L2–3 · Transient analysis · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+  <link rel="stylesheet" href="../../assets/css/flags.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="lecture-transients">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>L2–L3</span><span>Lecture</span><span>Transient analysis</span></div>
+        <h1>Transient <em>analysis</em></h1>
+        <p class="lede">The Laplace transform turns the differential equations of a switched circuit into algebra. Transform the circuit (with its initial conditions) into the s-domain, solve it with any DC technique, then go back to time with partial fractions. Parts 1 and 2 of the lecture on one page.</p>
+        <p class="muted">The full table of pairs and properties is also on the <a href="laplace.html">Laplace transform</a> page; this page follows the lecture’s order and examples.</p>
+      </header>
+
+      <h2 class="section-title">Why and what</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Definition (one-sided)</h3><div class="eq">\[\mathbf F(s)=\mathcal L[f(t)]=\int_0^\infty f(t)\,e^{-st}\,dt,\qquad s=\sigma+j\omega\]</div><p>\(f(t)=0\) for \(t&lt;0\). It exists when \(\int_0^\infty|f(t)|e^{-\sigma t}dt&lt;\infty\) for some real \(\sigma\): true for every physical signal (not for \(e^{t^2}\)).</p></div>
+        <div class="formula"><h3>Uniqueness</h3><p>Each \(f(t)\) has exactly one \(\mathbf F(s)\), and no two time functions share one. So instead of the inverse integral \(\frac1{2\pi j}\int_{\sigma_1-j\infty}^{\sigma_1+j\infty}\mathbf F(s)e^{st}ds\) we use a table of pairs.</p></div>
+        <div class="formula wide"><h3>Unit step</h3><div class="eq">\[u(t)=\begin{cases}0&amp;t&lt;0\\1&amp;t&gt;0\end{cases},\qquad \mathcal L[u(t)]=\frac1s,\qquad \mathcal L[u(t-a)]=\frac{e^{-as}}{s}\]</div><p>Closing a switch onto a 1 V or 1 A source at \(t=0\). A pulse of length \(T\): \(u(t)-u(t-T)\to\frac{1-e^{-Ts}}{s}\).</p></div>
+        <div class="formula wide"><h3>Unit impulse</h3><div class="eq">\[\delta(t-t_0)=0\ (t\ne t_0),\quad\int_{t_0-\varepsilon}^{t_0+\varepsilon}\delta(t-t_0)dt=1,\qquad\mathcal L[\delta(t)]=1\]</div><p>Sampling property: \(\int f(t)\delta(t-t_0)dt=f(t_0)\). Also \(\delta(t)=\frac{d}{dt}u(t)\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Pairs and properties used in the lecture</h2>
+      <div class="table-wrap">
+      <table class="data text full">
+        <tr><th>\(f(t)\)</th><th>\(\mathbf F(s)\)</th><th>\(f(t)\)</th><th>\(\mathbf F(s)\)</th></tr>
+        <tr><td>\(\delta(t)\)</td><td>\(1\)</td><td>\(\sin bt\)</td><td>\(\dfrac{b}{s^2+b^2}\)</td></tr>
+        <tr><td>\(u(t)\)</td><td>\(\dfrac1s\)</td><td>\(\cos bt\)</td><td>\(\dfrac{s}{s^2+b^2}\)</td></tr>
+        <tr><td>\(e^{-at}\)</td><td>\(\dfrac1{s+a}\)</td><td>\(e^{-at}\sin bt\)</td><td>\(\dfrac{b}{(s+a)^2+b^2}\)</td></tr>
+        <tr><td>\(t\)</td><td>\(\dfrac1{s^2}\)</td><td>\(e^{-at}\cos bt\)</td><td>\(\dfrac{s+a}{(s+a)^2+b^2}\)</td></tr>
+        <tr><td>\(\dfrac{t^n}{n!}\)</td><td>\(\dfrac1{s^{n+1}}\)</td><td>\(\dfrac{t^n}{n!}e^{-at}\)</td><td>\(\dfrac1{(s+a)^{n+1}}\)</td></tr>
+      </table>
+      </div>
+      <div class="formula-grid" style="margin-top:22px">
+        <div class="formula wide"><h3>Shifts</h3><div class="eq">\[f(t-t_0)u(t-t_0)\to e^{-t_0s}\mathbf F(s),\qquad e^{-at}f(t)\to\mathbf F(s+a)\]</div><p>Delay in time = factor \(e^{-t_0s}\); damping in time = shift in \(s\).</p></div>
+        <div class="formula wide"><h3>Derivative and integral</h3><div class="eq">\[\frac{df}{dt}\to s\mathbf F(s)-f(0),\qquad\frac{d^2f}{dt^2}\to s^2\mathbf F(s)-sf(0)-f'(0),\qquad\int_0^tf\,d\lambda\to\frac{\mathbf F(s)}s\]</div><p>The initial values enter here: this is what lets the transform solve circuits that already store energy.</p></div>
+        <div class="formula wide"><h3>Multiplication and division by t, scaling</h3><div class="eq">\[tf(t)\to-\frac{d\mathbf F}{ds},\qquad\frac{f(t)}{t}\to\int_s^\infty\mathbf F(\lambda)d\lambda,\qquad f(at)\to\frac1a\mathbf F\Big(\frac sa\Big)\]</div><p></p></div>
+        <div class="formula"><h3>Convolution</h3><div class="eq">\[f_1*f_2=\int_0^tf_1(\lambda)f_2(t-\lambda)\,d\lambda\ \to\ \mathbf F_1(s)\mathbf F_2(s)\]</div><p>Commutative, associative, distributive. Output of a network: \(v_o=h*v_{in}\), where \(h(t)=\mathcal L^{-1}[\mathbf H(s)]\) is the impulse response.</p></div>
+        <div class="formula"><h3>Periodic function (period T)</h3><div class="eq">\[\mathbf F(s)=\frac{\mathbf F_T(s)}{1-e^{-sT}}\]</div><p>\(\mathbf F_T\) = transform of the first period only.</p></div>
+        <div class="formula"><h3>Initial and final value theorems</h3><div class="eq">\[f(0^+)=\lim_{s\to\infty}s\mathbf F(s),\qquad f(\infty)=\lim_{s\to0}s\mathbf F(s)\]</div><p>Final value only if \(f(\infty)\) exists: all poles of \(s\mathbf F(s)\) in the left half-plane.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Inverse transform: partial fractions</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Rational function</h3><div class="eq">\[\mathbf F(s)=\frac{\mathbf P(s)}{\mathbf Q(s)}\]</div><p><b>Zeros</b>: roots of \(\mathbf P\) (\(\mathbf F=0\)). <b>Poles</b>: roots of \(\mathbf Q\) (\(\mathbf F\to\infty\)). If \(\deg P\ge\deg Q\), divide first.</p></div>
+        <div class="formula wide"><h3>Simple poles</h3><div class="eq">\[\mathbf F(s)=\sum\frac{K_i}{s+p_i},\qquad K_i=(s+p_i)\mathbf F(s)\big|_{s=-p_i},\qquad f(t)=\sum K_ie^{-p_it}\]</div><p>Cover-up: multiply by the factor, then put in its root.</p></div>
+        <div class="formula"><h3>Complex-conjugate poles \(-\alpha\pm j\beta\)</h3><div class="eq">\[K_1=(s+\alpha-j\beta)\mathbf F(s)\big|_{s=-\alpha+j\beta}=|K_1|\angle\theta\]</div><div class="eq">\[\frac{K_1}{s+\alpha-j\beta}+\frac{K_1^*}{s+\alpha+j\beta}\ \to\ 2|K_1|e^{-\alpha t}\cos(\beta t+\theta)\]</div><p>Only one constant to compute; the conjugate pole gives the conjugate constant.</p></div>
+        <div class="formula wide"><h3>Multiple pole (order r)</h3><div class="eq">\[K_{1r}=(s+p_1)^r\mathbf F(s)\big|_{s=-p_1},\qquad K_{1,r-n}=\frac1{n!}\frac{d^n}{ds^n}\big[(s+p_1)^r\mathbf F(s)\big]_{s=-p_1}\]</div><div class="eq">\[\frac{K}{(s+p)^{k}}\to\frac{K\,t^{k-1}}{(k-1)!}e^{-pt}\]</div><p></p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Circuit elements in the s-domain <span class="count">initial conditions become sources</span></h2>
+      <div class="table-wrap">
+      <table class="data text full">
+        <tr><th>Element</th><th>Time domain</th><th>Series model (voltage source)</th><th>Parallel model (current source)</th></tr>
+        <tr><td>Resistor</td><td>\(v=Ri\)</td><td colspan="2">\(\mathbf V(s)=R\,\mathbf I(s)\)</td></tr>
+        <tr><td>Inductor</td><td>\(v=L\dfrac{di}{dt}\)</td><td>\(\mathbf V=sL\,\mathbf I-L\,i(0)\)</td><td>\(\mathbf I=\dfrac{\mathbf V}{sL}+\dfrac{i(0)}s\)</td></tr>
+        <tr><td>Capacitor</td><td>\(i=C\dfrac{dv}{dt}\)</td><td>\(\mathbf V=\dfrac{\mathbf I}{sC}+\dfrac{v(0)}s\)</td><td>\(\mathbf I=sC\,\mathbf V-C\,v(0)\)</td></tr>
+        <tr><td>Coupled coils</td><td>\(v_1=L_1\dfrac{di_1}{dt}+M\dfrac{di_2}{dt}\)</td><td colspan="2">\(\mathbf V_1=sL_1\mathbf I_1-L_1i_1(0)+sM\mathbf I_2-Mi_2(0)\)</td></tr>
+        <tr><td>Sources</td><td>\(v(t),\ i(t)\), controlled \(v_1=Ai_2\)</td><td colspan="2">\(\mathcal L[v(t)]\), \(\mathcal L[i(t)]\); controlled sources keep their gain: \(\mathbf V_1=A\,\mathbf I_2\)</td></tr>
+      </table>
+      </div>
+      <p class="muted">Reversing the polarity of an initial voltage or the direction of an initial current reverses its source in the s-domain model.</p>
+
+      <h2 class="section-title">Problem-solving strategy <span class="count">5 steps</span></h2>
+      <ol class="steps-list">
+        <li><b>Before the switch (t = 0⁻):</b> steady state, so capacitors are open circuits and inductors short circuits. Find \(v_C(0)\) and \(i_L(0)\). They do not jump: \(v_C(0^-)=v_C(0^+)\), \(i_L(0^-)=i_L(0^+)\).</li>
+        <li><b>After the switch (t &gt; 0):</b> draw the circuit and write its (integro-)differential equation, or go straight to step 3.</li>
+        <li><b>Transform:</b> replace each element by its s-domain model (initial conditions become sources).</li>
+        <li><b>Solve algebraically</b> with nodal or mesh analysis, superposition, source exchange, Thevenin or Norton: all of them work in s. The result is a ratio of polynomials in s.</li>
+        <li><b>Back to time</b> with partial fractions and the table.</li>
+      </ol>
+      <p class="muted">The classical method (homogeneous solution \(K_ce^{-t/\tau}\) + particular solution of the forcing function's form, constants from the initial condition) gives the same answer; the lecture prefers the Laplace route.</p>
+
+      <h2 class="section-title">Transfer function and natural response</h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Transfer (network) function</h3><div class="eq">\[\mathbf H(s)=\frac{\mathbf Y_o(s)}{\mathbf X_i(s)}=\frac{a_ms^m+\dots+a_1s+a_0}{b_ns^n+\dots+b_1s+b_0}\quad\text{(all initial conditions = 0)}\]</div><p>Voltage gain, current gain, transfer impedance or admittance. \(\mathbf Y_o=\mathbf H\mathbf X_i\); with \(x_i=\delta(t)\) the output is the impulse response \(h(t)=\mathcal L^{-1}[\mathbf H]\).</p></div>
+        <div class="formula"><h3>Step response gives h(t)</h3><div class="eq">\[v_{in}=V_0u(t)\ \Rightarrow\ h(t)=\frac1{V_0}\frac{dv_o}{dt}\]</div><p>An impulse cannot be produced in the lab, but a step can: differentiate the measured step response.</p></div>
+        <div class="formula"><h3>First order</h3><div class="eq">\[\mathbf H(s)=\frac{1/\tau}{s+1/\tau},\qquad x(t)=X_0e^{-t/\tau}\]</div><p>RC low-pass: \(\tau=RC\), \(h(t)=\frac1{RC}e^{-t/RC}u(t)\).</p></div>
+        <div class="formula"><h3>Second order: characteristic equation</h3><div class="eq">\[s^2+2\zeta\omega_0s+\omega_0^2=0,\qquad s_{1,2}=-\zeta\omega_0\pm\omega_0\sqrt{\zeta^2-1}\]</div><p>\(\zeta\) damping ratio, \(\omega_0\) undamped natural frequency. The poles decide the shape of the response.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <div class="table-wrap">
+      <table class="data text full">
+        <tr><th>Case</th><th>Poles</th><th>Natural response</th><th>Shape</th></tr>
+        <tr><td>\(\zeta&gt;1\) overdamped</td><td>real, unequal</td><td>\(K_1e^{s_1t}+K_2e^{s_2t}\)</td><td>slow, no overshoot</td></tr>
+        <tr><td>\(\zeta=1\) critically damped</td><td>real, double \(-\omega_0\)</td><td>\(K_1te^{-\omega_0t}+K_2e^{-\omega_0t}\)</td><td>fastest without overshoot</td></tr>
+        <tr><td>\(\zeta&lt;1\) underdamped</td><td>complex \(-\zeta\omega_0\pm j\omega_0\sqrt{1-\zeta^2}\)</td><td>\(Ke^{-\zeta\omega_0t}\cos(\omega_0\sqrt{1-\zeta^2}\,t+\varphi)\)</td><td>fast, overshoots, rings</td></tr>
+      </table>
+      </div>
+
+      <div class="graph-pair">
+      <figure class="graph-card">
+        <h3>Series RLC from the lecture: L = 10 mH, C = 25 µF</h3>
+        <div class="graph" data-graph="rlc-lecture"></div>
+        <figcaption>\(\omega_0=1/\sqrt{LC}=2000\) rad/s (318 Hz), \(\zeta=\frac R2\sqrt{C/L}=R/40\). Smaller \(R\) means less damping and more overshoot; \(R=40\ \Omega\) is critical.</figcaption>
+      </figure>
+      <figure class="graph-card">
+        <h3>Pole position and response</h3>
+        <div class="graph" data-graph="s-plane"></div>
+        <figcaption>Poles: “×”, zeros: “o”. Further left decays faster; further from the real axis oscillates faster.</figcaption>
+      </figure>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Series RLC voltage gain (output across C)</h3><div class="eq">\[\mathbf G_v(s)=\frac{1/LC}{s^2+\frac RLs+\frac1{LC}}=\frac{\omega_0^2}{s^2+2\zeta\omega_0s+\omega_0^2},\qquad\zeta=\frac R2\sqrt{\frac CL}\]</div><p>To reduce overshoot, increase \(\zeta\): here, a larger resistor.</p></div>
+        <div class="formula"><h3>BIBO stability</h3><p>A network with \(\mathbf H(s)=\mathbf P/\mathbf Q\) gives a bounded output for every bounded input if and only if <b>(1)</b> \(n\ge m\) (denominator degree at least numerator degree) and <b>(2)</b> every pole has a <b>negative real part</b>. (The lecture’s cautionary example: the Tacoma Narrows bridge, 1940.)</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Lecture examples, recomputed <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+      <div class="exercise-list">
+        <article class="exercise" id="tr-ex-simple">
+          <span class="tag">Simple poles</span>
+          <div class="exercise-body">\(\displaystyle\mathbf F(s)=\frac{12(s+1)(s+3)}{s(s+2)(s+4)(s+5)}\). Find \(f(t)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Cover-up at each pole: \(K_0=\frac{12\cdot1\cdot3}{2\cdot4\cdot5}=\frac9{10}\), \(K_1=\frac{12(-1)(1)}{(-2)(2)(3)}=1\), \(K_2=\frac{12(-3)(-1)}{(-4)(-2)(1)}=\frac92\), \(K_3=\frac{12(-4)(-2)}{(-5)(-3)(-1)}=-\frac{32}5\).</p>
+            <div class="eq">\[f(t)=\Big(\frac9{10}+e^{-2t}+\frac92e^{-4t}-\frac{32}5e^{-5t}\Big)u(t)\]</div>
+          </div></details>
+        </article>
+        <article class="exercise" id="tr-ex-complex">
+          <span class="tag">Complex poles</span>
+          <div class="exercise-body">\(\displaystyle\mathbf F(s)=\frac{10(s+2)}{s(s^2+4s+5)}\). Find \(f(t)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>Poles \(0\) and \(-2\pm j\). \(K_0=\frac{10\cdot2}{5}=4\).</p>
+            <div class="eq">\[K_1=\frac{10(s+2)}{s(s+2+j)}\Big|_{s=-2+j}=\frac{10j}{(-2+j)(2j)}=-2-j=2.24\angle{-153.4^\circ}\]</div>
+            <div class="eq">\[f(t)=\big[4+4.47e^{-2t}\cos(t-153.4^\circ)\big]u(t)=\big[4-4e^{-2t}\cos t+2e^{-2t}\sin t\big]u(t)\]</div>
+            <p>Check: \(f(0)=4-4=0\), matching \(\lim_{s\to\infty}s\mathbf F(s)=0\).</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="tr-ex-multiple">
+          <span class="tag">Multiple pole</span>
+          <div class="exercise-body">\(\displaystyle\mathbf F(s)=\frac{10(s+3)}{(s+1)^3(s+2)}\). Find \(f(t)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(K_{13}=\frac{10(s+3)}{s+2}\big|_{-1}=20\). \(K_{12}=\frac{d}{ds}\frac{10(s+3)}{s+2}\big|_{-1}=\frac{-10}{(s+2)^2}\big|_{-1}=-10\). \(K_{11}=\frac12\frac{d^2}{ds^2}\big|_{-1}=\frac{10}{(s+2)^3}\big|_{-1}=10\). \(K_2=\frac{10(s+3)}{(s+1)^3}\big|_{-2}=-10\).</p>
+            <div class="eq">\[f(t)=\big(10t^2e^{-t}-10te^{-t}+10e^{-t}-10e^{-2t}\big)u(t)\]</div>
+          </div></details>
+        </article>
+        <article class="exercise" id="tr-ex-ivt">
+          <span class="tag">Initial and final value</span>
+          <div class="exercise-body">\(\displaystyle\mathbf F(s)=\frac{10(s+1)}{s(s^2+2s+2)}\). Find \(f(0)\) and \(f(\infty)\) without inverting.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="eq">\[f(0)=\lim_{s\to\infty}\frac{10(s+1)}{s^2+2s+2}=0,\qquad f(\infty)=\lim_{s\to0}\frac{10(s+1)}{s^2+2s+2}=5\]</div>
+            <p>The final-value theorem applies: the poles of \(s\mathbf F\) are \(-1\pm j\). Indeed \(f(t)=5+5\sqrt2e^{-t}\cos(t-135^\circ)\).</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="tr-ex-rlc">
+          <span class="tag">Series RLC with stored energy</span>
+          <div class="exercise-body">A 12 V step drives a series loop of \(2\ \Omega\), \(1\) H and \(0.1\) F. At \(t=0\): \(i(0)=4\) A, \(v_C(0)=4\) V. Find \(i(t)\) for \(t&gt;0\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>KVL in s, with the inductor and capacitor models:</p>
+            <div class="eq">\[\frac{12}s=2\mathbf I+s\mathbf I-4+\frac{10\mathbf I}s+\frac4s\ \Rightarrow\ \mathbf I(s)=\frac{4(s+2)}{s^2+2s+10}=\frac{4(s+2)}{(s+1-3j)(s+1+3j)}\]</div>
+            <div class="eq">\[K_1=\frac{4(s+2)}{s+1+3j}\Big|_{s=-1+3j}=\frac{4(1+3j)}{6j}=2.11\angle{-18.4^\circ}\]</div>
+            <div class="eq">\[i(t)=4.22\,e^{-t}\cos(3t-18.4^\circ)\ \text{A}\]</div>
+            <p>Check: \(i(0)=4.22\cos(-18.4^\circ)=4\) A.</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="tr-ex-conv">
+          <span class="tag">Convolution</span>
+          <div class="exercise-body">\(\mathbf H(s)=\frac{10}{s+5}\), input a unit step. Find \(v_o(t)\) by convolution and check with partial fractions.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="eq">\[h(t)=10e^{-5t},\qquad v_o(t)=\int_0^t10e^{-5\tau}\cdot1\,d\tau=2\big(1-e^{-5t}\big)\ \text{V}\]</div>
+            <p>Check: \(\mathbf V_o=\frac{10}{s(s+5)}=\frac2s-\frac2{s+5}\to2-2e^{-5t}\).</p>
+          </div></details>
+        </article>
+        <article class="exercise" id="tr-ex-methods">
+          <span class="tag">Same answer, six methods</span>
+          <div class="exercise-body">In the lecture’s circuit (nodal, mesh, superposition, source exchange, Thevenin and Norton all give the same \(\mathbf V_o\)): \(\displaystyle\mathbf V_o(s)=\frac{8(s+3)}{(s+1)^2}\). Find \(v_o(t)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <p>\(K_{12}=8(s+3)\big|_{-1}=16\), \(K_{11}=\frac{d}{ds}8(s+3)=8\).</p>
+            <div class="eq">\[\mathbf V_o=\frac{16}{(s+1)^2}+\frac8{s+1}\ \Rightarrow\ v_o(t)=\big(16te^{-t}+8e^{-t}\big)u(t)\ \text{V}\]</div>
+          </div></details>
+        </article>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/graphs.js"></script>
+<script src="../../assets/js/flags.js"></script>
+</body>
+</html>

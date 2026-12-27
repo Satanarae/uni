@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipes &amp; problems · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+  <link rel="stylesheet" href="../../assets/css/recipes.css">
+  <link rel="stylesheet" href="../../assets/css/flags.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="exam-problems">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>Exam prep</span><span>Methods</span></div>
+        <h1>Recipes &amp; <em>problems</em></h1>
+        <p class="lede">Each typical exam task as a numbered recipe: what to identify first, which formula to use, how to check. Below, 16 new practice problems (not the lecture examples), every answer checked numerically.</p>
+      </header>
+
+      <h2 class="section-title">How to solve <span class="count">10</span></h2>
+      <nav class="recipe-chips" aria-label="Recipes"><a href="#recipe-e2-balanced"><span>1</span>Balanced three-phase load (Y or Δ)</a><a href="#recipe-e2-unbalanced"><span>2</span>Unbalanced Y load</a><a href="#recipe-e2-transient"><span>3</span>Switched circuit with the Laplace transform</a><a href="#recipe-e2-inverse"><span>4</span>Inverse Laplace transform</a><a href="#recipe-e2-second-order"><span>5</span>Second-order network: classify the response</a><a href="#recipe-e2-two-port-params"><span>6</span>Parameters of a given two-port</a><a href="#recipe-e2-terminated"><span>7</span>Two-port between a source and a load</a><a href="#recipe-e2-line"><span>8</span>Transmission line with a load</a><a href="#recipe-e2-fourier"><span>9</span>Fourier coefficients of a waveform</a><a href="#recipe-e2-periodic"><span>10</span>Periodic input: response, power, rms</a></nav>
+      <section class="recipe" id="recipe-e2-balanced">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 5 steps</span><h3>Balanced three-phase load (Y or Δ)</h3><p class="recipe-when"><b>Use when</b>Given the supply (phase or line voltage) and one impedance per phase; find currents and powers.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Identify the connection of the load</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">Y load</span><span class="rs-then">\(V_\varphi=E_L/\sqrt3\), \(I_L=I_\varphi\)</span></div><div class="rs-case"><span class="rs-if">Δ load</span><span class="rs-then">\(V_\varphi=E_L\), \(I_L=\sqrt3I_\varphi\)</span></div></div><p class="rs-why"><b>Why</b>The voltage across the impedance is what drives its current. Mixing up \(E_L\) and \(E_\varphi\) is the most common error (factor 3 in power).</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Phase current</h4><p>Do one phase, then shift the others by \(\mp120^\circ\).</p><div class="eqs"><span class="eq">\(\displaystyle \mathbf I_\varphi=\frac{\mathbf V_\varphi}{Z_\varphi},\qquad\theta=\angle Z_\varphi\)</span></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Line currents</h4><p>Y: same as phase. Δ: \(\mathbf I_{Aa}=\mathbf I_{ab}-\mathbf I_{ca}\), which is \(\sqrt3\) larger and 30° behind \(\mathbf I_{ab}\) (sequence ABC).</p></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Use the power formulas</h4><div class="eqs"><span class="eq">\(\displaystyle P_T=3I_\varphi^2R_\varphi,\quad Q_T=3I_\varphi^2X_\varphi,\quad S_T=\sqrt3E_LI_L,\quad F_p=\frac{P_T}{S_T}\)</span></div></div></li><li class="rs"><span class="rs-num">5</span><div class="rs-body"><h4>Several loads? Add P and Q separately</h4><p>\(P_T=\sum P\), \(Q_T=\sum Q\), then \(S_T=\sqrt{P_T^2+Q_T^2}\). State leading or lagging from the sign of \(Q_T\).</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#prob-1">Problem 1</a> · <a href="#prob-2">Problem 2</a></p>
+      </section>
+      <section class="recipe" id="recipe-e2-unbalanced">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Unbalanced Y load</h3><p class="recipe-when"><b>Use when</b>Different impedances in the three phases.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Is there a neutral wire?</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">four-wire</span><span class="rs-then">each phase voltage is fixed: \(\mathbf I_k=\mathbf E_{\varphi k}/Z_k\)</span></div><div class="rs-case"><span class="rs-if">three-wire</span><span class="rs-then">find the neutral shift \(\mathbf V_{N^{\prime}N}\) first</span></div></div></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Three-wire: neutral shift</h4><p>Same formula as on the lecture slide, divided through by \(Z_1Z_2Z_3\) (\(Y_k=1/Z_k\)). Then \(\mathbf V_{k}=\mathbf E_{kN}-\mathbf V_{N^{\prime}N}\).</p><div class="eqs"><span class="eq">\(\displaystyle \mathbf V_{N^{\prime}N}=\frac{\mathbf E_{AN}Y_1+\mathbf E_{BN}Y_2+\mathbf E_{CN}Y_3}{Y_1+Y_2+Y_3}\)</span></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Currents and neutral current</h4><p>Add as phasors (rectangular form). In a three-wire system the sum is zero by KCL: use it as a check.</p><div class="eqs"><span class="eq">\(\displaystyle \mathbf I_N=\mathbf I_a+\mathbf I_b+\mathbf I_c\)</span></div></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Power phase by phase</h4><p>\(P=\sum I_k^2R_k\); the \(\sqrt3\) formulas hold only for balanced loads.</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#prob-3">Problem 3</a></p>
+      </section>
+      <section class="recipe" id="recipe-e2-transient">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 5 steps</span><h3>Switched circuit with the Laplace transform</h3><p class="recipe-when"><b>Use when</b>A switch moves at \(t=0\); find \(v(t)\) or \(i(t)\) for \(t&gt;0\).</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Initial conditions (t = 0⁻)</h4><p>Circuit in steady state before switching: C open, L short. Find \(v_C(0)\), \(i_L(0)\); they do not jump.</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Transform the circuit for t > 0</h4><div class="eqs"><span class="eq">\(\displaystyle L:\ sL\ \text{in series with}\ Li(0),\qquad C:\ \frac1{sC}\ \text{in series with}\ \frac{v(0)}s,\qquad E\,u(t)\to\frac Es\)</span></div><p class="rs-why"><b>Why</b>Mind the polarity of the initial-condition sources: they keep the current or voltage going in its original direction.</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Solve algebraically</h4><p>Mesh, nodal, voltage divider, Thevenin…: exactly as for DC, with impedances \(R\), \(sL\), \(1/sC\).</p></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Partial fractions and the table</h4><p>See the next recipe. Write the answer with \(u(t)\) or “for \(t&gt;0\)”.</p></div></li><li class="rs"><span class="rs-num">5</span><div class="rs-body"><h4>Check both ends</h4><p>\(t=0^+\): must match the initial conditions (or the initial-value theorem). \(t\to\infty\): must match the new DC steady state.</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#prob-4">Problem 4</a> · <a href="#prob-5">Problem 5</a></p>
+      </section>
+      <section class="recipe" id="recipe-e2-inverse">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Inverse Laplace transform</h3><p class="recipe-when"><b>Use when</b>\(\mathbf F(s)=\mathbf P(s)/\mathbf Q(s)\) to bring back to time.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Proper fraction?</h4><p>If \(\deg P\ge\deg Q\), divide first (the quotient gives impulses).</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Find the poles (roots of Q)</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">real, simple \(-p\)</span><span class="rs-then">\(K=(s+p)\mathbf F|_{-p}\to Ke^{-pt}\)</span></div><div class="rs-case"><span class="rs-if">complex pair \(-\alpha\pm j\beta\)</span><span class="rs-then">\(K_1=|K|\angle\theta\to2|K|e^{-\alpha t}\cos(\beta t+\theta)\)</span></div><div class="rs-case"><span class="rs-if">multiple \((s+p)^r\)</span><span class="rs-then">derivatives for the lower coefficients; \(\frac{K}{(s+p)^k}\to\frac{Kt^{k-1}}{(k-1)!}e^{-pt}\)</span></div></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Shortcut for a complex pair</h4><p>Complete the square, \(s^2+2\alpha s+\alpha^2+\beta^2=(s+\alpha)^2+\beta^2\), and read \(e^{-\alpha t}\cos\beta t\) and \(e^{-\alpha t}\sin\beta t\) off the table.</p></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Check with the value theorems</h4><div class="eqs"><span class="eq">\(\displaystyle f(0^+)=\lim_{s\to\infty}s\mathbf F,\qquad f(\infty)=\lim_{s\to0}s\mathbf F\)</span></div></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#prob-6">Problem 6</a></p>
+      </section>
+      <section class="recipe" id="recipe-e2-second-order">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 3 steps</span><h3>Second-order network: classify the response</h3><p class="recipe-when"><b>Use when</b>Series or parallel RLC, or any \(\mathbf H(s)\) with a quadratic denominator.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Bring the denominator to standard form</h4><p>Series RLC: \(s^2+\frac RLs+\frac1{LC}\), so \(\omega_0=\frac1{\sqrt{LC}}\), \(\zeta=\frac R2\sqrt{\frac CL}\).</p><div class="eqs"><span class="eq">\(\displaystyle s^2+2\zeta\omega_0s+\omega_0^2\)</span></div></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Read off ζ and decide</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">\(\zeta&gt;1\)</span><span class="rs-then">overdamped: two real poles</span></div><div class="rs-case"><span class="rs-if">\(\zeta=1\)</span><span class="rs-then">critical: double pole \(-\omega_0\)</span></div><div class="rs-case"><span class="rs-if">\(\zeta&lt;1\)</span><span class="rs-then">underdamped: \(-\zeta\omega_0\pm j\omega_0\sqrt{1-\zeta^2}\)</span></div></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Stability</h4><p>All poles with negative real part, and numerator degree ≤ denominator degree.</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#prob-7">Problem 7</a> · <a href="#prob-8">Problem 8</a></p>
+      </section>
+      <section class="recipe" id="recipe-e2-two-port-params">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Parameters of a given two-port</h3><p class="recipe-when"><b>Use when</b>A circuit (T, Π, ladder…) and “find Z / Y / T”.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Pick the convenient set</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">T-shaped network</span><span class="rs-then">Z: read off directly</span></div><div class="rs-case"><span class="rs-if">Π-shaped network</span><span class="rs-then">Y: read off directly</span></div><div class="rs-case"><span class="rs-if">chain of sections</span><span class="rs-then">T of each section, then multiply</span></div></div></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Apply the test conditions</h4><p>Z: open the other port (\(I=0\)). Y: short it (\(V=0\)). T: \(A,C\) with output open, \(B,D\) with output shorted.</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Convert if another set is asked</h4><div class="eqs"><span class="eq">\(\displaystyle \mathbf Y=\mathbf Z^{-1},\qquad\mathbf T=\frac1{z_{21}}\begin{bmatrix}z_{11}&amp;\Delta_Z\\1&amp;z_{22}\end{bmatrix}\)</span></div></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Check</h4><p>Passive R, L, C: reciprocal (\(z_{12}=z_{21}\), \(\Delta_T=1\)). Mirror-image network: symmetric (\(z_{11}=z_{22}\), \(A=D\)).</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#prob-9">Problem 9</a> · <a href="#prob-10">Problem 10</a> · <a href="#prob-11">Problem 11</a></p>
+      </section>
+      <section class="recipe" id="recipe-e2-terminated">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 3 steps</span><h3>Two-port between a source and a load</h3><p class="recipe-when"><b>Use when</b>Input impedance, gain, or the current in a load.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Write the port conditions</h4><div class="eqs"><span class="eq">\(\displaystyle V_2=-Z_0I_2,\qquad V_1=E_g-Z_gI_1\)</span></div></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Use the formulas (or solve the equations)</h4><div class="eqs"><span class="eq">\(\displaystyle Z_{in}=\frac{AZ_0+B}{CZ_0+D},\quad K_u=\frac{Z_0}{AZ_0+B},\quad K_i=\frac1{CZ_0+D}\)</span></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Sanity checks</h4><p>\(Z_0\to\infty\) gives \(Z_{in}=A/C\) (output open); \(Z_0=0\) gives \(B/D\) (output shorted).</p></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#prob-9">Problem 9</a> · <a href="#prob-10">Problem 10</a></p>
+      </section>
+      <section class="recipe" id="recipe-e2-line">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Transmission line with a load</h3><p class="recipe-when"><b>Use when</b>\(Z_0\), \(Z_L\), length or frequency given; find Γ, VSWR, \(Z_{in}\).</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Line constants</h4><p>Lossless unless R and G are given.</p><div class="eqs"><span class="eq">\(\displaystyle Z_0=\sqrt{L/C},\quad v_p=\frac1{\sqrt{LC}},\quad\lambda_g=\frac{v_p}f,\quad\beta=\frac{2\pi}{\lambda_g}\)</span></div></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Reflection and VSWR</h4><div class="eqs"><span class="eq">\(\displaystyle \Gamma_L=\frac{Z_L-Z_0}{Z_L+Z_0},\qquad\text{VSWR}=\frac{1+|\Gamma_L|}{1-|\Gamma_L|}\)</span></div></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Electrical length</h4><p>\(\beta l=2\pi\frac l{\lambda_g}\). Special cases: \(\lambda/4\to Z_0^2/Z_L\); \(\lambda/2\to Z_L\); matched \(\to Z_0\).</p></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Input impedance</h4><div class="eqs"><span class="eq">\(\displaystyle Z_{in}=Z_0\frac{Z_L+jZ_0\tan\beta l}{Z_0+jZ_L\tan\beta l}\)</span></div></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#prob-12">Problem 12</a> · <a href="#prob-13">Problem 13</a></p>
+      </section>
+      <section class="recipe" id="recipe-e2-fourier">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Fourier coefficients of a waveform</h3><p class="recipe-when"><b>Use when</b>A periodic waveform drawn or given piecewise.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Read period, ω₀ and average</h4><p>\(\omega_0=2\pi/T\); \(a_0\) = area over one period / \(T\) (often from the picture).</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Check the symmetries</h4><div class="rs-branch"><div class="rs-case"><span class="rs-if">even</span><span class="rs-then">only \(a_n\)</span></div><div class="rs-case"><span class="rs-if">odd</span><span class="rs-then">only \(b_n\)</span></div><div class="rs-case"><span class="rs-if">half-wave</span><span class="rs-then">only odd \(n\)</span></div></div><p class="rs-why"><b>Why</b>Shift the time origin or remove the DC level if it creates a symmetry.</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Integrate over half a period</h4><div class="eqs"><span class="eq">\(\displaystyle a_n=\frac4T\int_0^{T/2}f\cos n\omega_0t\,dt,\qquad b_n=\frac4T\int_0^{T/2}f\sin n\omega_0t\,dt\)</span></div></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Write the series and the spectrum</h4><div class="eqs"><span class="eq">\(\displaystyle D_n\angle\theta_n=a_n-jb_n\)</span></div></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#prob-14">Problem 14</a></p>
+      </section>
+      <section class="recipe" id="recipe-e2-periodic">
+        <div class="recipe-head"><span class="recipe-kicker">Solving recipe · 4 steps</span><h3>Periodic input: response, power, rms</h3><p class="recipe-when"><b>Use when</b>A circuit driven by a DC + harmonics source.</p></div>
+        <ol class="recipe-steps"><li class="rs"><span class="rs-num">1</span><div class="rs-body"><h4>Split the source</h4><p>One DC source and one source per harmonic, each with its own \(\omega=n\omega_0\).</p></div></li><li class="rs"><span class="rs-num">2</span><div class="rs-body"><h4>Solve each frequency separately</h4><p>DC: C open, L short. Harmonic \(n\): \(Z_L=jn\omega_0L\), \(Z_C=\frac1{jn\omega_0C}\), phasors.</p></div></li><li class="rs"><span class="rs-num">3</span><div class="rs-body"><h4>Back to time and add</h4><p>Sum of cosines with different frequencies; never add the phasors.</p></div></li><li class="rs"><span class="rs-num">4</span><div class="rs-body"><h4>Power and rms</h4><div class="eqs"><span class="eq">\(\displaystyle P=V_0I_0+\sum\frac{V_nI_n}2\cos(\theta_{vn}-\theta_{in}),\qquad F_{rms}=\sqrt{F_0^2+\sum\frac{F_n^2}2}\)</span></div></div></li></ol>
+        <p class="recipe-ex"><b>Practise on</b><a href="#prob-15">Problem 15</a> · <a href="#prob-16">Problem 16</a></p>
+      </section>
+
+      <h2 class="section-title">Practice problems <span class="count">16</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+      <div class="problem-group" id="problems-poly">
+      <h3 class="problem-group-title"><a href="lecture-polyphase.html">Polyphase systems</a></h3>
+      <div class="exercise-list">
+      <article class="exercise" id="prob-1">
+        <div class="exercise-head"><span class="tag">Problem 1</span><h3>Balanced Y load</h3></div>
+        <div class="exercise-body">A 400 V (line), 50 Hz three-phase supply feeds a balanced Y load of \(Z=8+j6\ \Omega\) per phase. Find the phase and line currents, \(P_T\), \(Q_T\), \(S_T\) and the power factor.</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <p>\(V_\varphi=400/\sqrt3=230.9\) V, \(|Z|=10\ \Omega\), \(\theta=36.9^\circ\).</p>
+      <div class="eq">\[I_\varphi=I_L=\frac{230.9}{10}=23.1\ \text{A}\]</div>
+      <div class="eq">\[P_T=3\cdot23.1^2\cdot8=12.8\ \text{kW},\quad Q_T=3\cdot23.1^2\cdot6=9.6\ \text{kvar},\quad S_T=\sqrt3\cdot400\cdot23.1=16\ \text{kVA}\]</div>
+      <p>\(F_p=12.8/16=0.8\) lagging (inductive load).</p>
+        </div></details>
+      </article>
+      <article class="exercise" id="prob-2">
+        <div class="exercise-head"><span class="tag">Problem 2</span><h3>The same load in Δ</h3></div>
+        <div class="exercise-body">The impedances of P1 are reconnected in Δ on the same supply. Find the phase current, line current and total power, and compare with P1.</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <p>Each phase now gets the line voltage: \(I_\varphi=400/10=40\) A, \(I_L=\sqrt3\cdot40=69.3\) A.</p>
+      <div class="eq">\[P_T=3\cdot40^2\cdot8=38.4\ \text{kW}=3\cdot12.8\ \text{kW}\]</div>
+      <p>Three times the Y power, as expected from \(P_\Delta=3P_Y\).</p>
+        </div></details>
+      </article>
+      <article class="exercise" id="prob-3">
+        <div class="exercise-head"><span class="tag">Problem 3</span><h3>Unbalanced four-wire load</h3></div>
+        <div class="exercise-body">Four-wire Y supply, \(E_\varphi=230\) V, sequence ABC. Phase A: \(R=46\ \Omega\); phase B: \(X_L=46\ \Omega\); phase C: \(X_C=46\ \Omega\). Find the three currents and the neutral current.</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <div class="eq">\[\mathbf I_a=\frac{230\angle0^\circ}{46}=5\angle0^\circ,\quad\mathbf I_b=\frac{230\angle{-120^\circ}}{46\angle90^\circ}=5\angle150^\circ,\quad\mathbf I_c=\frac{230\angle120^\circ}{46\angle{-90^\circ}}=5\angle{-150^\circ}\ \text{A}\]</div>
+      <div class="eq">\[\mathbf I_N=5+5(\cos150^\circ+j\sin150^\circ)+5(\cos150^\circ-j\sin150^\circ)=5-8.66=-3.66\ \text{A}=3.66\angle180^\circ\ \text{A}\]</div>
+      <p>Equal current magnitudes do not mean a balanced load: the angles differ.</p>
+        </div></details>
+      </article>
+      </div>
+      </div>
+      <div class="problem-group" id="problems-tr">
+      <h3 class="problem-group-title"><a href="lecture-transients.html">Transient analysis</a></h3>
+      <div class="exercise-list">
+      <article class="exercise" id="prob-4">
+        <div class="exercise-head"><span class="tag">Problem 4</span><h3>RC charging from a non-zero start</h3></div>
+        <div class="exercise-body">At \(t=0\) a 10 V source is connected through \(R=1\) kΩ to \(C=1\ \mu\)F, which already holds \(v_C(0)=2\) V. Find \(v_C(t)\).</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <p>s-domain: source \(10/s\), resistor \(R\), capacitor \(1/sC\) in series with \(2/s\).</p>
+      <div class="eq">\[\mathbf I=\frac{10/s-2/s}{R+1/sC}=\frac{8C}{RCs+1},\qquad\mathbf V_C=\frac{\mathbf I}{sC}+\frac2s=\frac{10}s-\frac8{s+1000}\]</div>
+      <div class="eq">\[v_C(t)=10-8e^{-1000t}\ \text{V},\quad\tau=RC=1\ \text{ms}\]</div>
+      <p>Check: \(v_C(0)=2\) V, \(v_C(\infty)=10\) V.</p>
+        </div></details>
+      </article>
+      <article class="exercise" id="prob-5">
+        <div class="exercise-head"><span class="tag">Problem 5</span><h3>RL with a reversed initial current</h3></div>
+        <div class="exercise-body">A 20 V step is applied to \(R=10\ \Omega\) in series with \(L=0.5\) H. Just before, the inductor carried \(i(0)=-1\) A. Find \(i(t)\).</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <div class="eq">\[\frac{20}s=(R+sL)\mathbf I-Li(0)\ \Rightarrow\ \mathbf I=\frac{20/s-0.5}{10+0.5s}=\frac2s-\frac3{s+20}\]</div>
+      <div class="eq">\[i(t)=2-3e^{-20t}\ \text{A},\quad\tau=\frac LR=50\ \text{ms}\]</div>
+      <p>Check: \(i(0)=-1\) A, \(i(\infty)=20/10=2\) A.</p>
+        </div></details>
+      </article>
+      <article class="exercise" id="prob-6">
+        <div class="exercise-head"><span class="tag">Problem 6</span><h3>Three inverse transforms</h3></div>
+        <div class="exercise-body">Find \(f(t)\): (a) \(\frac{8}{s(s+4)}\), (b) \(\frac{5}{s(s+1)^2}\), (c) \(\frac{s+3}{s^2+2s+5}\).</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <p>(a) \(\frac2s-\frac2{s+4}\to2-2e^{-4t}\).</p>
+      <p>(b) \(\frac5s-\frac5{s+1}-\frac5{(s+1)^2}\to5-5e^{-t}-5te^{-t}\).</p>
+      <p>(c) Complete the square: \(s^2+2s+5=(s+1)^2+2^2\), and \(s+3=(s+1)+2\):</p>
+      <div class="eq">\[\frac{s+1}{(s+1)^2+4}+\frac{2}{(s+1)^2+4}\to e^{-t}(\cos2t+\sin2t)=\sqrt2e^{-t}\cos(2t-45^\circ)\]</div>
+        </div></details>
+      </article>
+      <article class="exercise" id="prob-7">
+        <div class="exercise-head"><span class="tag">Problem 7</span><h3>Series RLC: damping</h3></div>
+        <div class="exercise-body">Series RLC with \(L=0.1\) H, \(C=10\ \mu\)F, output across C. (a) \(\omega_0\) and \(\zeta\) for \(R=100\ \Omega\). (b) The type of response. (c) R for critical damping.</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <div class="eq">\[\omega_0=\frac1{\sqrt{LC}}=\frac1{\sqrt{10^{-6}}}=1000\ \text{rad/s},\qquad\zeta=\frac R2\sqrt{\frac CL}=50\cdot0.01=0.5\]</div>
+      <p>(b) Underdamped: poles \(-500\pm j866\); it rings at 866 rad/s and overshoots by \(e^{-\pi\zeta/\sqrt{1-\zeta^2}}=16\) %.</p>
+      <p>(c) \(\zeta=1\Rightarrow R=2\sqrt{L/C}=200\ \Omega\).</p>
+        </div></details>
+      </article>
+      <article class="exercise" id="prob-8">
+        <div class="exercise-head"><span class="tag">Problem 8</span><h3>Stable or not?</h3></div>
+        <div class="exercise-body">(a) \(\mathbf H(s)=\frac{s+1}{s^2-s+4}\). (b) \(\mathbf H(s)=\frac{1}{s^3+2s^2+2s+1}\).</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <p>(a) Poles \(0.5\pm j1.94\): positive real part, <b>unstable</b> (growing oscillation).</p>
+      <p>(b) \(s^3+2s^2+2s+1=(s+1)(s^2+s+1)\): poles \(-1\), \(-0.5\pm j0.866\), all in the left half-plane, and \(n=3\ge m=0\): <b>stable</b>.</p>
+        </div></details>
+      </article>
+      </div>
+      </div>
+      <div class="problem-group" id="problems-fs">
+      <h3 class="problem-group-title"><a href="lecture-fourier.html">Fourier series</a></h3>
+      <div class="exercise-list">
+      <article class="exercise" id="prob-14">
+        <div class="exercise-head"><span class="tag">Problem 14</span><h3>Pulse train spectrum</h3></div>
+        <div class="exercise-body">Rectangular pulses, 0 and 10 V, duty cycle 25 % (on for \(T/4\)). Find the DC value, the amplitudes \(D_1\), \(D_2\), \(D_4\), and the rms value.</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <p>Average: \(a_0=10\cdot\frac14=2.5\) V. With the pulse centred on \(t=0\) the wave is even:</p>
+      <div class="eq">\[D_n=a_n=\frac{2\cdot10}{n\pi}\sin\frac{n\pi}{4}:\quad D_1=4.50\ \text{V},\ D_2=3.18\ \text{V},\ D_4=0\]</div>
+      <p>Every 4th harmonic vanishes (zeros of the sinc envelope at \(n=T/\tau\)).</p>
+      <div class="eq">\[V_{rms}=\sqrt{\frac1T\int v^2dt}=10\sqrt{0.25}=5\ \text{V}\]</div>
+        </div></details>
+      </article>
+      <article class="exercise" id="prob-15">
+        <div class="exercise-head"><span class="tag">Problem 15</span><h3>Periodic source into an RL load</h3></div>
+        <div class="exercise-body">\(v(t)=10+20\cos1000t+5\cos3000t\) V across \(R=10\ \Omega\) in series with \(L=10\) mH. Find \(i(t)\) and the average power.</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <p>DC: \(I_0=10/10=1\) A. \(\omega=1000\): \(Z=10+j10\), \(\mathbf I_1=\frac{20}{14.14\angle45^\circ}=1.414\angle{-45^\circ}\). \(\omega=3000\): \(Z=10+j30\), \(\mathbf I_3=0.158\angle{-71.6^\circ}\).</p>
+      <div class="eq">\[i(t)=1+1.414\cos(1000t-45^\circ)+0.158\cos(3000t-71.6^\circ)\ \text{A}\]</div>
+      <div class="eq">\[P=10\cdot1+\frac{20\cdot1.414}2\cos45^\circ+\frac{5\cdot0.158}2\cos71.6^\circ=10+10+0.125=20.1\ \text{W}\]</div>
+      <p>Check: \(I_{rms}^2R=(1+1+0.0125)\cdot10=20.1\) W.</p>
+        </div></details>
+      </article>
+      <article class="exercise" id="prob-16">
+        <div class="exercise-head"><span class="tag">Problem 16</span><h3>Rms of a distorted voltage</h3></div>
+        <div class="exercise-body">\(v(t)=5+10\sin\omega t+4\sin3\omega t\) V. Find the rms value and the power in a 10 Ω resistor.</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <div class="eq">\[V_{rms}=\sqrt{5^2+\frac{10^2}2+\frac{4^2}2}=\sqrt{83}=9.11\ \text{V},\qquad P=\frac{83}{10}=8.3\ \text{W}\]</div>
+        </div></details>
+      </article>
+      </div>
+      </div>
+      <div class="problem-group" id="problems-tp">
+      <h3 class="problem-group-title"><a href="lecture-two-ports.html">Two-port networks</a></h3>
+      <div class="exercise-list">
+      <article class="exercise" id="prob-9">
+        <div class="exercise-head"><span class="tag">Problem 9</span><h3>T network: Z, Y, T and a load</h3></div>
+        <div class="exercise-body">T network: series \(Z_1=2\ \Omega\), shunt \(Z_2=4\ \Omega\), series \(Z_3=6\ \Omega\). Find Z, Y and T. Then load it with \(Z_0=10\ \Omega\): find \(Z_{in}\), \(K_u\), \(K_i\).</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <div class="eq">\[\mathbf Z=\begin{bmatrix}6&amp;4\\4&amp;10\end{bmatrix}\Omega,\quad\Delta_Z=44,\quad\mathbf Y=\frac1{44}\begin{bmatrix}10&amp;-4\\-4&amp;6\end{bmatrix}\text{S},\quad\mathbf T=\frac14\begin{bmatrix}6&amp;44\\1&amp;10\end{bmatrix}=\begin{bmatrix}1.5&amp;11\\0.25&amp;2.5\end{bmatrix}\]</div>
+      <p>Reciprocal (\(\Delta_T=3.75-2.75=1\)), not symmetric.</p>
+      <div class="eq">\[Z_{in}=\frac{1.5\cdot10+11}{0.25\cdot10+2.5}=5.2\ \Omega,\quad K_u=\frac{10}{26}=0.385,\quad K_i=\frac1{5}=0.2\]</div>
+      <p>Check: \(z_{11}-\frac{z_{12}z_{21}}{z_{22}+Z_0}=6-\frac{16}{20}=5.2\ \Omega\).</p>
+        </div></details>
+      </article>
+      <article class="exercise" id="prob-10">
+        <div class="exercise-head"><span class="tag">Problem 10</span><h3>Cascade of two Γ sections</h3></div>
+        <div class="exercise-body">Two identical Γ sections, each a series 1 Ω followed by a shunt 1 Ω, in cascade. Find the overall T matrix and the input resistance with the output open.</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <div class="eq">\[\mathbf T_1=\begin{bmatrix}2&amp;1\\1&amp;1\end{bmatrix},\qquad\mathbf T=\mathbf T_1\mathbf T_1=\begin{bmatrix}5&amp;3\\3&amp;2\end{bmatrix},\quad\Delta_T=1\]</div>
+      <p>Open output: \(Z_{in}=A/C=5/3\ \Omega\). Check by series–parallel: \(1+1\parallel(1+1)=1+\frac23=\frac53\ \Omega\).</p>
+        </div></details>
+      </article>
+      <article class="exercise" id="prob-11">
+        <div class="exercise-head"><span class="tag">Problem 11</span><h3>Simulated inductor</h3></div>
+        <div class="exercise-body">A gyrator with \(R=1\) kΩ is loaded with \(C=100\) nF. What does the input look like? At what frequency does its impedance reach 1 kΩ?</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <p>\(Z_{in}=R^2/Z_0=j\omega CR^2\): an inductor \(L=CR^2=10^{-7}\cdot10^6=0.1\) H.</p>
+      <div class="eq">\[\omega L=1000\ \Rightarrow\ \omega=10^4\ \text{rad/s},\ f=1.59\ \text{kHz}\]</div>
+        </div></details>
+      </article>
+      </div>
+      </div>
+      <div class="problem-group" id="problems-tl">
+      <h3 class="problem-group-title"><a href="lecture-transmission-lines.html">Transmission lines</a></h3>
+      <div class="exercise-list">
+      <article class="exercise" id="prob-12">
+        <div class="exercise-head"><span class="tag">Problem 12</span><h3>Complex load on a 50 Ω line</h3></div>
+        <div class="exercise-body">A lossless 50 Ω line ends in \(Z_L=100+j50\ \Omega\). Find \(\Gamma_L\), VSWR, and \(Z_{in}\) for lengths \(\lambda/8\) and \(\lambda/4\).</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <div class="eq">\[\Gamma_L=\frac{50+j50}{150+j50}=0.447\angle26.6^\circ,\qquad\text{VSWR}=\frac{1.447}{0.553}=2.62\]</div>
+      <p>\(\lambda/8\): \(\beta l=45^\circ\), \(\tan=1\):</p>
+      <div class="eq">\[Z_{in}=50\frac{100+j50+j50}{50+j(100+j50)}=50\frac{100+j100}{j100}=50-j50\ \Omega\]</div>
+      <p>\(\lambda/4\): \(Z_{in}=\frac{50^2}{100+j50}=20-j10\ \Omega\).</p>
+        </div></details>
+      </article>
+      <article class="exercise" id="prob-13">
+        <div class="exercise-head"><span class="tag">Problem 13</span><h3>Line constants at 100 MHz</h3></div>
+        <div class="exercise-body">Lossless line, \(L=0.25\ \mu\)H/m, \(C=100\) pF/m, \(f=100\) MHz. Find \(Z_0\), \(v_p\), \(\lambda_g\), \(\beta\) and the physical length of a \(\lambda/4\) transformer.</div>
+        <details class="solution"><summary>Show solution</summary><div class="solution-body">
+      <div class="eq">\[Z_0=\sqrt{\frac{0.25\cdot10^{-6}}{10^{-10}}}=50\ \Omega,\quad v_p=\frac1{\sqrt{LC}}=2\cdot10^8\ \text{m/s},\quad\lambda_g=\frac{v_p}f=2\ \text{m},\quad\beta=\frac{2\pi}{\lambda_g}=\pi\ \text{rad/m}\]</div>
+      <p>Quarter-wave section: 0.5 m.</p>
+        </div></details>
+      </article>
+      </div>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/exam.js"></script>
+<script src="../../assets/js/flags.js"></script>
+</body>
+</html>
