@@ -83,6 +83,8 @@
     {sel: 'figure.graph-card, figure.graph', kind: 'Graph',
      title: el => headText(el) || texText(el.querySelector('figcaption')).slice(0, 80)},
     {sel: 'div.rule-card', kind: 'Rule of thumb'},
+    {sel: 'figure.schematic:not(.exercise-body figure)', kind: 'Schematic',
+     title: el => texText(el.querySelector('h3')) || clip(texText(el.querySelector('figcaption')), 70)},
     {sel: 'section.method-card', kind: 'Method'},
     {sel: 'section.recipe', kind: 'Solving recipe', title: el => texText(el.querySelector('h3')),
      preview: el => [...el.querySelectorAll('.rs-body > h4')].map((h, i) => (i + 1) + '. ' + h.textContent).join('   ')},

@@ -24,7 +24,8 @@ courses/
                             exercises/<topic>.js, topic-page.js, typical.js)
   electronic-technology/    midterm tools: one page per tool, css/, data/ (questions, quiz,
                             glossary, tables), js/ (one file per page + common.js)
-  electronics-2/            formula pages from the syllabus: complex numbers, Laplace, Fourier,
+  electronics-2/            (schematics: build/schematic.py + e2_schematics.py, inline SVG)
+                            formula pages from the syllabus: complex numbers, Laplace, Fourier,
                             periodic excitation, two-ports, logic, formula sheet; css/,
                             js/graphs.js (plotter + graphs) and one js/*-tool.js per interactive tool;
                             lecture-*.html (theory from the lectures) and exam-*.html (checklist,

@@ -201,12 +201,6 @@
 
       <h2 class="section-title"><a href="lecture-polyphase.html">L1 · Polyphase systems</a></h2>
       <div class="formula-grid">
-        <div class="formula"><h3>Advantages over single-phase</h3><p>About 25 % less copper for the same kVA and voltage, so thinner, lighter lines and lighter towers. Power flows evenly (the total instantaneous power of a balanced load is constant). Three-phase motors start by themselves and run smoother.</p></div>
-        <div class="formula"><h3>Frequency</h3><p>Set by the number of rotor poles and the shaft speed: 50 Hz in Europe, 60 Hz in the USA. Chosen because it can be generated efficiently and lets many generators be synchronised on one grid.</p></div>
-      </div>
-
-      <h2 class="section-title">The three-phase generator</h2>
-      <div class="formula-grid">
         <div class="formula wide"><h3>Phase voltages (three coils 120° apart, sequence ABC)</h3><div class="eq">\[e_{AN}=E_m\sin\omega t,\qquad e_{BN}=E_m\sin(\omega t-120^\circ),\qquad e_{CN}=E_m\sin(\omega t+120^\circ)\]</div><div class="eq">\[\mathbf E_{AN}=E_\varphi\angle0^\circ,\quad \mathbf E_{BN}=E_\varphi\angle{-120^\circ},\quad \mathbf E_{CN}=E_\varphi\angle{+120^\circ},\qquad E_\varphi=\frac{E_m}{\sqrt2}\]</div><p>Same amplitude, shape and frequency, because each coil has the same number of turns.</p></div>
         <div class="formula"><h3>They always add up to zero</h3><div class="eq">\[e_{AN}+e_{BN}+e_{CN}=0,\qquad \mathbf E_{AN}+\mathbf E_{BN}+\mathbf E_{CN}=0\]</div><p>At every instant, and as phasors. The same holds for the three line voltages.</p></div>
         <div class="formula"><h3>Phase sequence</h3><p>The order in which the phasors, rotating counter-clockwise, pass a fixed point. ABC: B lags A by 120°. ACB: the reverse. Swapping two phases reverses the sequence, and with it the direction of rotation of a three-phase motor.</p></div>
@@ -283,12 +277,6 @@
 
       <h2 class="section-title"><a href="lecture-two-ports.html">L5 · Two-port networks</a></h2>
       <div class="formula-grid">
-        <div class="formula"><h3>Conditions</h3><p>Linear circuit, <b>no independent sources</b>, no initial energy stored, and the same current entering and leaving each port (no coupling between the ports outside the network). Only the four port variables are accessible.</p></div>
-        <div class="formula"><h3>Frequency dependence</h3><p>The parameters are network functions of \(s\). \(s=j\omega\) gives sinusoidal steady state, \(s=0\) the DC values. Every parameter can be measured with the other port <b>open</b> or <b>shorted</b>.</p></div>
-      </div>
-
-      <h2 class="section-title">The four parameter sets</h2>
-      <div class="formula-grid">
         <div class="formula wide"><h3>Admittance Y: short-circuit parameters [S]</h3><div class="eq">\[\begin{aligned}I_1&amp;=y_{11}V_1+y_{12}V_2\\I_2&amp;=y_{21}V_1+y_{22}V_2\end{aligned}\]</div><div class="eq">\[y_{11}=\frac{I_1}{V_1}\Big|_{V_2=0},\ y_{12}=\frac{I_1}{V_2}\Big|_{V_1=0},\ y_{21}=\frac{I_2}{V_1}\Big|_{V_2=0},\ y_{22}=\frac{I_2}{V_2}\Big|_{V_1=0}\]</div><p>The equations are the <b>nodal equations</b> of the network.</p></div>
         <div class="formula wide"><h3>Impedance Z: open-circuit parameters [Ω]</h3><div class="eq">\[\begin{aligned}V_1&amp;=z_{11}I_1+z_{12}I_2\\V_2&amp;=z_{21}I_1+z_{22}I_2\end{aligned}\]</div><div class="eq">\[z_{11}=\frac{V_1}{I_1}\Big|_{I_2=0},\ z_{12}=\frac{V_1}{I_2}\Big|_{I_1=0},\ z_{21}=\frac{V_2}{I_1}\Big|_{I_2=0},\ z_{22}=\frac{V_2}{I_2}\Big|_{I_1=0}\]</div><p>The equations are the <b>mesh equations</b>.</p></div>
         <div class="formula wide"><h3>Hybrid H</h3><div class="eq">\[\begin{aligned}V_1&amp;=h_{11}I_1+h_{12}V_2\\I_2&amp;=h_{21}I_1+h_{22}V_2\end{aligned}\]</div><div class="eq">\[h_{11}=\frac{V_1}{I_1}\Big|_{V_2=0}[\Omega],\ h_{12}=\frac{V_1}{V_2}\Big|_{I_1=0},\ h_{21}=\frac{I_2}{I_1}\Big|_{V_2=0},\ h_{22}=\frac{I_2}{V_2}\Big|_{I_1=0}[\text S]\]</div><p>The transistor amplifier model.</p></div>
@@ -316,13 +304,6 @@
       </div>
 
       <h2 class="section-title"><a href="lecture-transmission-lines.html">L6 · Transmission lines</a></h2>
-      <div class="formula-grid">
-        <div class="formula"><h3>Wave-guiding structures</h3><p>Transmission lines (coax, twin lead, twisted pair, microstrip), optical fibres and waveguides. A line guides a <b>TEM</b> wave between two conductors: no field component along the line (\(E_z=H_z=0\)).</p></div>
-        <div class="formula"><h3>Lumped or distributed?</h3><div class="eq">\[\lambda=\frac cf\]</div><p>Use line theory when the length is significant compared with \(\lambda\). 50 Hz: 6000 km; 1 kHz: 300 km; 1 MHz: 300 m; 1 GHz: 0.3 m. Lumped elements ignore the delay (phase) along the circuit.</p></div>
-        <div class="formula"><h3>Per-unit-length model</h3><p>A section \(\Delta z\) is a series \(R\Delta z,\ L\Delta z\) and a shunt \(G\Delta z,\ C\Delta z\). \(R\) [Ω/m] conductor loss, \(L\) [H/m], \(G\) [S/m] dielectric loss, \(C\) [F/m]. They depend on the geometry, the conductor resistivity and the dielectric permittivity.</p></div>
-      </div>
-
-      <h2 class="section-title">Telegrapher’s equations</h2>
       <div class="formula-grid">
         <div class="formula"><h3>Time domain</h3><div class="eq">\[\frac{\partial v}{\partial z}=-Ri-L\frac{\partial i}{\partial t},\qquad\frac{\partial i}{\partial z}=-Gv-C\frac{\partial v}{\partial t}\]</div><p>KVL and KCL on one section, then \(\Delta z\to0\).</p></div>
         <div class="formula"><h3>Phasors and the wave equation</h3><div class="eq">\[\frac{dV}{dz}=-(R+j\omega L)I,\qquad\frac{dI}{dz}=-(G+j\omega C)V\]</div><div class="eq">\[\frac{d^2V}{dz^2}-\gamma^2V=0,\qquad\frac{d^2I}{dz^2}-\gamma^2I=0\]</div><p></p></div>
