@@ -95,13 +95,20 @@ function plot(o) {
   for (const [x, y, label, color, anchor] of o.text || []) {
     s += `<text x="${X(x)}" y="${Y(y)}" fill="${color || COL.ink}" text-anchor="${anchor || 'start'}">${label}</text>`;
   }
-  // legend
+  // legend: starts after the y-axis label, wraps to a new row when the line is full
   const named = (o.lines || []).filter(l => l.label);
-  let lx = P.l + 12;
+  const lx0 = P.l + 12 + (o.ylabel ? o.ylabel.length * 6.8 + 14 : 0);
+  let lx = lx0,
+    ly = P.t + 8;
   named.forEach(l => {
-    s += `<line x1="${lx}" x2="${lx + 18}" y1="${P.t + 8}" y2="${P.t + 8}" stroke="${l.color || COL.ink}" stroke-width="2"${l.dash ? ` stroke-dasharray="${l.dash}"` : ''}/>`;
-    s += `<text x="${lx + 24}" y="${P.t + 12}" fill="${COL.ink}">${l.label}</text>`;
-    lx += 40 + l.label.length * 6.8; // next entry starts after this label
+    const w = 40 + l.label.length * 6.8;
+    if (lx > lx0 && lx + w - 16 > W - P.r) {
+      lx = lx0;
+      ly += 16;
+    }
+    s += `<line x1="${lx}" x2="${lx + 18}" y1="${ly}" y2="${ly}" stroke="${l.color || COL.ink}" stroke-width="2"${l.dash ? ` stroke-dasharray="${l.dash}"` : ''}/>`;
+    s += `<text x="${lx + 24}" y="${ly + 4}" fill="${COL.ink}">${l.label}</text>`;
+    lx += w; // next entry starts after this label
   });
   return s + '</svg>';
 }
@@ -303,6 +310,193 @@ const GRAPHS = {
       ylabel: 'a (image attenuation)',
       lines: [{ f: att, color: COL.accent, label: 'LC low-pass T section, ω_c = 2ω₀' }],
       vl: [[2, 'cut-off ω_c']]
+    });
+  },
+  /* three-phase source: e_AN, e_BN, e_CN shifted by 120°, sequence ABC */
+  'three-phase': () => {
+    const d = Math.PI / 180;
+    return plot({
+      x: [0, 720],
+      y: [-1.3, 1.45],
+      xt: [90, 180, 270, 360, 450, 540, 630, 720],
+      yt: [-1, 0, 1],
+      xf: v => v + '°',
+      yf: v => (v === 0 ? '0' : v > 0 ? 'Eₘ' : '−Eₘ'),
+      xlabel: 'ωt',
+      ylabel: 'e',
+      lines: [
+        { f: x => Math.sin(x * d), color: COL.accent, label: 'e_AN' },
+        { f: x => Math.sin((x - 120) * d), color: COL.blue, label: 'e_BN' },
+        { f: x => Math.sin((x + 120) * d), color: COL.violet, label: 'e_CN' },
+        {
+          f: x => Math.sin(x * d) + Math.sin((x - 120) * d) + Math.sin((x + 120) * d),
+          color: COL.muted,
+          dash: '4 4',
+          width: 1.2,
+          label: 'sum = 0'
+        }
+      ]
+    });
+  },
+
+  /* phase and line voltage phasors of a Y source (sequence ABC) */
+  'three-phase-phasors': () => {
+    const W = 560,
+      H = 340,
+      cx = 200,
+      cy = 160,
+      R = 78,
+      d = Math.PI / 180;
+    const P = (mag, deg) => [cx + mag * Math.cos(deg * d), cy - mag * Math.sin(deg * d)];
+    const arrow = (x1, y1, x2, y2, c, w) => {
+      const a = Math.atan2(y2 - y1, x2 - x1),
+        h = 9;
+      return (
+        `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>` +
+        `<path d="M${x2},${y2} L${x2 - h * Math.cos(a - 0.4)},${y2 - h * Math.sin(a - 0.4)} L${x2 - h * Math.cos(a + 0.4)},${y2 - h * Math.sin(a + 0.4)} Z" fill="${c}"/>`
+      );
+    };
+    let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" font-size="12">`;
+    s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${COL.axis}" stroke-dasharray="3 4"/>`;
+    const ph = [
+      ['E_AN', 0, COL.accent],
+      ['E_BN', -120, COL.blue],
+      ['E_CN', 120, COL.violet]
+    ];
+    for (const [n, a, c] of ph) {
+      const [x, y] = P(R, a);
+      s += arrow(cx, cy, x, y, c, 2.4);
+      const [lx, ly] = P(R + 20, a);
+      s += `<text x="${lx}" y="${ly + 4}" fill="${c}" text-anchor="middle">${n}</text>`;
+    }
+    const L = R * Math.sqrt(3);
+    const lines = [
+      ['E_AB', 30],
+      ['E_BC', -90],
+      ['E_CA', 150]
+    ];
+    for (const [n, a] of lines) {
+      const [x, y] = P(L, a);
+      s += arrow(cx, cy, x, y, COL.ink, 1.6);
+      const [lx, ly] = P(L + 18, a);
+      s += `<text x="${lx}" y="${ly + 4}" fill="${COL.ink}" text-anchor="middle">${n}</text>`;
+    }
+    s += `<path d="M${cx + 46},${cy} A46,46 0 0 0 ${P(46, 30)[0]},${P(46, 30)[1]}" fill="none" stroke="${COL.muted}"/><text x="${cx + 52}" y="${cy - 8}" fill="${COL.muted}">30°</text>`;
+    s += `<text x="372" y="250" fill="${COL.muted}">|E_L| = √3 · |E_φ|</text>`;
+    s += `<text x="372" y="270" fill="${COL.muted}">E_AB leads E_AN by 30°</text>`;
+    s += `<text x="372" y="290" fill="${COL.muted}">sequence ABC,</text><text x="372" y="306" fill="${COL.muted}">counter-clockwise</text>`;
+    return s + '</svg>';
+  },
+
+  /* modified sine wave: harmonic amplitudes b1, b3, b5 versus pulse width δ */
+  'pulse-harmonics': () => {
+    const b = n => dl =>
+      (4 / (n * Math.PI)) * Math.sin((n * Math.PI) / 2) * Math.sin((n * dl * Math.PI) / 360);
+    return plot({
+      x: [0, 180],
+      y: [-0.5, 1.4],
+      xt: [30, 60, 72, 90, 120, 150, 180],
+      yt: [-0.4, 0, 0.4, 0.8, 1.273],
+      xf: v => v + '°',
+      yf: v => v.toFixed(v === 1.273 ? 3 : 1),
+      xlabel: 'δ',
+      ylabel: 'bₙ / V_in',
+      lines: [
+        { f: b(1), color: COL.accent, label: 'b₁' },
+        { f: b(3), color: COL.blue, label: 'b₃' },
+        { f: b(5), color: COL.violet, label: 'b₅' }
+      ],
+      vl: [
+        [120, ''],
+        [72, '']
+      ]
+    });
+  },
+
+  /* lecture example: series RLC, L = 10 mH, C = 25 µF, R = 10…50 Ω */
+  'rlc-lecture': () => {
+    const L = 10e-3,
+      C = 25e-6,
+      w0 = 1 / Math.sqrt(L * C);
+    const resp = R => tms => {
+      const t = tms / 1000,
+        z = (R / 2) * Math.sqrt(C / L);
+      if (Math.abs(z - 1) < 1e-9) return 1 - (1 + w0 * t) * Math.exp(-w0 * t);
+      if (z < 1) {
+        const wd = w0 * Math.sqrt(1 - z * z),
+          a = z * w0;
+        return 1 - Math.exp(-a * t) * (Math.cos(wd * t) + (a / wd) * Math.sin(wd * t));
+      }
+      const r = Math.sqrt(z * z - 1),
+        s1 = -w0 * (z - r),
+        s2 = -w0 * (z + r);
+      return 1 - (s2 * Math.exp(s1 * t) - s1 * Math.exp(s2 * t)) / (s2 - s1);
+    };
+    const cols = [COL.accent, '#f0a77f', COL.ink, COL.blue, COL.violet];
+    return plot({
+      x: [0, 8],
+      y: [0, 1.6],
+      xt: [1, 2, 3, 4, 5, 6, 7, 8],
+      yt: [0.5, 1, 1.44],
+      xf: v => v + ' ms',
+      yf: v => v.toFixed(2),
+      xlabel: 't  (ζ = R / 40 Ω)',
+      ylabel: 'v_o/v_i',
+      lines: [10, 20, 30, 40, 50].map((R, i) => ({
+        f: resp(R),
+        color: cols[i],
+        width: R === 40 ? 2.4 : 1.8,
+        label: `${R} Ω`
+      })),
+      hl: [[1, '']]
+    });
+  },
+
+  /* lossless line: |V(y)| along the line for three loads, V⁺ = 1 */
+  'standing-wave': () => {
+    const mag = G => y =>
+      Math.abs(Math.hypot(1 + G * Math.cos(4 * Math.PI * y), -G * Math.sin(4 * Math.PI * y)));
+    return plot({
+      x: [0, 1],
+      y: [0, 2],
+      xt: [0.25, 0.5, 0.75, 1],
+      yt: [0.29, 1, 1.71],
+      xf: v => v + ' λ',
+      yf: v => v.toFixed(2),
+      xlabel: 'y (from the load)',
+      ylabel: '|V|/|V⁺|',
+      lines: [
+        { f: mag(0), color: COL.ink, label: 'Γ = 0' },
+        { f: mag(5 / 7), color: COL.accent, label: 'Γ = 0.714 (6Z₀)' },
+        { f: mag(-5 / 7), color: COL.blue, dash: '5 4', label: 'Γ = −0.714 (Z₀/6)' }
+      ]
+    });
+  },
+  /* odd square wave and its partial sums: 1, 3 and 15 odd terms */
+  gibbs: () => {
+    const sq = t => (((t % 1) + 1) % 1 < 0.5 ? 1 : -1);
+    const part = N => t => {
+      let v = 0;
+      for (let k = 0; k < N; k++) {
+        const n = 2 * k + 1;
+        v += ((4 / Math.PI) * Math.sin(2 * Math.PI * n * t)) / n;
+      }
+      return v;
+    };
+    return plot({
+      x: [0, 1.5],
+      y: [-1.5, 1.6],
+      xt: [0.25, 0.5, 0.75, 1, 1.25, 1.5],
+      yt: [-1, 0, 1],
+      xf: v => v + 'T',
+      xlabel: 't',
+      ylabel: 'f / A',
+      lines: [
+        { f: sq, color: COL.muted, width: 1.2, dash: '4 4', label: 'square' },
+        { f: part(1), color: COL.blue, width: 1.4, label: '1 term' },
+        { f: part(3), color: COL.violet, width: 1.4, label: '3 terms' },
+        { f: part(15), color: COL.accent, width: 1.8, label: '15 terms' }
+      ]
     });
   }
 };

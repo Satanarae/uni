@@ -429,9 +429,9 @@ window.UNI_HUB = {
       "path": "courses/electronics-2/",
       "title": "Electronics 2",
       "short": "Electronics 2",
-      "kicker": "Syllabus 1–5",
-      "desc": "Formula pages from the syllabus: Laplace (operator) analysis, Fourier series, periodic excitation, two-ports and logic circuits, with complex numbers, graphs and interactive tools.",
-      "footer": "Built from the Electronics 2 syllabus. Formulas use the sign and current conventions stated on each page.",
+      "kicker": "Syllabus · lectures · exam prep",
+      "desc": "Syllabus formula pages (Laplace, Fourier, periodic excitation, two-ports, logic), theory from the lectures (polyphase systems, transients, two-ports, transmission lines, Fourier) and exam prep with a quiz.",
+      "footer": "Built from the Electronics 2 syllabus and lecture slides. Lecture examples recomputed; slips in the slides are noted where they occur.",
       "groups": [
         {
           "label": "",
@@ -473,6 +473,52 @@ window.UNI_HUB = {
             {
               "id": "logic",
               "title": "Logic circuits"
+            }
+          ]
+        },
+        {
+          "label": "Lectures",
+          "pages": [
+            {
+              "id": "lecture-polyphase",
+              "title": "L1 · Polyphase systems"
+            },
+            {
+              "id": "lecture-transients",
+              "title": "L2–3 · Transient analysis"
+            },
+            {
+              "id": "lecture-fourier",
+              "title": "L4 · Fourier series in circuits"
+            },
+            {
+              "id": "lecture-two-ports",
+              "title": "L5 · Two-port networks"
+            },
+            {
+              "id": "lecture-transmission-lines",
+              "title": "L6 · Transmission lines"
+            }
+          ]
+        },
+        {
+          "label": "Exam prep",
+          "pages": [
+            {
+              "id": "exam-prep",
+              "title": "What to know"
+            },
+            {
+              "id": "exam-questions",
+              "title": "Theory questions"
+            },
+            {
+              "id": "exam-quiz",
+              "title": "Self-test quiz"
+            },
+            {
+              "id": "exam-problems",
+              "title": "Recipes & problems"
             }
           ]
         },

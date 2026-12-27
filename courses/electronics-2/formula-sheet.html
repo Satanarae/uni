@@ -198,6 +198,159 @@
         <div class="formula wide"><h3>Comparator (1-bit)</h3><div class="eq">\[(A&gt;B)=A\overline B,\quad (A&lt;B)=\overline AB,\quad (A=B)=\overline{A\oplus B}\]</div><p></p></div>
         <div class="formula"><h3>Parity generator</h3><div class="eq">\[P=A\oplus B\oplus C\oplus\ldots\]</div><p>1 when the number of 1s is odd.</p></div>
       </div>
+
+      <h2 class="section-title"><a href="lecture-polyphase.html">L1 · Polyphase systems</a></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Advantages over single-phase</h3><p>About 25 % less copper for the same kVA and voltage, so thinner, lighter lines and lighter towers. Power flows evenly (the total instantaneous power of a balanced load is constant). Three-phase motors start by themselves and run smoother.</p></div>
+        <div class="formula"><h3>Frequency</h3><p>Set by the number of rotor poles and the shaft speed: 50 Hz in Europe, 60 Hz in the USA. Chosen because it can be generated efficiently and lets many generators be synchronised on one grid.</p></div>
+      </div>
+
+      <h2 class="section-title">The three-phase generator</h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Phase voltages (three coils 120° apart, sequence ABC)</h3><div class="eq">\[e_{AN}=E_m\sin\omega t,\qquad e_{BN}=E_m\sin(\omega t-120^\circ),\qquad e_{CN}=E_m\sin(\omega t+120^\circ)\]</div><div class="eq">\[\mathbf E_{AN}=E_\varphi\angle0^\circ,\quad \mathbf E_{BN}=E_\varphi\angle{-120^\circ},\quad \mathbf E_{CN}=E_\varphi\angle{+120^\circ},\qquad E_\varphi=\frac{E_m}{\sqrt2}\]</div><p>Same amplitude, shape and frequency, because each coil has the same number of turns.</p></div>
+        <div class="formula"><h3>They always add up to zero</h3><div class="eq">\[e_{AN}+e_{BN}+e_{CN}=0,\qquad \mathbf E_{AN}+\mathbf E_{BN}+\mathbf E_{CN}=0\]</div><p>At every instant, and as phasors. The same holds for the three line voltages.</p></div>
+        <div class="formula"><h3>Phase sequence</h3><p>The order in which the phasors, rotating counter-clockwise, pass a fixed point. ABC: B lags A by 120°. ACB: the reverse. Swapping two phases reverses the sequence, and with it the direction of rotation of a three-phase motor.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Y-connected generator</h3><div class="eq">\[I_L=I_{\varphi g},\qquad E_L=\sqrt3\,E_\varphi\]</div><div class="eq">\[\mathbf E_{AB}=\sqrt3E_\varphi\angle30^\circ,\ \ \mathbf E_{BC}=\sqrt3E_\varphi\angle{-90^\circ},\ \ \mathbf E_{CA}=\sqrt3E_\varphi\angle150^\circ\]</div><p>Three-wire (N not taken to the load) or four-wire (with the neutral). 230 V phase gives 398 V ≈ 400 V line.</p></div>
+        <div class="formula"><h3>Δ-connected generator</h3><div class="eq">\[E_L=E_{\varphi g},\qquad I_L=\sqrt3\,I_{\varphi g}\]</div><p>Only one voltage is available. Line and phase currents differ, by KCL at each corner.</p></div>
+        <div class="formula"><h3>Y–Y, four-wire</h3><div class="eq">\[I_{\varphi g}=I_L=I_{\varphi L},\qquad V_\varphi=E_\varphi,\qquad E_L=\sqrt3V_\varphi\]</div><div class="eq">\[\mathbf I_N=\mathbf I_{an}+\mathbf I_{bn}+\mathbf I_{cn}\]</div><p>Balanced load (\(Z_1=Z_2=Z_3\)): \(\mathbf I_N=0\), so the neutral can be removed. In practice it stays, because single-phase equipment switches on and off and the load is never exactly balanced.</p></div>
+        <div class="formula"><h3>Y–Δ (no neutral)</h3><div class="eq">\[V_\varphi=E_L,\qquad I_L=\sqrt3\,I_\varphi\ \text{(balanced)}\]</div><div class="eq">\[\mathbf I_{Aa}=\mathbf I_{ab}-\mathbf I_{ca}\]</div><p>Each load phase sits between two lines, so it gets the full line voltage.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Active power</h3><div class="eq">\[P_\varphi=V_\varphi I_\varphi\cos\theta=I_\varphi^2R_\varphi=\frac{V_R^2}{R_\varphi}\]</div><div class="eq">\[P_T=3P_\varphi=\sqrt3\,E_LI_L\cos\theta\ \ [\text{W}]\]</div><p>\(\theta\) = angle of the load impedance (between phase voltage and phase current), not between line quantities.</p></div>
+        <div class="formula wide"><h3>Reactive power</h3><div class="eq">\[Q_\varphi=V_\varphi I_\varphi\sin\theta=I_\varphi^2X_\varphi,\qquad Q_T=3Q_\varphi=\sqrt3E_LI_L\sin\theta\ \ [\text{var}]\]</div><p>\(Q&gt;0\) for an inductive (lagging) load, \(Q&lt;0\) for a capacitive (leading) one.</p></div>
+        <div class="formula"><h3>Apparent power and power factor</h3><div class="eq">\[S_T=3V_\varphi I_\varphi=\sqrt3E_LI_L\ \ [\text{VA}],\qquad S_T=\sqrt{P_T^2+Q_T^2}\]</div><div class="eq">\[F_p=\frac{P_T}{S_T}=\cos\theta\]</div><p>State “leading” (capacitive) or “lagging” (inductive). For several loads add the \(P\)s and the \(Q\)s, never the \(S\)s.</p></div>
+        <div class="formula"><h3>Same load in Y and in Δ</h3><div class="eq">\[P_Y=3\frac{E_\varphi^2}{R}=\frac{E_L^2}{R},\qquad P_\Delta=3\frac{E_L^2}{R}\quad\Rightarrow\quad P_\Delta=3P_Y\]</div><p>The principle of star–delta starting: a motor started in Y draws a third of the power (and current) it draws in Δ.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Four-wire Y: each phase on its own</h3><div class="eq">\[\mathbf I_k=\frac{\mathbf E_{\varphi k}}{Z_k},\qquad \mathbf I_N=\mathbf I_1+\mathbf I_2+\mathbf I_3\ne0\]</div><p>The neutral fixes every phase voltage, so each phase is a separate single-phase circuit.</p></div>
+        <div class="formula"><h3>Three-wire Y: neutral point shift</h3><div class="eq">\[\mathbf V_{N'N}=\frac{\mathbf E_{AN}Z_2Z_3+\mathbf E_{BN}Z_1Z_3+\mathbf E_{CN}Z_1Z_2}{Z_1Z_2+Z_2Z_3+Z_1Z_3}\]</div><div class="eq">\[\mathbf I_{an}=\frac{\mathbf E_{AB}Z_3-\mathbf E_{CA}Z_2}{Z_1Z_2+Z_1Z_3+Z_2Z_3}\ \ (\text{and cyclically})\]</div><p>The load star point moves away from N, and the phase voltages become unequal. A phase-sequence indicator (capacitor and two lamps) uses this: one lamp glows brighter.</p></div>
+      </div>
+
+      <h2 class="section-title"><a href="lecture-transients.html">L2–3 · Transient analysis</a></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Definition (one-sided)</h3><div class="eq">\[\mathbf F(s)=\mathcal L[f(t)]=\int_0^\infty f(t)\,e^{-st}\,dt,\qquad s=\sigma+j\omega\]</div><p>\(f(t)=0\) for \(t&lt;0\). It exists when \(\int_0^\infty|f(t)|e^{-\sigma t}dt&lt;\infty\) for some real \(\sigma\): true for every physical signal (not for \(e^{t^2}\)).</p></div>
+        <div class="formula"><h3>Uniqueness</h3><p>Each \(f(t)\) has exactly one \(\mathbf F(s)\), and no two time functions share one. So instead of the inverse integral \(\frac1{2\pi j}\int_{\sigma_1-j\infty}^{\sigma_1+j\infty}\mathbf F(s)e^{st}ds\) we use a table of pairs.</p></div>
+        <div class="formula wide"><h3>Unit step</h3><div class="eq">\[u(t)=\begin{cases}0&amp;t&lt;0\\1&amp;t&gt;0\end{cases},\qquad \mathcal L[u(t)]=\frac1s,\qquad \mathcal L[u(t-a)]=\frac{e^{-as}}{s}\]</div><p>Closing a switch onto a 1 V or 1 A source at \(t=0\). A pulse of length \(T\): \(u(t)-u(t-T)\to\frac{1-e^{-Ts}}{s}\).</p></div>
+        <div class="formula wide"><h3>Unit impulse</h3><div class="eq">\[\delta(t-t_0)=0\ (t\ne t_0),\quad\int_{t_0-\varepsilon}^{t_0+\varepsilon}\delta(t-t_0)dt=1,\qquad\mathcal L[\delta(t)]=1\]</div><p>Sampling property: \(\int f(t)\delta(t-t_0)dt=f(t_0)\). Also \(\delta(t)=\frac{d}{dt}u(t)\).</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Shifts</h3><div class="eq">\[f(t-t_0)u(t-t_0)\to e^{-t_0s}\mathbf F(s),\qquad e^{-at}f(t)\to\mathbf F(s+a)\]</div><p>Delay in time = factor \(e^{-t_0s}\); damping in time = shift in \(s\).</p></div>
+        <div class="formula wide"><h3>Derivative and integral</h3><div class="eq">\[\frac{df}{dt}\to s\mathbf F(s)-f(0),\qquad\frac{d^2f}{dt^2}\to s^2\mathbf F(s)-sf(0)-f'(0),\qquad\int_0^tf\,d\lambda\to\frac{\mathbf F(s)}s\]</div><p>The initial values enter here: this is what lets the transform solve circuits that already store energy.</p></div>
+        <div class="formula wide"><h3>Multiplication and division by t, scaling</h3><div class="eq">\[tf(t)\to-\frac{d\mathbf F}{ds},\qquad\frac{f(t)}{t}\to\int_s^\infty\mathbf F(\lambda)d\lambda,\qquad f(at)\to\frac1a\mathbf F\Big(\frac sa\Big)\]</div><p></p></div>
+        <div class="formula"><h3>Convolution</h3><div class="eq">\[f_1*f_2=\int_0^tf_1(\lambda)f_2(t-\lambda)\,d\lambda\ \to\ \mathbf F_1(s)\mathbf F_2(s)\]</div><p>Commutative, associative, distributive. Output of a network: \(v_o=h*v_{in}\), where \(h(t)=\mathcal L^{-1}[\mathbf H(s)]\) is the impulse response.</p></div>
+        <div class="formula"><h3>Periodic function (period T)</h3><div class="eq">\[\mathbf F(s)=\frac{\mathbf F_T(s)}{1-e^{-sT}}\]</div><p>\(\mathbf F_T\) = transform of the first period only.</p></div>
+        <div class="formula"><h3>Initial and final value theorems</h3><div class="eq">\[f(0^+)=\lim_{s\to\infty}s\mathbf F(s),\qquad f(\infty)=\lim_{s\to0}s\mathbf F(s)\]</div><p>Final value only if \(f(\infty)\) exists: all poles of \(s\mathbf F(s)\) in the left half-plane.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Rational function</h3><div class="eq">\[\mathbf F(s)=\frac{\mathbf P(s)}{\mathbf Q(s)}\]</div><p><b>Zeros</b>: roots of \(\mathbf P\) (\(\mathbf F=0\)). <b>Poles</b>: roots of \(\mathbf Q\) (\(\mathbf F\to\infty\)). If \(\deg P\ge\deg Q\), divide first.</p></div>
+        <div class="formula wide"><h3>Simple poles</h3><div class="eq">\[\mathbf F(s)=\sum\frac{K_i}{s+p_i},\qquad K_i=(s+p_i)\mathbf F(s)\big|_{s=-p_i},\qquad f(t)=\sum K_ie^{-p_it}\]</div><p>Cover-up: multiply by the factor, then put in its root.</p></div>
+        <div class="formula"><h3>Complex-conjugate poles \(-\alpha\pm j\beta\)</h3><div class="eq">\[K_1=(s+\alpha-j\beta)\mathbf F(s)\big|_{s=-\alpha+j\beta}=|K_1|\angle\theta\]</div><div class="eq">\[\frac{K_1}{s+\alpha-j\beta}+\frac{K_1^*}{s+\alpha+j\beta}\ \to\ 2|K_1|e^{-\alpha t}\cos(\beta t+\theta)\]</div><p>Only one constant to compute; the conjugate pole gives the conjugate constant.</p></div>
+        <div class="formula wide"><h3>Multiple pole (order r)</h3><div class="eq">\[K_{1r}=(s+p_1)^r\mathbf F(s)\big|_{s=-p_1},\qquad K_{1,r-n}=\frac1{n!}\frac{d^n}{ds^n}\big[(s+p_1)^r\mathbf F(s)\big]_{s=-p_1}\]</div><div class="eq">\[\frac{K}{(s+p)^{k}}\to\frac{K\,t^{k-1}}{(k-1)!}e^{-pt}\]</div><p></p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Transfer (network) function</h3><div class="eq">\[\mathbf H(s)=\frac{\mathbf Y_o(s)}{\mathbf X_i(s)}=\frac{a_ms^m+\dots+a_1s+a_0}{b_ns^n+\dots+b_1s+b_0}\quad\text{(all initial conditions = 0)}\]</div><p>Voltage gain, current gain, transfer impedance or admittance. \(\mathbf Y_o=\mathbf H\mathbf X_i\); with \(x_i=\delta(t)\) the output is the impulse response \(h(t)=\mathcal L^{-1}[\mathbf H]\).</p></div>
+        <div class="formula"><h3>Step response gives h(t)</h3><div class="eq">\[v_{in}=V_0u(t)\ \Rightarrow\ h(t)=\frac1{V_0}\frac{dv_o}{dt}\]</div><p>An impulse cannot be produced in the lab, but a step can: differentiate the measured step response.</p></div>
+        <div class="formula"><h3>First order</h3><div class="eq">\[\mathbf H(s)=\frac{1/\tau}{s+1/\tau},\qquad x(t)=X_0e^{-t/\tau}\]</div><p>RC low-pass: \(\tau=RC\), \(h(t)=\frac1{RC}e^{-t/RC}u(t)\).</p></div>
+        <div class="formula"><h3>Second order: characteristic equation</h3><div class="eq">\[s^2+2\zeta\omega_0s+\omega_0^2=0,\qquad s_{1,2}=-\zeta\omega_0\pm\omega_0\sqrt{\zeta^2-1}\]</div><p>\(\zeta\) damping ratio, \(\omega_0\) undamped natural frequency. The poles decide the shape of the response.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Series RLC voltage gain (output across C)</h3><div class="eq">\[\mathbf G_v(s)=\frac{1/LC}{s^2+\frac RLs+\frac1{LC}}=\frac{\omega_0^2}{s^2+2\zeta\omega_0s+\omega_0^2},\qquad\zeta=\frac R2\sqrt{\frac CL}\]</div><p>To reduce overshoot, increase \(\zeta\): here, a larger resistor.</p></div>
+        <div class="formula"><h3>BIBO stability</h3><p>A network with \(\mathbf H(s)=\mathbf P/\mathbf Q\) gives a bounded output for every bounded input if and only if <b>(1)</b> \(n\ge m\) (denominator degree at least numerator degree) and <b>(2)</b> every pole has a <b>negative real part</b>. (The lecture’s cautionary example: the Tacoma Narrows bridge, 1940.)</p></div>
+      </div>
+
+      <h2 class="section-title"><a href="lecture-fourier.html">L4 · Fourier series in circuits</a></h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Exponential (complex) form</h3><div class="eq">\[f(t)=\sum_{n=-\infty}^{\infty}c_ne^{jn\omega_0t},\qquad c_n=\frac1{T_0}\int_{t_1}^{t_1+T_0}f(t)e^{-jn\omega_0t}dt\]</div><p>\(c_0\) is the average value. For a real signal \(c_{-n}=c_n^*\).</p></div>
+        <div class="formula wide"><h3>Trigonometric form</h3><div class="eq">\[f(t)=a_0+\sum_{n=1}^\infty\big(a_n\cos n\omega_0t+b_n\sin n\omega_0t\big)\]</div><div class="eq">\[a_n=\frac2{T_0}\int_{T_0}f(t)\cos n\omega_0t\,dt,\qquad b_n=\frac2{T_0}\int_{T_0}f(t)\sin n\omega_0t\,dt\]</div><p></p></div>
+        <div class="formula wide"><h3>Cosine (phasor) form</h3><div class="eq">\[f(t)=a_0+\sum_{n=1}^\infty D_n\cos(n\omega_0t+\theta_n),\qquad D_n\angle\theta_n=2c_n=a_n-jb_n\]</div><p>Each harmonic becomes a phasor: the form you use in circuit analysis. \(n=1\): fundamental; \(n=k\): \(k\)-th harmonic.</p></div>
+        <div class="formula wide"><h3>Useful integrals</h3><div class="eq">\[\int x\cos ax\,dx=\frac{\cos ax}{a^2}+\frac{x\sin ax}{a},\qquad\int x\sin ax\,dx=\frac{\sin ax}{a^2}-\frac{x\cos ax}{a}\]</div><p>Plus \(\int\cos ax=\frac1a\sin ax\), \(\int\sin ax=-\frac1a\cos ax\).</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Linearity</h3><div class="eq">\[\mathfrak F_n\{a_1f_1+a_2f_2\}=a_1\mathfrak F_n\{f_1\}+a_2\mathfrak F_n\{f_2\}\]</div><p>Two waveforms can be added to build a third.</p></div>
+        <div class="formula"><h3>Time shift = phase shift</h3><div class="eq">\[\mathfrak F_n\{f(t-t_0)\}=e^{-jn\omega_0t_0}\mathfrak F_n\{f(t)\}\]</div><p>Magnitudes unchanged; harmonic \(n\) turns by \(n\omega_0t_0\). A delay of \(T_0/4\) turns harmonic \(n\) by \(n\cdot90^\circ\).</p></div>
+        <div class="formula"><h3>Differentiation</h3><div class="eq">\[\mathfrak F_n\Big\{\frac{df}{dt}\Big\}=jn\omega_0\,\mathfrak F_n\{f\}\]</div><p>Jumps in \(f\) become impulses in \(f'\): handy for piecewise-linear waveforms.</p></div>
+        <div class="formula"><h3>Periodic impulse train</h3><div class="eq">\[\delta_T(t)=\sum_k\delta(t-kT)\ \Rightarrow\ c_n=\frac1T\ \text{for every }n\]</div><p>A flat line spectrum.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Line spectra</h3><p><b>Amplitude spectrum</b>: \(D_n\) (or \(|c_n|\)) against frequency \(n\omega_0\). <b>Phase spectrum</b>: \(\theta_n\) against frequency. Discrete lines, because only harmonics exist.</p></div>
+        <div class="formula"><h3>Notch filter (trap)</h3><div class="eq">\[f_{res}=\frac1{2\pi\sqrt{LC}}\ \Rightarrow\ C=\frac1{(2\pi f)^2L}\]</div><p>A series LC branch across the line shorts one harmonic. 1 kHz square wave, \(L=33\) mH: \(C_3=85.3\) nF, \(C_5=30.7\) nF, \(C_7=15.7\) nF.</p></div>
+        <div class="formula wide"><h3>Steady-state response to a periodic input</h3><div class="eq">\[v(t)=V_0+\sum_nV_n\cos(n\omega_0t+\theta_n)\ \Rightarrow\ v_o(t)=H(0)V_0+\sum_n|H(jn\omega_0)|V_n\cos\big(n\omega_0t+\theta_n+\angle H(jn\omega_0)\big)\]</div><p>1. Expand the input. 2. Treat each term as its own source. 3. Phasor analysis at each frequency \(n\omega_0\) (DC: \(C\) open, \(L\) short). 4. Back to time. 5. Add (superposition). Never add phasors of different frequencies.</p></div>
+        <div class="formula"><h3>Average power</h3><div class="eq">\[P=V_{DC}I_{DC}+\sum_{n=1}^\infty\frac{V_nI_n}{2}\cos(\theta_{v_n}-\theta_{i_n})\]</div><p>\(V_n, I_n\) peak values. Only products of the same frequency contribute; mixed products average to zero.</p></div>
+        <div class="formula"><h3>Rms value</h3><div class="eq">\[F_{rms}=\sqrt{a_0^2+\sum_{n=1}^\infty\frac{D_n^2}{2}}=\sqrt{F_0^2+\sum_nF_{n,rms}^2}\]</div><p>The squares add (Parseval): \(V_{rms}^2=V_0^2+\sum V_{n,rms}^2\).</p></div>
+      </div>
+
+      <h2 class="section-title"><a href="lecture-two-ports.html">L5 · Two-port networks</a></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Conditions</h3><p>Linear circuit, <b>no independent sources</b>, no initial energy stored, and the same current entering and leaving each port (no coupling between the ports outside the network). Only the four port variables are accessible.</p></div>
+        <div class="formula"><h3>Frequency dependence</h3><p>The parameters are network functions of \(s\). \(s=j\omega\) gives sinusoidal steady state, \(s=0\) the DC values. Every parameter can be measured with the other port <b>open</b> or <b>shorted</b>.</p></div>
+      </div>
+
+      <h2 class="section-title">The four parameter sets</h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Admittance Y: short-circuit parameters [S]</h3><div class="eq">\[\begin{aligned}I_1&amp;=y_{11}V_1+y_{12}V_2\\I_2&amp;=y_{21}V_1+y_{22}V_2\end{aligned}\]</div><div class="eq">\[y_{11}=\frac{I_1}{V_1}\Big|_{V_2=0},\ y_{12}=\frac{I_1}{V_2}\Big|_{V_1=0},\ y_{21}=\frac{I_2}{V_1}\Big|_{V_2=0},\ y_{22}=\frac{I_2}{V_2}\Big|_{V_1=0}\]</div><p>The equations are the <b>nodal equations</b> of the network.</p></div>
+        <div class="formula wide"><h3>Impedance Z: open-circuit parameters [Ω]</h3><div class="eq">\[\begin{aligned}V_1&amp;=z_{11}I_1+z_{12}I_2\\V_2&amp;=z_{21}I_1+z_{22}I_2\end{aligned}\]</div><div class="eq">\[z_{11}=\frac{V_1}{I_1}\Big|_{I_2=0},\ z_{12}=\frac{V_1}{I_2}\Big|_{I_1=0},\ z_{21}=\frac{V_2}{I_1}\Big|_{I_2=0},\ z_{22}=\frac{V_2}{I_2}\Big|_{I_1=0}\]</div><p>The equations are the <b>mesh equations</b>.</p></div>
+        <div class="formula wide"><h3>Hybrid H</h3><div class="eq">\[\begin{aligned}V_1&amp;=h_{11}I_1+h_{12}V_2\\I_2&amp;=h_{21}I_1+h_{22}V_2\end{aligned}\]</div><div class="eq">\[h_{11}=\frac{V_1}{I_1}\Big|_{V_2=0}[\Omega],\ h_{12}=\frac{V_1}{V_2}\Big|_{I_1=0},\ h_{21}=\frac{I_2}{I_1}\Big|_{V_2=0},\ h_{22}=\frac{I_2}{V_2}\Big|_{I_1=0}[\text S]\]</div><p>The transistor amplifier model.</p></div>
+        <div class="formula wide"><h3>Transmission T (ABCD)</h3><div class="eq">\[\begin{aligned}V_1&amp;=AV_2-BI_2\\I_1&amp;=CV_2-DI_2\end{aligned}\]</div><div class="eq">\[A=\frac{V_1}{V_2}\Big|_{I_2=0},\ B=\frac{V_1}{-I_2}\Big|_{V_2=0},\ C=\frac{I_1}{V_2}\Big|_{I_2=0},\ D=\frac{I_1}{-I_2}\Big|_{V_2=0}\]</div><p>A: open-circuit voltage ratio. B: negative short-circuit transfer impedance. C: open-circuit transfer admittance. D: negative short-circuit current ratio.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Y and Z are inverse matrices</h3><div class="eq">\[\mathbf Y=\mathbf Z^{-1}=\frac1{\Delta_Z}\begin{bmatrix}z_{22}&amp;-z_{12}\\-z_{21}&amp;z_{11}\end{bmatrix},\qquad\Delta_Z=z_{11}z_{22}-z_{12}z_{21}\]</div><p>Example: \(\mathbf Z=\begin{bmatrix}18&amp;6\\6&amp;9\end{bmatrix}\Rightarrow\Delta_Z=126,\ \mathbf Y=\begin{bmatrix}\frac1{14}&amp;-\frac1{21}\\-\frac1{21}&amp;\frac17\end{bmatrix}\) S.</p></div>
+        <div class="formula"><h3>T from Z and Y</h3><div class="eq">\[\mathbf T=\frac1{z_{21}}\begin{bmatrix}z_{11}&amp;\Delta_Z\\1&amp;z_{22}\end{bmatrix}=-\frac1{y_{21}}\begin{bmatrix}y_{22}&amp;1\\\Delta_Y&amp;y_{11}\end{bmatrix}\]</div><p></p></div>
+        <div class="formula wide"><h3>Z and H from T</h3><div class="eq">\[\mathbf Z=\frac1C\begin{bmatrix}A&amp;\Delta_T\\1&amp;D\end{bmatrix},\qquad\mathbf H=\frac1D\begin{bmatrix}B&amp;\Delta_T\\-1&amp;C\end{bmatrix},\qquad\Delta_T=AD-BC\]</div><p></p></div>
+        <div class="formula"><h3>H from Z and Y</h3><div class="eq">\[\mathbf H=\frac1{z_{22}}\begin{bmatrix}\Delta_Z&amp;z_{12}\\-z_{21}&amp;1\end{bmatrix}=\frac1{y_{11}}\begin{bmatrix}1&amp;-y_{12}\\y_{21}&amp;\Delta_Y\end{bmatrix}\]</div><p>A set exists only if its denominator is not zero: an ideal transformer has no Z or Y.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Series: add Z</h3><div class="eq">\[\mathbf Z=\mathbf Z_a+\mathbf Z_b\]</div><p>Voltages add, currents are common. Valid only if the connection is <b>regular</b>: the same current still enters and leaves each port of each two-port (check: no voltage across the links that would carry a circulating current).</p></div>
+        <div class="formula"><h3>Parallel: add Y</h3><div class="eq">\[\mathbf Y=\mathbf Y_a+\mathbf Y_b\]</div><p>Currents add, voltages are common. Again only for a regular connection; a three-terminal network (common ground) always connects regularly.</p></div>
+        <div class="formula"><h3>Cascade: multiply T</h3><div class="eq">\[\mathbf T=\mathbf T_a\mathbf T_b=\begin{bmatrix}A_aA_b+B_aC_b&amp;A_aB_b+B_aD_b\\C_aA_b+D_aC_b&amp;C_aB_b+D_aD_b\end{bmatrix}\]</div><p>Always regular. Keep the order: matrix multiplication does not commute.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Γ (L) section: series \(Z_1\), shunt \(Z_2\)</h3><div class="eq">\[\mathbf T=\begin{bmatrix}1+\frac{Z_1}{Z_2}&amp;Z_1\\\frac1{Z_2}&amp;1\end{bmatrix},\qquad\mathbf Z=\begin{bmatrix}Z_1+Z_2&amp;Z_2\\Z_2&amp;Z_2\end{bmatrix}\]</div><p>The voltage divider.</p></div>
+        <div class="formula wide"><h3>T section: \(Z_1\), shunt \(Z_2\), \(Z_3\)</h3><div class="eq">\[\mathbf Z=\begin{bmatrix}Z_1+Z_2&amp;Z_2\\Z_2&amp;Z_2+Z_3\end{bmatrix},\qquad\mathbf T=\frac1{Z_2}\begin{bmatrix}Z_1+Z_2&amp;M\\1&amp;Z_2+Z_3\end{bmatrix}\]</div><p>\(M=Z_1Z_2+Z_1Z_3+Z_2Z_3\). The Z matrix can be read straight off the T shape.</p></div>
+        <div class="formula wide"><h3>Π section: shunt \(Z_1\), series \(Z_2\), shunt \(Z_3\)</h3><div class="eq">\[\mathbf Y=\begin{bmatrix}\frac1{Z_1}+\frac1{Z_2}&amp;-\frac1{Z_2}\\-\frac1{Z_2}&amp;\frac1{Z_2}+\frac1{Z_3}\end{bmatrix},\qquad\mathbf T=\begin{bmatrix}1+\frac{Z_2}{Z_3}&amp;Z_2\\\frac{M}{Z_1Z_3}&amp;1+\frac{Z_2}{Z_1}\end{bmatrix}\]</div><p>\(M=Z_1+Z_2+Z_3\). The Y matrix can be read straight off the Π shape.</p></div>
+        <div class="formula wide"><h3>Ideal transformer (ratio n)</h3><div class="eq">\[\mathbf T=\begin{bmatrix}n&amp;0\\0&amp;\frac1n\end{bmatrix},\qquad V_1=nV_2,\ \ I_1=-\frac1nI_2,\qquad Z_{in}=n^2Z_0\]</div><p>Z and Y do not exist.</p></div>
+        <div class="formula"><h3>Gyrator (constant R)</h3><div class="eq">\[\mathbf T=\begin{bmatrix}0&amp;R\\\frac1R&amp;0\end{bmatrix},\qquad Z_{in}=\frac{R^2}{Z_0}\]</div><p>\(\Delta_T=-1\): not reciprocal. A capacitor at the output looks like an inductor at the input: \(Z_{in}=j\omega CR^2\), \(L_s=CR^2\).</p></div>
+        <div class="formula wide"><h3>Controlled sources</h3><div class="eq">\[\text{VCVS}\ \begin{bmatrix}\frac1\alpha&amp;0\\0&amp;0\end{bmatrix},\ \ \text{CCCS}\ \begin{bmatrix}0&amp;0\\0&amp;\frac1\beta\end{bmatrix},\ \ \text{VCCS}\ \begin{bmatrix}0&amp;\frac1\gamma\\0&amp;0\end{bmatrix},\ \ \text{CCVS}\ \begin{bmatrix}0&amp;0\\\frac1\rho&amp;0\end{bmatrix}\]</div><p>Ideal controlled sources in T form (gain α, β, γ, ρ).</p></div>
+        <div class="formula wide"><h3>Bridge (lattice): series arms \(Z_a\), cross arms \(Z_b\)</h3><div class="eq">\[\mathbf Z=\frac12\begin{bmatrix}Z_a+Z_b&amp;Z_b-Z_a\\Z_b-Z_a&amp;Z_a+Z_b\end{bmatrix}\]</div><p>The symmetric lattice. For four different arms the lecture’s matrices share the denominator \(M_1=Z_1+Z_2+Z_3+Z_4\), and the transfer terms vanish when the bridge is balanced: then nothing reaches the output.</p></div>
+      </div>
+
+      <h2 class="section-title"><a href="lecture-transmission-lines.html">L6 · Transmission lines</a></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Wave-guiding structures</h3><p>Transmission lines (coax, twin lead, twisted pair, microstrip), optical fibres and waveguides. A line guides a <b>TEM</b> wave between two conductors: no field component along the line (\(E_z=H_z=0\)).</p></div>
+        <div class="formula"><h3>Lumped or distributed?</h3><div class="eq">\[\lambda=\frac cf\]</div><p>Use line theory when the length is significant compared with \(\lambda\). 50 Hz: 6000 km; 1 kHz: 300 km; 1 MHz: 300 m; 1 GHz: 0.3 m. Lumped elements ignore the delay (phase) along the circuit.</p></div>
+        <div class="formula"><h3>Per-unit-length model</h3><p>A section \(\Delta z\) is a series \(R\Delta z,\ L\Delta z\) and a shunt \(G\Delta z,\ C\Delta z\). \(R\) [Ω/m] conductor loss, \(L\) [H/m], \(G\) [S/m] dielectric loss, \(C\) [F/m]. They depend on the geometry, the conductor resistivity and the dielectric permittivity.</p></div>
+      </div>
+
+      <h2 class="section-title">Telegrapher’s equations</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Time domain</h3><div class="eq">\[\frac{\partial v}{\partial z}=-Ri-L\frac{\partial i}{\partial t},\qquad\frac{\partial i}{\partial z}=-Gv-C\frac{\partial v}{\partial t}\]</div><p>KVL and KCL on one section, then \(\Delta z\to0\).</p></div>
+        <div class="formula"><h3>Phasors and the wave equation</h3><div class="eq">\[\frac{dV}{dz}=-(R+j\omega L)I,\qquad\frac{dI}{dz}=-(G+j\omega C)V\]</div><div class="eq">\[\frac{d^2V}{dz^2}-\gamma^2V=0,\qquad\frac{d^2I}{dz^2}-\gamma^2I=0\]</div><p></p></div>
+        <div class="formula"><h3>Propagation constant</h3><div class="eq">\[\gamma=\sqrt{(R+j\omega L)(G+j\omega C)}=\alpha+j\beta\]</div><p>\(\alpha\) attenuation [Np/m] (1 Np = 8.686 dB), \(\beta\) phase constant [rad/m]; both \(\ge0\).</p></div>
+        <div class="formula"><h3>Characteristic impedance</h3><div class="eq">\[Z_0=\frac{V^+}{I^+}=\sqrt{\frac{R+j\omega L}{G+j\omega C}}\]</div><p>Ratio of voltage to current in <b>one</b> travelling wave; depends only on the line itself.</p></div>
+        <div class="formula wide"><h3>General solution: forward plus backward wave</h3><div class="eq">\[V(z)=V_0^+e^{-\gamma z}+V_0^-e^{\gamma z},\qquad I(z)=\frac1{Z_0}\big(V_0^+e^{-\gamma z}-V_0^-e^{\gamma z}\big)\]</div><div class="eq">\[v(z,t)=V_0^+e^{-\alpha z}\cos(\omega t-\beta z)+V_0^-e^{\alpha z}\cos(\omega t+\beta z)\]</div><p>The backward current carries a minus sign because both waves use the same reference directions.</p></div>
+        <div class="formula"><h3>Wavelength and phase velocity</h3><div class="eq">\[\lambda_g=\frac{2\pi}\beta,\qquad v_p=\frac\omega\beta=\lambda_gf\]</div><p>\(v_p\): speed of a point of constant phase (\(\omega t-\beta z=\text{const}\)).</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Speed in the dielectric</h3><div class="eq">\[LC=\mu\varepsilon\ \Rightarrow\ v_p=\frac1{\sqrt{\mu\varepsilon}}=\frac{c}{\sqrt{\varepsilon_r}}\ \ (\mu_r=1)\]</div><p>Vacuum: \(c=1/\sqrt{\mu_0\varepsilon_0}=299\,792\,458\) m/s and \(Z_0=\sqrt{\mu_0/\varepsilon_0}\approx377\ \Omega\).</p></div>
+        <div class="formula wide"><h3>RG58 numbers</h3><div class="eq">\[Z_0=\sqrt{\frac{245\cdot10^{-9}}{100\cdot10^{-12}}}\approx49.5\ \Omega,\quad v_p\approx2.02\cdot10^8\ \text{m/s}\approx0.67c\]</div><div class="eq">\[\lambda_g=\frac{v_p}f=4040\ \text{m at 50 kHz},\qquad\alpha\approx\frac R2\sqrt{\frac CL}=2.18\cdot10^{-4}\ \text{Np/m}\]</div><p>Amplitude falls as \(e^{-\alpha z}\): \(\alpha=-\frac1z\ln\frac{V(z)}{V_0}\).</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Reflection coefficient of the load</h3><div class="eq">\[\Gamma_L=\frac{V_L^-}{V_L^+}=\frac{Z_L-Z_0}{Z_L+Z_0},\qquad|\Gamma_L|\le1\ \text{(passive load)}\]</div><p>Open: \(\Gamma=1\). Short: \(\Gamma=-1\). Matched (\(Z_L=Z_0\)): \(\Gamma=0\).</p></div>
+        <div class="formula wide"><h3>Voltage and current along the line</h3><div class="eq">\[V(y)=V_L^+e^{\gamma y}\big(1+\Gamma_Le^{-2\gamma y}\big),\qquad I(y)=\frac{V_L^+}{Z_0}e^{\gamma y}\big(1-\Gamma_Le^{-2\gamma y}\big)\]</div><p></p></div>
+        <div class="formula"><h3>Impedance seen at distance y</h3><div class="eq">\[Z(y)=Z_0\frac{1+\Gamma_Le^{-2\gamma y}}{1-\Gamma_Le^{-2\gamma y}}=Z_0\frac{Z_L+Z_0\tanh\gamma y}{Z_0+Z_L\tanh\gamma y}\]</div><p>Input impedance of a line of length \(l\): \(Z_{in}=Z(l)\).</p></div>
+        <div class="formula"><h3>Lossless line</h3><div class="eq">\[Z(y)=Z_0\frac{Z_L+jZ_0\tan\beta y}{Z_0+jZ_L\tan\beta y}\]</div><p>Periodic in \(y\) with period \(\lambda_g/2\): a half-wave line repeats its load.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Matched load \(Z_L=Z_0\)</h3><div class="eq">\[\Gamma_L=0,\qquad Z(y)=Z_0\ \text{for every }y\]</div><p>No reflection: all the forward power reaches the load, and only attenuation remains.</p></div>
+        <div class="formula"><h3>Short-circuited stub \(Z_L=0\)</h3><div class="eq">\[Z_{in}=jZ_0\tan\beta l\]</div><p>Purely reactive: inductive for \(0&lt;l&lt;\lambda/4\), capacitive for \(\lambda/4&lt;l&lt;\lambda/2\), and so on.</p></div>
+        <div class="formula"><h3>Quarter-wave transformer \(l=\lambda_g/4\)</h3><div class="eq">\[\beta l=\frac\pi2\ \Rightarrow\ Z_{in}=\frac{Z_0^2}{Z_L}\]</div><p>Matches \(R_L\) to \(R_{in}\) with a section of \(Z_0=\sqrt{R_{in}R_L}\).</p></div>
+        <div class="formula"><h3>Voltage standing wave ratio</h3><div class="eq">\[|V|_{max}=|V^+|(1+|\Gamma_L|),\quad|V|_{min}=|V^+|(1-|\Gamma_L|)\]</div><div class="eq">\[\text{VSWR}=\frac{|V|_{max}}{|V|_{min}}=\frac{1+|\Gamma_L|}{1-|\Gamma_L|}\]</div><p>\(1\) for a matched line, \(\infty\) for a short or open. Maxima and minima are \(\lambda/4\) apart.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Power at distance y</h3><div class="eq">\[P(y)=\tfrac12\text{Re}\{V(y)I^*(y)\}\approx\frac{|V_L^+|^2}{2Z_0}\big(e^{2\alpha y}-|\Gamma_L|^2e^{-2\alpha y}\big)\]</div><p>Forward power minus reflected power (for nearly real \(Z_0\)).</p></div>
+        <div class="formula"><h3>Lossless line, and maximum transfer</h3><div class="eq">\[P=\frac{|V_L^+|^2}{2Z_0}\big(1-|\Gamma_L|^2\big),\qquad P_{av,max}=\frac{V_g^2}{4R_g}\]</div><p>The maximum is reached with a conjugate match at the generator, \(Z_{in}=Z_g^*\), whatever the load. \(V_g\) is the rms value here; with peak phasors it is \(|V_g|^2/8R_g\).</p></div>
+      </div>
     </article>
   </main>
 </div>

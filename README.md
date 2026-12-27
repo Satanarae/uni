@@ -26,7 +26,9 @@ courses/
                             glossary, tables), js/ (one file per page + common.js)
   electronics-2/            formula pages from the syllabus: complex numbers, Laplace, Fourier,
                             periodic excitation, two-ports, logic, formula sheet; css/,
-                            js/graphs.js (plotter + graphs) and one js/*-tool.js per interactive tool
+                            js/graphs.js (plotter + graphs) and one js/*-tool.js per interactive tool;
+                            lecture-*.html (theory from the lectures) and exam-*.html (checklist,
+                            theory questions, quiz, recipes & problems; js/exam.js, js/quiz-data.js)
 ```
 
 ## Every page looks like this
@@ -46,6 +48,11 @@ courses/
 3. Add `{ "id": "new-topic", "title": "New topic" }` to that course in `assets/js/courses.js`.
 
 Sidebar, top bar and previous/next links update themselves. Progress in the quiz, flashcards and lab guide is stored in the browser only.
+
+## Solving recipes
+assets/css/recipes.css styles the numbered "How to solve" recipes used by Analysis II and the
+Electronics 2 exam prep. Their content lives in the build (content/analysis-2/recipes.py,
+content/electronics-2/exam.py).
 
 ## Flags
 Every page loads assets/js/flags.js and assets/css/flags.css. Hover over an exercise, formula,
